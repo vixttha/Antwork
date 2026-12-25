@@ -7,8 +7,8 @@
   "id": "br_8357d7b709504e779a45e3d95e5f56c0",
   "identity_state": "observed",
   "integration": "Unknown",
-  "last_observation": "obs_bc17525264ea4c88a2e62ba705fb4e78",
-  "last_seen": "2026-12-25T19:18:10.819410+00:00",
+  "last_observation": "obs_ad3c598418ac49d9a62805e0f0b313fc",
+  "last_seen": "2026-12-25T19:29:04.384252+00:00",
   "name": "Lydite-Test-Vault",
   "possible_predecessors": [],
   "presence": "present",
@@ -18,5 +18,5 @@
   "restrictions": "Unknown",
   "schema_version": 1,
   "system_branch": false,
-  "tip": "cf2c851c66b52e5496cd5db0c1049f4991405063"
+  "tip": "769c672dcadf358793db96468e64a44b1e92d1bb"
 }

@@ -1,0 +1,22 @@
+{
+  "activity": "Unknown",
+  "completion": "Unknown",
+  "disposition": "Unknown",
+  "first_seen": "2026-12-25T19:29:04.384252+00:00",
+  "historical_role": "Unknown",
+  "id": "br_ca616fbd8d8e452186e626eef40104f6",
+  "identity_state": "observed",
+  "integration": "Unknown",
+  "last_observation": "obs_ad3c598418ac49d9a62805e0f0b313fc",
+  "last_seen": "2026-12-25T19:29:04.384252+00:00",
+  "name": "fix/v0.0.3-mic-six-contract-gaps",
+  "possible_predecessors": [],
+  "presence": "present",
+  "previous_names": [],
+  "purpose": "Unknown",
+  "repository_id": "repo_9f6597c2cc964b1fb0a1d43b3e849a4b",
+  "restrictions": "Unknown",
+  "schema_version": 1,
+  "system_branch": false,
+  "tip": "921a3fd63bd7d1046c2105c3819ce3742ed05a64"
+}

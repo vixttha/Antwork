@@ -1,0 +1,15 @@
+{
+  "after": {
+    "name": "fix/v0.0.3-mic-six-contract-gaps",
+    "presence": "present",
+    "tip": "921a3fd63bd7d1046c2105c3819ce3742ed05a64"
+  },
+  "before": null,
+  "branch_id": "br_ca616fbd8d8e452186e626eef40104f6",
+  "id": "evt_efc27273e8194769bf88fc93a723e85a",
+  "kind": "discovered",
+  "observation_id": "obs_ad3c598418ac49d9a62805e0f0b313fc",
+  "recorded_at": "2026-12-25T19:29:04.384252+00:00",
+  "repository_id": "repo_9f6597c2cc964b1fb0a1d43b3e849a4b",
+  "schema_version": 1
+}
