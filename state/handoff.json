@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "target_repository": "vixttha/Antwork",
+  "target_branch": "v0.0.2-foundation-hardening",
+  "target_sha": "8358867bcbc51e72f168d1bf198bc07d3a43116e",
+  "package_source_sha": "60546fa78456211b94df660683b11e0e529e7b24",
+  "status": "idle",
+  "next_action": "Use revision-bound static recommendations for the existing foundation. Refresh when the candidate changes; obtain explicit owner decisions only for technology changes. Runtime CI evidence is separate. No new dependency or migration approved.",
+  "evidence_refs": [
+    "https://github.com/vixttha/Antwork/pull/1",
+    "https://github.com/vixttha/Antwork/actions/runs/51774766213",
+    "https://github.com/vixttha/Antwork/actions/runs/51775365137"
+  ]
+}

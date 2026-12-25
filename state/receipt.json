@@ -1,0 +1,19 @@
+{
+  "evidence_paths_bound": 58,
+  "external_links_fetched": 0,
+  "outputs_sha256": {
+    "REPORT.md": "df63f7fc9c642dcc898814d48c9485b63e2ed479c487024ee690d2f91b6e4f64",
+    "code-stack.json": "35490527f237e87f34b4bbdcc84744eb5e2b720d0547dd8ac75370e09f062d82"
+  },
+  "package_version": "v0.0.3.4",
+  "receipt_version": 1,
+  "recommendations": 4,
+  "result": "pass",
+  "runtime_validated": false,
+  "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e",
+  "source_ref": "8358867bcbc51e72f168d1bf198bc07d3a43116e",
+  "source_repository": "vixttha/Antwork",
+  "template_commit": "60546fa78456211b94df660683b11e0e529e7b24",
+  "template_version": "v0.0.3",
+  "tracked_entries": 64
+}
