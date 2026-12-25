@@ -1,0 +1,37 @@
+{
+  "schema": "antwork-independent-qa-postmerge-v1",
+  "candidate": "8d0ba7899d7bf43f6fc1220b677487e0634fbd10",
+  "tree": "8a9bfe053d63a2d917ad1b18b156e577713976df",
+  "fixHead": "c713aafa43a80502582674f696dca917578d1f65",
+  "previousDevHead": "8fff714facf4a61698ac0232d1f05551452ab9cb",
+  "pr": 4,
+  "sourceBranch": "v0.0.3-mechanical-intelligence-core",
+  "run": {
+    "id": 51837992829,
+    "url": "https://github.com/vixttha/Antwork/actions/runs/51837992829",
+    "conclusion": "success",
+    "jobs": {
+      "pureJava": 160261932271,
+      "gameTests": 160261931902,
+      "buildReproducibilityServer": 160261932409,
+      "securityGovernance": 160261932152
+    }
+  },
+  "observed": {
+    "sixBoundaryRegressions": 6,
+    "foundationUnitScenarios": 185,
+    "micAggregateChecks": 138,
+    "requiredGameTests": 4,
+    "enduranceLogicalTicks": [
+      1200,
+      12000,
+      72000,
+      576000,
+      1728000
+    ],
+    "jarSha256": "16efb7af30000209f703c70081fe69a8a715dd171796f5f94abdd91e52a05a56",
+    "mainUnchanged": "0a92c26b647db83bc7d9739eca50c62f67354451",
+    "fixBranchPreserved": true
+  },
+  "qualification": "HOLD: all six repaired boundary regressions passed after merge; 90 independent gates and 12 mandatory extension assertions require individual direct evidence. Existing 102-row audit retained; no gate closures or release authorization."
+}
