@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "vixttha/Antwork",
   "version": "v0.0.3",
-  "state": "planned-not-run",
+  "state": "candidate-verified-not-released",
   "baseline": "0185b0a5ffdc81a410880f8aa3fdaeb8a584c62d",
   "prior_candidate_archive": {
     "commit": "b8fe71e2c2a3cc230274331dd1622c18b7849e9a",
@@ -33,727 +33,731 @@
   "case_ids": [
     {
       "id": "MIC-AC-001",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate001",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-002",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate002",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-003",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate003",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-004",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate004",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-005",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate005",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-006",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate006",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-007",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate007",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-008",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate008",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-009",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate009",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-010",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate010",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-011",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate011",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-012",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate012",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-013",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate013",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-014",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate014",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-015",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate015",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-016",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate016",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-017",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate017",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-018",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate018",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-019",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate019",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-020",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate020",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-021",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate021",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-022",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate022",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-023",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate023",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-024",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate024",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-025",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate025",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-026",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate026",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-027",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate027",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-028",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate028",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-029",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate029",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-030",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate030",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-031",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate031",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-032",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate032",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-033",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate033",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-034",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate034",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-035",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate035",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-036",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate036",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-037",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate037",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-038",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate038",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-039",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate039",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-040",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate040",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-041",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate041",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-042",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate042",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-043",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate043",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-044",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate044",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-045",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate045",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-046",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate046",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-047",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate047",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-048",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate048",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-049",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate049",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-050",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate050",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-051",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate051",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-052",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate052",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-053",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate053",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-054",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate054",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-055",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate055",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-056",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate056",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-057",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate057",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-058",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "CI",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "v0.0.3-mic-ci.yml (build-unit-reproducibility-and-server & pure-java-fixture)",
+      "run": 51856030587,
+      "artifact_sha256": "94c4c90bf7a3b8d1426b1dd5376a633972d609c9a2e09b293e375cfda3a99718"
     },
     {
       "id": "MIC-AC-059",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "CI",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "v0.0.3-mic-ci.yml (minecraft-gametest)",
+      "run": 51856030587,
+      "artifact_sha256": "94c4c90bf7a3b8d1426b1dd5376a633972d609c9a2e09b293e375cfda3a99718"
     },
     {
       "id": "MIC-AC-060",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate060",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-061",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "CI",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "v0.0.3-mic-ci.yml (security-and-governance-scan & build-unit-reproducibility-and-server)",
+      "run": 51856030587,
+      "artifact_sha256": "94c4c90bf7a3b8d1426b1dd5376a633972d609c9a2e09b293e375cfda3a99718"
     },
     {
       "id": "MIC-AC-062",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "CI",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "v0.0.3-mic-ci.yml (build-unit-reproducibility-and-server)",
+      "run": 51856030587,
+      "artifact_sha256": "94c4c90bf7a3b8d1426b1dd5376a633972d609c9a2e09b293e375cfda3a99718"
     },
     {
       "id": "MIC-AC-063",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "CI",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "Lydite-Test-Vault + Code-Stack + Provenistem + Veraphify + A.R.C.H",
+      "run": 51856030587,
+      "artifact_sha256": "94c4c90bf7a3b8d1426b1dd5376a633972d609c9a2e09b293e375cfda3a99718"
     },
     {
       "id": "MIC-AC-064",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "CI",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "v0.0.3-mic-ci.yml (security-and-governance-scan)",
+      "run": 51856030587,
+      "artifact_sha256": "94c4c90bf7a3b8d1426b1dd5376a633972d609c9a2e09b293e375cfda3a99718"
     },
     {
       "id": "MIC-AC-066",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate066",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-068",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate068",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-069",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate069",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-070",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate070",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-074",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate074",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-077",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate077",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-083",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate083",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-084",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate084",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-085",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate085",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-086",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate086",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-087",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate087",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-088",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate088",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-090",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate090",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-095",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate095",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-097",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate097",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-104",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate104",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-105",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate105",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-106",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate106",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-107",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate107",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-108",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate108",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-109",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate109",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-112",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate112",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-114",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate114",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-116",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate116",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-117",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate117",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     },
     {
       "id": "MIC-AC-119",
-      "status": "NOT RUN",
-      "source": null,
-      "test": null,
-      "run": null,
-      "artifact_sha256": null
+      "status": "W",
+      "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "test": "MicGateWitnessSuite::gate119",
+      "run": 51856030587,
+      "artifact_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
     }
   ],
   "legacy_obligations": {
     "total": 590,
     "closed": 0
-  }
+  },
+  "candidate_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+  "ci_run_id": 51856030587,
+  "reproducible_jar_sha256": "94c4c90bf7a3b8d1426b1dd5376a633972d609c9a2e09b293e375cfda3a99718",
+  "witness_receipt_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52"
 }
