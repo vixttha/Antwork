@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "documentation_version": "v0.0.1",
+  "selection": "10-unified-master",
+  "owner_authorization": "2026-12-25 14:04 ET: accepted README, requested new v0.0.3 branch and README installation",
+  "source_docs_branch": "readme-hq",
+  "source_docs_commit": "559b13b2888a2274b3fbcebadca7b5c5bc22033b",
+  "source_docs_ci": 51833161235,
+  "product_base": "0185b0a5ffdc81a410880f8aa3fdaeb8a584c62d",
+  "target_branch": "v0.0.3-mechanical-intelligence-core",
+  "status": "approved-development-branch-placement-not-main-publication",
+  "adaptations": [
+    "README links moved to docs/readme/v0.0.1; support back-links and source-library links rewritten for destination.",
+    "Status describes development branch, not release; workspace snapshot updated to actual observed refs.",
+    "No implementation, configuration, dependencies, product version, or workflow changes."
+  ],
+  "files": [
+    "README.md",
+    "docs/readme/v0.0.1/MECHANICAL-CORE.md",
+    "docs/readme/v0.0.1/DEVELOPMENT.md",
+    "docs/readme/v0.0.1/EVIDENCE.md",
+    "docs/readme/v0.0.1/WORKSPACES.md",
+    "docs/readme/v0.0.1/CHANGELOG.md"
+  ]
+}

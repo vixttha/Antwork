@@ -1,45 +1,108 @@
-# AntWork — v0.0.2 Foundation Hardening (release candidate)
+# Antwork
 
-Bounded, mechanical engineering foundation for **AntWork** on **Minecraft `26.4.1` / Fabric Loader `0.20.1` / Fabric API `0.170.1+26.4.1` / Fabric Loom `1.19.7` / Gradle `9.8.0` / Temurin JDK `25`**.
+**A living world beneath your feet.**
 
-> **Governing law (`LAW-001`):** Everything is mechanical. No runtime AI/LLM/model calls, no network I/O, no wall-clock randomness, and no unseeded PRNGs in simulation code.
+Antwork is a standalone Minecraft Fabric mod in development that aims to make ant colonies behave like independent living systems. Discover wild colonies, learn from their behavior and help them thrive through stewardship, not direct orders.
 
-## Scope (`WP-01` – `WP-10`)
+> **Status:** v0.0.2 mechanical foundation integrated and verified. No playable colony gameplay or public release yet. README v0.0.1 is installed on the v0.0.3 development branch, based on [the verified source](https://github.com/vixttha/Antwork/tree/0185b0a5ffdc81a410880f8aa3fdaeb8a584c62d).
 
-| Work Package | Package / Files | Responsibility |
-| --- | --- | --- |
-| `WP-01` (`AM-022`) | `org.antwork.core.governance` | `LawId`, `ObligationTrace` runtime annotation, `FoundationManifest` |
-| `WP-02` (`AM-020`) | `build.gradle`, `gradlew`, `gradle.lockfile`, `org.antwork.fabric` | Locked Fabric `26.4.1` build, reproducible JAR, server lifecycle adapter |
-| `WP-03` (`AM-018`) | `src/test/**`, `src/gametest/**`, `.github/workflows/v0.0.2-hardening-ci.yml` | Pure-Java unit tests, Minecraft GameTests, security & `LAW-001` CI scan |
-| `WP-04` (`AM-MBA-001`) | `org.antwork.core.decision` | Gated utility `MechanicalDecisionEngine`, bounded basis points, `DecisionTrace` |
-| `WP-05` (`FEAT-000002`) | `org.antwork.core.pheromone` | `SparsePheromoneField` with threshold gating (`SC-01`), crowding & saturation feedback (`SC-02`), decay pruning |
-| `WP-06` (`AM-010`) | `org.antwork.core.simulation` | `DeterministicRng` (SplitMix64), `TickBudgetScheduler`, `PopulationAccount` (`INDIVIDUAL <-> COHORT` conservation) |
-| `WP-07` (`FEAT-000005`, `FEAT-000017`) | `org.antwork.core.identity` | `ColonyId`, `AntId`, `TransactionId`, `IdempotentLedger`, `ExclusiveReservationTable` |
-| `WP-08` (`AM-002`) | `org.antwork.core.biology` | `AntBiologicalState`, `LifecycleRules` (claustral founding, temp-dependent development `SC-03`, larval diapause `SC-04`, permanent death) |
-| `WP-09` (`AM-003`) | `org.antwork.core.species` | `SpeciesId`, `Caste`, `SpeciesProfile`, freezable `SpeciesRegistry` |
-| `WP-10` (`AM-011`) | `org.antwork.core.species.LasiusNigerProfile` | Species 001 (`Lasius niger`): Palearctic native (`SC-10`), no soldier caste (`SC-05`), lab longevity reference (`SC-12`) |
+[What works today](#what-works-today) · [Quickstart](#quickstart-for-developers) · [Verification](#verification) · [Development direction](#development-direction) · [BNAI workspaces](#project-workspaces)
 
-No gameplay blocks, items, entities, crafting recipes, UI screens, or worldgen are included in this foundation branch (`WP-12`–`WP-24` remain deferred).
+## The experience we're building
 
-## Build & Verification Commands
+Follow a worker back to a little anthill. Below it, a queen, workers and brood live independently. Observe their needs, improve their habitat and earn gameplay trust gradually. The colony remains autonomous: food does not instantly tame ants, and individual ants are not directly commanded.
 
-```bash
-# Full build, deterministic unit tests, reproducible JAR check, and class verification
-./gradlew --no-daemon --console=plain clean build verifyFoundation
+The first selected species is the **black garden ant (*Lasius niger*)**. Occupied mounds, visible ant entities, player interaction and the stewardship loop are planned rather than implemented in the verified foundation.
 
-# Pure-Java unit test suite only
-./gradlew --no-daemon --console=plain unitTest
+## What works today
 
-# Dedicated server startup smoke test
-./gradlew --no-daemon --console=plain runServer --args="--nogui"
+| System | Verified foundation |
+| --- | --- |
+| Mechanical decisions | Gated utility selection, deterministic scoring and traceable outcomes |
+| Pheromones | Sparse fields, threshold gating, crowding feedback and decay |
+| Biology | Founding and lifecycle rules, nutrient conservation and permanent death |
+| Identity and population | Colony-scoped IDs, reservations, replay protection and individual/cohort conservation |
+| Simulation | Seeded randomness and bounded tick scheduling |
+| Minecraft integration | Fabric lifecycle adapter, dedicated-server startup and foundation GameTests |
 
-# Minecraft 26.4.1 GameTests
-./gradlew --no-daemon --console=plain runGametest
+The current design is mechanical, not model-driven. The server runtime owns the registry, identity ledger, scheduler and pheromone field; its tick entry calls the scheduler. Other tested decision, population and biology primitives are not yet a complete gameplay loop.
+
+```text
+Minecraft / Fabric
+       |
+       v
+Antwork server runtime
+       |-- Species registry
+       |-- Transaction ledger
+       |-- Tick scheduler
+       '-- Sparse pheromone field
 ```
 
-## Retained Phase 0 Evidence & Caveats
+**LAW-001: Everything is mechanical.** Conventional handwritten algorithms, explicitly seeded randomness and bounded state power the simulation. No runtime AI models, LLM calls or external AI services. [Mechanical core and scope](docs/readme/v0.0.1/MECHANICAL-CORE.md)
 
-- Architecture baseline metadata: `docs/architecture/INDEX.md` (`22` architectures)
-- Obligation matrix: `docs/architecture/obligation-reconciliation.md` (`590` obligations)
-- Freeze & authorization record: `docs/architecture/MASTER-FREEZE-RECORD.md` (notes original verbatim prose of `AM-MBA-001`, `AM-002`, `AM-003` from private ChatGPT history remains unrecovered)
-- Species 001 dossier: `docs/evidence/species-001-lasius-niger.md` (`8/8` categories)
+## Quickstart for developers
+
+There is no playable download yet. The first useful result is a verified test run of the integrated foundation.
+
+Requirements: Git, JDK 25 (Temurin 25 used in CI), network access for the first dependency download, and a terminal. From a directory where `Antwork-foundation` does not exist:
+
+```bash
+git clone --no-checkout https://github.com/vixttha/Antwork.git Antwork-foundation
+cd Antwork-foundation
+git checkout --detach 0185b0a5ffdc81a410880f8aa3fdaeb8a584c62d
+./gradlew --no-daemon --console=plain unitTest
+```
+
+Expected result:
+
+```text
+[ANTWORK_V002_UNIT_TESTS_PASSED] total=185
+BUILD SUCCESSFUL
+```
+
+Use the included Gradle wrapper. On Windows, after the same Git commands, use `.\gradlew.bat --no-daemon --console=plain unitTest` in PowerShell or `gradlew.bat --no-daemon --console=plain unitTest` in Command Prompt. Windows commands are provided, not independently replayed in the cited Ubuntu run.
+
+[Full build, GameTests and troubleshooting](docs/readme/v0.0.1/DEVELOPMENT.md) · [Verified quickstart replay](https://github.com/vixttha/Antwork/actions/runs/51831494247)
+
+## Verification
+
+The [integrated v0.0.2 baseline](https://github.com/vixttha/Antwork/tree/0185b0a5ffdc81a410880f8aa3fdaeb8a584c62d) passed [all three public CI jobs](https://github.com/vixttha/Antwork/actions/runs/51830640480):
+
+| Check | Result |
+| --- | --- |
+| Unit and boundary scenarios | 185 passed |
+| Two clean builds | Matching JAR SHA-256 |
+| Dedicated server | Startup and runtime readiness passed |
+| Minecraft GameTests | Foundation lifecycle and runtime checks passed |
+| Static scan | Mechanical-law and governance checks passed |
+
+This is evidence of a tested engineering foundation, not proof of playable ants, release readiness, biological calibration or full architecture completion. [Evidence, artifact checks and validation limits](docs/readme/v0.0.1/EVIDENCE.md)
+
+## Development direction
+
+1. **v0.0.2:** verified mechanical foundation, integrated into the foundation branch.
+2. **v0.0.3:** development branch initialized from v0.0.2; Mechanical Intelligence Core planning tracked in [issue #3](https://github.com/vixttha/Antwork/issues/3). No implementation or test pass is claimed here.
+3. **First playable milestone:** discovery of a living anthill, observation and indirect stewardship. Gameplay remains future work.
+
+[Architecture index](https://github.com/vixttha/Antwork/blob/0185b0a5ffdc81a410880f8aa3fdaeb8a584c62d/docs/architecture/INDEX.md) · [Documentation and product version history](docs/readme/v0.0.1/CHANGELOG.md)
+
+## Project workspaces
+
+Antwork uses Branch-Native Agent Infrastructure (BNAI). Each installed tool has an independent branch and job. They preserve engineering knowledge; they are not Minecraft runtime dependencies.
+
+| Tool | Responsibility |
+| --- | --- |
+| [Provenistem](https://github.com/vixttha/Antwork/tree/Provenistem) | Ideas, features, requirements and decision history |
+| [A.R.C.H.](https://github.com/vixttha/Antwork/tree/A.R.C.H) | Branch continuity and lifecycle records |
+| [Veraphify](https://github.com/vixttha/Antwork/tree/Veraphify) | Evidence pinned to exact source revisions |
+| [Code Stack](https://github.com/vixttha/Antwork/tree/Code-Stack) | Technology choices and technical inventory |
+| [Lydite](https://github.com/vixttha/Antwork/tree/Lydite-Test-Vault) | Test catalog and execution evidence |
+| [README HQ](https://github.com/vixttha/Antwork/tree/readme-hq) | Documentation authoring and version history (authorized development preview) |
+
+[Workspace entry points, current evidence and handoff rules](docs/readme/v0.0.1/WORKSPACES.md). Installation is not proof that a tool's records cover every new product revision.
+
+## Feedback and terms
+
+Report reproducible foundation defects or gameplay proposals through [GitHub Issues](https://github.com/vixttha/Antwork/issues). Include the full source commit, environment, reproduction steps and observed versus expected result.
+
+No Antwork license or public release is present at the pinned baseline. Third-party tools and Minecraft/Fabric components retain their own terms.
