@@ -26,8 +26,8 @@ jobs:
           source_revision = "9e66bba87b17c284b44f2db30aa2d86e43bf8ac9"
           branch = "arch-observation/2026-12-25"
           package_blobs = {"AGENTS.md":"ec9869471b30df882a687a2a9870ed42bee2ea9a","LICENSE":"90abd0e6c64a135f42451762337a397bf27f4862","README.md":"32811fd709eb4249f56475beffa1d7760f1593f0","schemas/v1/branch-record.schema.json":"956b392b3c42a06e3a904ae800a2da5938bcb6d5","schemas/v1/event.schema.json":"8798bd0a32a3c3c3ff6e6e17bfaf3727a312c72f","schemas/v1/observation.schema.json":"28c290c6d85c6c337ca86d24b2f1e3a834fa6d0f","schemas/v1/operation.schema.json":"cf1ad6862d9898532ccfcd16a1eaa7d24a73b46a","schemas/v1/policy.schema.json":"8112baf8a6212bd4d98bb998b1aa1916a63bec83","schemas/v1/report.schema.json":"1fd4665f459398931804f3e13c856441f1d3f510","schemas/v1/repository.schema.json":"bbf705691ffd89061c917273ef6c2bbdecb14c7c","schemas/v1/work-scope.schema.json":"e067985b687a4a2965e23787d08d5e248feb35d3","schemas/v1/workspace-membership.schema.json":"304d0fbc9802fc98eaea81f1582ab712857706f7","tools/README.md":"c84faed15a1890eaa0682fabf4d142a145cfc8d5","tools/arch_core.py":"730d14ce91476db8c1849848facba951c7da631a","tools/arch_storage.py":"f67a0be4ac6724333ec130e8ce692a63ea040e61"}
-          grant = "Owner-requested AntWork v0.0.3 implementation checkpoint native lifecycle observation, 2026-12-25"
-          expires = "2026-12-25T19:42:05Z"
+          grant = "Owner-requested AntWork MIC checkpoint observation after concurrent Lydite update, 2026-12-25"
+          expires = "2026-12-25T19:42:57Z"
           assert os.environ["GITHUB_REPOSITORY"] == repo
           assert os.environ["GITHUB_ACTOR"] == "vixttha"
           assert os.environ["GITHUB_REF"] == "refs/heads/" + branch
