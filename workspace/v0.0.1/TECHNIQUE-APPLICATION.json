@@ -1,0 +1,667 @@
+{
+  "schema_version": 1,
+  "combination": "10-unified-master",
+  "version": "v0.0.1",
+  "status": "draft-selected-not-accepted-or-published",
+  "library_commit": "792c4647fe7746206acf68627e82adaff1af7013",
+  "target_commit": "0185b0a5ffdc81a410880f8aa3fdaeb8a584c62d",
+  "notes": "Applied means present in the draft or supporting docs, not independently passed unless runtime evidence is linked. Partial, gated, not applicable and review pending are honest dispositions, not bugs requiring scope expansion. verify_ci is pending exact workflow result.",
+  "counts": {
+    "applied": 88,
+    "partial": 1,
+    "gated": 6,
+    "not_applicable": 8,
+    "review_pending": 4,
+    "verify_ci": 1
+  },
+  "techniques": [
+    {
+      "id": "project-purpose-statement",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Headline defines Minecraft ant simulation."
+    },
+    {
+      "id": "project-status-and-maturity",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Status callout distinguishes foundation from gameplay."
+    },
+    {
+      "id": "distinguish-source-from-the-shipped-product",
+      "status": "applied",
+      "route": "README.md",
+      "note": "No playable/public download claimed."
+    },
+    {
+      "id": "capabilities-at-a-glance",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Six-system foundation summary."
+    },
+    {
+      "id": "audience-and-use-cases",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Player vision and developer first task separated."
+    },
+    {
+      "id": "scope-boundaries",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Planned gameplay distinguished from tested foundation."
+    },
+    {
+      "id": "known-limitations-and-workarounds",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Scope and verification limitations stated."
+    },
+    {
+      "id": "roadmap-pointer",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Development direction links v0.0.3 planning issue."
+    },
+    {
+      "id": "clear-heading-hierarchy",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Clear unique heading hierarchy."
+    },
+    {
+      "id": "consistent-terms",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Consistent Antwork, foundation, and gameplay terminology."
+    },
+    {
+      "id": "descriptive-link-labels",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Descriptive navigation labels."
+    },
+    {
+      "id": "introduce-abbreviations-on-first-use",
+      "status": "applied",
+      "route": "README.md",
+      "note": "BNAI defined at first use; LAW-001 explained."
+    },
+    {
+      "id": "one-prominent-first-action",
+      "status": "applied",
+      "route": "README.md",
+      "note": "One prominent developer test command."
+    },
+    {
+      "id": "copyable-quickstart",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Copyable exact-checkout Quickstart."
+    },
+    {
+      "id": "prerequisite-or-installation-check",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Git, JDK 25 and first dependency download listed."
+    },
+    {
+      "id": "prerequisites-next-to-the-task",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Requirements adjacent to commands."
+    },
+    {
+      "id": "expected-output-contract",
+      "status": "applied",
+      "route": "README.md",
+      "note": "185-test and build-success markers."
+    },
+    {
+      "id": "first-success-milestone",
+      "status": "applied",
+      "route": "README.md",
+      "note": "First useful result is a green unit test."
+    },
+    {
+      "id": "next-action-after-success",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Link after first action to full build and GameTests."
+    },
+    {
+      "id": "separate-platform-commands",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Separate POSIX, PowerShell and Command Prompt syntax."
+    },
+    {
+      "id": "starting-directory-and-checkout",
+      "status": "applied",
+      "route": "README.md",
+      "note": "New directory and detached pinned checkout."
+    },
+    {
+      "id": "keep-executable-examples-as-selectable-text",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Command fences are selectable text."
+    },
+    {
+      "id": "declared-versus-observed-evidence",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Verified and planned claims explicitly separated."
+    },
+    {
+      "id": "claim-scope-labels",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Evidence cutoff and scope labels."
+    },
+    {
+      "id": "permanent-proof-links",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Exact commit/run links rather than moving badge."
+    },
+    {
+      "id": "map-each-claim-to-the-check-that-can-reproduce-it",
+      "status": "applied",
+      "route": "EVIDENCE.md",
+      "note": "Matrix maps individual claims to exact job."
+    },
+    {
+      "id": "exact-revision-walkthrough",
+      "status": "applied",
+      "route": "DEVELOPMENT.md",
+      "note": "Exact pinned clone and test reproduction."
+    },
+    {
+      "id": "clean-consumer-adoption-test",
+      "status": "partial",
+      "route": "DEVELOPMENT.md",
+      "note": "Clean isolated clone and quickstart replay passed; this is not a public mod install or independent fresh-agent witness."
+    },
+    {
+      "id": "offer-a-smoke-test-and-a-full-reproduction-separately",
+      "status": "applied",
+      "route": "DEVELOPMENT.md",
+      "note": "Quick unit action and full build separately."
+    },
+    {
+      "id": "concise-comparison-table",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Small tables compare responsibilities and checks."
+    },
+    {
+      "id": "keep-critical-prose-outside-a-wide-matrix",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Critical scope in prose outside tables."
+    },
+    {
+      "id": "role-based-entry-points",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Developer, evidence and workspace routes."
+    },
+    {
+      "id": "document-independent-branch-workspace-directory",
+      "status": "applied",
+      "route": "README.md",
+      "note": "All six actual tool branches listed."
+    },
+    {
+      "id": "agent-instruction-pointer",
+      "status": "applied",
+      "route": "WORKSPACES.md",
+      "note": "Canonical agent entry and owner preview receipt linked."
+    },
+    {
+      "id": "explain-where-project-decisions-are-made",
+      "status": "applied",
+      "route": "WORKSPACES.md",
+      "note": "Correct branch-specific responsibility and authority."
+    },
+    {
+      "id": "independent-version-lines",
+      "status": "applied",
+      "route": "WORKSPACES.md",
+      "note": "Product, documentation and tools independent version lines."
+    },
+    {
+      "id": "show-the-permissions-automation-needs",
+      "status": "applied",
+      "route": "WORKSPACES.md",
+      "note": "Read-only monitoring distinguished from scoped writes."
+    },
+    {
+      "id": "name-the-actor-in-a-multi-role-procedure",
+      "status": "applied",
+      "route": "WORKSPACES.md",
+      "note": "Owner, builder and reviewer responsibilities stated."
+    },
+    {
+      "id": "disclose-inventory-coverage-and-unknowns",
+      "status": "applied",
+      "route": "WORKSPACES.md",
+      "note": "Snapshot pins, freshness limitations and absent tool integrations."
+    },
+    {
+      "id": "draft-archive-and-publication-stages",
+      "status": "applied",
+      "route": "CHANGELOG.md",
+      "note": "Draft, accepted archive and actual publication kept separate."
+    },
+    {
+      "id": "changelog-and-version-navigation",
+      "status": "applied",
+      "route": "CHANGELOG.md",
+      "note": "Version table and historical links."
+    },
+    {
+      "id": "license-and-reuse-link",
+      "status": "gated",
+      "route": "README.md",
+      "note": "Product license absent; caution stated, no license or reusable release link invented."
+    },
+    {
+      "id": "support-and-issue-route",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Issue reporting route and reproduction details."
+    },
+    {
+      "id": "contribution-route",
+      "status": "applied",
+      "route": "DEVELOPMENT.md",
+      "note": "Contribution route includes reproducible defects, tests, documentation and feedback."
+    },
+    {
+      "id": "progressive-disclosure",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Supporting details behind short landing sections."
+    },
+    {
+      "id": "relative-navigation",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Relative navigation to companion pages."
+    },
+    {
+      "id": "section-deep-links",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Top jump links to exact headings."
+    },
+    {
+      "id": "task-local-help-link",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Task-local links beside developer and evidence sections."
+    },
+    {
+      "id": "snapshot-source-identity",
+      "status": "applied",
+      "route": "EVIDENCE.md",
+      "note": "Full integrated source SHA, date, and exact Actions run."
+    },
+    {
+      "id": "differentiate-release-draft-from-published-version-availability",
+      "status": "applied",
+      "route": "CHANGELOG.md",
+      "note": "No official release inferred from source or preview."
+    },
+    {
+      "id": "separate-unreleased-changes-from-published-changelog-entries",
+      "status": "applied",
+      "route": "CHANGELOG.md",
+      "note": "Unreleased documentation changes labeled explicitly."
+    },
+    {
+      "id": "disambiguate-destructive-and-non-destructive-choices",
+      "status": "applied",
+      "route": "DEVELOPMENT.md",
+      "note": "Wrong revision recovery uses inspection or fresh clone, no destructive Git actions."
+    },
+    {
+      "id": "align-repository-short-description-with-actual-purpose",
+      "status": "gated",
+      "route": "WORKSPACES.md",
+      "note": "README purpose is consistent; GitHub short-description edit is not authorized."
+    },
+    {
+      "id": "value-proposition",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Ant autonomy and stewardship explain value."
+    },
+    {
+      "id": "alternatives-and-tradeoffs",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Direct-control approach contrasted with autonomous stewardship."
+    },
+    {
+      "id": "describe-the-reader-goal-rather-than-input-device",
+      "status": "not_applicable",
+      "route": "README.md",
+      "note": "No device-specific player interface available; design is described by user goal."
+    },
+    {
+      "id": "distinguish-social-preview-from-product-branding-assets",
+      "status": "gated",
+      "route": "README.md",
+      "note": "No approved social preview or branding assets; don't invent."
+    },
+    {
+      "id": "document-the-repository-topic-taxonomy",
+      "status": "gated",
+      "route": "WORKSPACES.md",
+      "note": "Topics/settings not changed or comprehensively verified; future owner review."
+    },
+    {
+      "id": "document-repository-feature-availability",
+      "status": "applied",
+      "route": "WORKSPACES.md",
+      "note": "Issues/PR routes actual; no unsupported wiki/site claim."
+    },
+    {
+      "id": "expose-discovery-metadata-through-the-readme",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Project scope discoverable in README text."
+    },
+    {
+      "id": "distinguish-repository-identity-from-owner-profile",
+      "status": "applied",
+      "route": "WORKSPACES.md",
+      "note": "Tool repo and host project identities distinguished."
+    },
+    {
+      "id": "explain-defaults-that-change-what-readers-see",
+      "status": "not_applicable",
+      "route": "README.md",
+      "note": "Default main placeholder noted in workspaces; no website/default page settings changed."
+    },
+    {
+      "id": "document-the-accessible-product-route",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Accessible, explicit developer route; no playable download."
+    },
+    {
+      "id": "architecture-or-flow-diagram",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Actual server ownership diagram with independent primitives qualified."
+    },
+    {
+      "id": "avoid-a-visual-only-legend",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Text labels and explicit ownership explanation."
+    },
+    {
+      "id": "check-diagram-renderer-version-before-using-advanced-syntax",
+      "status": "not_applicable",
+      "route": "README.md",
+      "note": "Plain text diagram avoids renderer-specific Mermaid syntax."
+    },
+    {
+      "id": "distinguish-inline-diagram-source-from-generated-image-artifact",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Inline text diagram is source, not generated asset."
+    },
+    {
+      "id": "give-color-coded-information-a-text-label",
+      "status": "not_applicable",
+      "route": "README.md",
+      "note": "No color-coded results, so no label substitution needed."
+    },
+    {
+      "id": "text-equivalent-for-a-chart-or-diagram",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Adjacent prose describes diagram fully."
+    },
+    {
+      "id": "theme-aware-images",
+      "status": "gated",
+      "route": "README.md",
+      "note": "No image to validate theme-specific rendering."
+    },
+    {
+      "id": "purpose-specific-image-alternatives",
+      "status": "gated",
+      "route": "README.md",
+      "note": "No approved image; provide purpose-specific alt text when one exists."
+    },
+    {
+      "id": "introduce-the-decision-a-table-supports",
+      "status": "applied",
+      "route": "README.md",
+      "note": "System and tool tables introduced by purpose."
+    },
+    {
+      "id": "keep-a-single-comparison-dimension-per-column",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Each table column holds one category of information."
+    },
+    {
+      "id": "define-the-meaning-of-unavailable-table-cells",
+      "status": "applied",
+      "route": "EVIDENCE.md",
+      "note": "Unmeasured capabilities listed explicitly rather than ambiguous blanks."
+    },
+    {
+      "id": "sort-comparison-entries-by-reader-decision",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Quickstart prior to evidence and advanced details."
+    },
+    {
+      "id": "use-a-list-instead-of-a-layout-only-table",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Roadmap as ordered list rather than layout table."
+    },
+    {
+      "id": "use-footnotes-for-nonblocking-reference-detail",
+      "status": "not_applicable",
+      "route": "README.md",
+      "note": "No footnotes needed for short high-priority prose."
+    },
+    {
+      "id": "use-labeled-callouts-at-the-point-of-action",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Status callout above instructions."
+    },
+    {
+      "id": "table-of-contents-or-jump-links",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Explicit jump links."
+    },
+    {
+      "id": "preserve-inbound-section-links-when-renaming-headings",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Preserved all original section headings in the expanded draft."
+    },
+    {
+      "id": "document-duplicate-heading-anchor-disambiguation",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Unique headings in main draft."
+    },
+    {
+      "id": "document-renderer-specific-link-syntax-fallback",
+      "status": "not_applicable",
+      "route": "README.md",
+      "note": "Standard Markdown used; no renderer-specific link fallback required."
+    },
+    {
+      "id": "separate-source-link-fragments-from-site-anchors",
+      "status": "not_applicable",
+      "route": "README.md",
+      "note": "No documentation-site anchor versus source-link divergence exists."
+    },
+    {
+      "id": "escape-literal-table-delimiter-in-inline-content",
+      "status": "not_applicable",
+      "route": "README.md",
+      "note": "No literal table delimiter needed in content cells."
+    },
+    {
+      "id": "fence-literal-markdown-syntax-examples",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Code fences used for commands and diagram."
+    },
+    {
+      "id": "separate-document-line-wrapping-from-intentional-rendered-breaks",
+      "status": "applied",
+      "route": "README.md",
+      "note": "No intentional render breaks disguised as wrapping."
+    },
+    {
+      "id": "check-keyboard-navigation-on-the-rendered-readme",
+      "status": "review_pending",
+      "route": "README.md",
+      "note": "Rendered keyboard navigation has not been run."
+    },
+    {
+      "id": "rendered-review-at-two-widths",
+      "status": "review_pending",
+      "route": "README.md",
+      "note": "Two-width visual review has not been run."
+    },
+    {
+      "id": "publish-text-resizing-behavior-without-content-loss",
+      "status": "review_pending",
+      "route": "README.md",
+      "note": "Text-resizing behavior has not been observed on rendered view."
+    },
+    {
+      "id": "record-focus-visibility-at-zoomed-layouts",
+      "status": "review_pending",
+      "route": "README.md",
+      "note": "Zoomed-focus visibility has not been measured; do not claim."
+    },
+    {
+      "id": "developer-entry-point",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Developer quickstart entry route."
+    },
+    {
+      "id": "offer-an-isolated-trial-command",
+      "status": "applied",
+      "route": "DEVELOPMENT.md",
+      "note": "Isolated trial checkout from user-selected directory."
+    },
+    {
+      "id": "first-successful-result-link",
+      "status": "applied",
+      "route": "README.md",
+      "note": "Direct link to prior successful first-action replay."
+    },
+    {
+      "id": "lightweight-link-verification",
+      "status": "verify_ci",
+      "route": "README.md",
+      "note": "Native reader will check committed local and same-repo routes; external links remain separately inspected and no general live link sweep claimed."
+    },
+    {
+      "id": "name-the-actual-execution-shell-in-ci",
+      "status": "applied",
+      "route": "DEVELOPMENT.md",
+      "note": "Actual Ubuntu bash CI and Windows alternatives stated."
+    },
+    {
+      "id": "document-a-waiting-state-and-its-completion-signal",
+      "status": "applied",
+      "route": "DEVELOPMENT.md",
+      "note": "Dependency wait and expected completion marker explained."
+    },
+    {
+      "id": "recovery-beside-the-failed-step",
+      "status": "applied",
+      "route": "DEVELOPMENT.md",
+      "note": "Troubleshooting beside commands."
+    },
+    {
+      "id": "diagnostic-decision-guide",
+      "status": "applied",
+      "route": "DEVELOPMENT.md",
+      "note": "Symptom-to-safe-action table."
+    },
+    {
+      "id": "combined-commit-proof",
+      "status": "applied",
+      "route": "EVIDENCE.md",
+      "note": "Candidate tree equivalence and workflow-only corrected integration distinguished."
+    },
+    {
+      "id": "artifact-verification-instructions",
+      "status": "applied",
+      "route": "EVIDENCE.md",
+      "note": "JAR checksum, separate Linux/PowerShell commands."
+    },
+    {
+      "id": "show-how-to-verify-the-artifact-s-producer",
+      "status": "applied",
+      "route": "EVIDENCE.md",
+      "note": "Source revision, workflow event and producing jobs identified."
+    },
+    {
+      "id": "document-ci-artifact-retention-window",
+      "status": "applied",
+      "route": "EVIDENCE.md",
+      "note": "Seven-day artifact expiry from actual metadata."
+    },
+    {
+      "id": "distinguish-workflow-job-output-from-an-artifact",
+      "status": "applied",
+      "route": "EVIDENCE.md",
+      "note": "JAR SHA and artifact ZIP digest distinguished."
+    },
+    {
+      "id": "document-superseded-workflow-run-semantics",
+      "status": "applied",
+      "route": "EVIDENCE.md",
+      "note": "Preserves initial failure, later exact successful run."
+    },
+    {
+      "id": "document-workflow-job-dependency-order",
+      "status": "applied",
+      "route": "EVIDENCE.md",
+      "note": "Three independent jobs; no manufactured dependency."
+    },
+    {
+      "id": "document-workflow-trigger-event-coverage",
+      "status": "applied",
+      "route": "EVIDENCE.md",
+      "note": "Integrated push and workflow dispatch triggers described."
+    },
+    {
+      "id": "explain-skipped-workflow-job-conditions",
+      "status": "applied",
+      "route": "EVIDENCE.md",
+      "note": "Skipped job is not pass."
+    },
+    {
+      "id": "explain-workflow-path-filter-applicability",
+      "status": "applied",
+      "route": "EVIDENCE.md",
+      "note": "Path filters limit which pushes initiate checks."
+    }
+  ]
+}

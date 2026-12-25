@@ -67,6 +67,25 @@
     "No visual asset or logo approved; none invented.",
     "No license chosen for product.",
     "Fresh-agent/user walkthrough not yet verified.",
-    "Candidate branch scope only; no homepage update."
-  ]
+    "Candidate branch scope only; no homepage update.",
+    "Rendered keyboard, zoom and two-width review pending; no approved graphical assets or repository topic/description settings changes."
+  ],
+  "selected_combination": "10-unified-master",
+  "selection_authorized": "2026-12-25 13:56 ET; owner selected Unified Master for draft only",
+  "technique_application": "TECHNIQUE-APPLICATION.json",
+  "techniques_total": 108,
+  "supporting_pages": [
+    "MECHANICAL-CORE.md",
+    "DEVELOPMENT.md",
+    "EVIDENCE.md",
+    "WORKSPACES.md",
+    "CHANGELOG.md"
+  ],
+  "planning_reference": "https://github.com/vixttha/Antwork/issues/3",
+  "prior_draft_verified": {
+    "head": "202ab77c588a6a14ee1d23767abbadd24375d913",
+    "run": 51831494247,
+    "navigation": "pass",
+    "first_action": "passed 185 scenarios"
+  }
 }
