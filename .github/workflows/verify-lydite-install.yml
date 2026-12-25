@@ -35,7 +35,23 @@ jobs:
           assert len(m['files'])==24
           expected={f['path'] for f in m['files']}
           tracked=set(subprocess.check_output(['git','ls-files'], text=True).splitlines())
-          assert tracked==expected|{'README.md','installation.json','.github/workflows/verify-lydite-install.yml','adopter/antwork-v003-cases.md'}
+          required=expected|{'README.md','installation.json','.github/workflows/verify-lydite-install.yml','adopter/antwork-v003-cases.md'}
+          assert required<=tracked, sorted(required-tracked)
+          extras=tracked-required
+          assert all(p.startswith('adopter/') for p in extras), sorted(extras)
+          for p in extras:
+              assert subprocess.check_output(['git','ls-files','-s',p],text=True).split()[0]=='100644',p
+          # Adopter records are intentionally independent of exact upstream package bytes.
+          q=json.loads(Path('adopter/independent-qa-v003/qa-gates.json').read_text())
+          gates=q['gates']
+          assert len(gates)==90 and len({g['id'] for g in gates})==90
+          assert all(g['execution']=='NOT RUN' and g['source_locator'] is None and g['test_locator'] is None for g in gates)
+          assert len({x for g in gates for x in g['required_extension_ids']})==12
+          assert len({x for g in gates for x in g['aliases']})==18
+          catalog=Path('adopter/antwork-v003-cases.md').read_text().splitlines()
+          parsed={row.split('|')[1].strip() for row in catalog if row.startswith('| MIC-AC-')}
+          assert parsed=={g['id'] for g in gates}
+          print('Independent QA plan: 90 gates, 12 extension assertions, 18 aliases; no runtime claims')
           for f in m['files']:
               assert subprocess.check_output(['git','hash-object',f['path']],text=True).strip()==f['blob'], f['path']
               mode=subprocess.check_output(['git','ls-files','-s',f['path']],text=True).split()[0]
