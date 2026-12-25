@@ -35,7 +35,7 @@ jobs:
           assert len(m['files'])==24
           expected={f['path'] for f in m['files']}
           tracked=set(subprocess.check_output(['git','ls-files'], text=True).splitlines())
-          required=expected|{'README.md','installation.json','.github/workflows/verify-lydite-install.yml','adopter/antwork-v003-cases.md'}
+          required=expected|{'README.md','installation.json','.github/workflows/verify-lydite-install.yml','.github/workflows/independent-mic-qa.yml','adopter/antwork-v003-cases.md'}
           assert required<=tracked, sorted(required-tracked)
           extras=tracked-required
           assert all(p.startswith('adopter/') for p in extras), sorted(extras)
