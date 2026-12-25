@@ -1,0 +1,84 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+group = project.maven_group
+version = project.mod_version
+
+base {
+    archivesName = project.archives_base_name
+}
+
+dependencyLocking {
+    lockAllConfigurations()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+}
+
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'antwork_gametest'
+        enableGameTests = true
+        enableClientGameTests = false
+        eula = true
+    }
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+}
+
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+tasks.register('unitTest', JavaExec) {
+    group = 'verification'
+    description = 'Executes deterministic pure-Java AntWork v0.0.1 foundation unit tests.'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'org.antwork.foundation.FoundationUnitTestSuite'
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('unitTest')
+}
+
+tasks.register('verifyFoundation') {
+    dependsOn tasks.named('build')
+    doLast {
+        assert gradle.gradleVersion == '9.8.0'
+        assert JavaVersion.current().majorVersion == '25'
+        assert !loom_version.toString().toUpperCase().contains('SNAPSHOT')
+        def archive = tasks.named('jar').get().archiveFile.get().asFile
+        def tree = zipTree(archive)
+        [
+            'fabric.mod.json',
+            'org/antwork/fabric/AntworkMod.class',
+            'org/antwork/fabric/AntworkServerRuntime.class',
+            'org/antwork/core/governance/FoundationManifest.class',
+            'org/antwork/core/identity/IdempotentLedger.class',
+            'org/antwork/core/simulation/TickBudgetScheduler.class',
+            'org/antwork/core/simulation/PopulationAccount.class',
+            'org/antwork/core/decision/MechanicalDecisionEngine.class',
+            'org/antwork/core/pheromone/SparsePheromoneField.class',
+            'org/antwork/core/biology/LifecycleRules.class',
+            'org/antwork/core/species/LasiusNigerProfile.class'
+        ].each { expected ->
+            assert tree.matching { include expected }.files.size() == 1 : "Missing ${expected} in ${archive}"
+        }
+        println "Verified AntWork v0.0.1 foundation JAR: Loom=${loom_version}, Gradle=${gradle.gradleVersion}, JDK=${System.getProperty('java.runtime.version')}"
+    }
+}

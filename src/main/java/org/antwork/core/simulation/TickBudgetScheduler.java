@@ -1,0 +1,104 @@
+package org.antwork.core.simulation;
+
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.Objects;
+import org.antwork.core.governance.ObligationTrace;
+
+/**
+ * Bounded tick scheduler separating authoritative critical work (never dropped)
+ * from advisory optional work (bounded queue; drops excess cleanly under overload).
+ */
+@ObligationTrace(
+        architecture = "AM-010",
+        workPackage = "WP-06",
+        features = {"FEAT-000016", "FEAT-000018"}
+)
+public final class TickBudgetScheduler {
+    public record ScheduledTask(String label, Runnable work) {
+        public ScheduledTask {
+            if (label == null || label.isBlank()) {
+                throw new IllegalArgumentException("label must be non-blank");
+            }
+            Objects.requireNonNull(work, "work");
+        }
+    }
+
+    public record TickReceipt(
+            long tick,
+            int criticalExecuted,
+            int optionalExecuted,
+            int optionalDeferred,
+            int optionalDropped
+    ) {}
+
+    private final int maxOptionalQueueSize;
+    private final Deque<ScheduledTask> criticalQueue = new ArrayDeque<>();
+    private final Deque<ScheduledTask> optionalQueue = new ArrayDeque<>();
+    private int droppedOptionalSinceLastTick = 0;
+    private long droppedOptionalTotal = 0L;
+
+    public TickBudgetScheduler(int maxOptionalQueueSize) {
+        if (maxOptionalQueueSize < 0) {
+            throw new IllegalArgumentException("maxOptionalQueueSize must be >= 0: " + maxOptionalQueueSize);
+        }
+        this.maxOptionalQueueSize = maxOptionalQueueSize;
+    }
+
+    public void enqueueCritical(String label, Runnable task) {
+        criticalQueue.addLast(new ScheduledTask(label, task));
+    }
+
+    public boolean enqueueOptional(String label, Runnable task) {
+        Objects.requireNonNull(task, "task");
+        if (label == null || label.isBlank()) {
+            throw new IllegalArgumentException("label must be non-blank");
+        }
+        if (optionalQueue.size() >= maxOptionalQueueSize) {
+            droppedOptionalSinceLastTick++;
+            droppedOptionalTotal++;
+            return false;
+        }
+        optionalQueue.addLast(new ScheduledTask(label, task));
+        return true;
+    }
+
+    public TickReceipt runTick(long tick, int maxOperationsThisTick) {
+        if (maxOperationsThisTick < 1) {
+            throw new IllegalArgumentException("maxOperationsThisTick must be >= 1: " + maxOperationsThisTick);
+        }
+
+        int budget = maxOperationsThisTick;
+        int criticalExecuted = 0;
+        while (budget > 0 && !criticalQueue.isEmpty()) {
+            ScheduledTask task = criticalQueue.removeFirst();
+            task.work().run();
+            criticalExecuted++;
+            budget--;
+        }
+
+        int optionalExecuted = 0;
+        while (budget > 0 && !optionalQueue.isEmpty()) {
+            ScheduledTask task = optionalQueue.removeFirst();
+            task.work().run();
+            optionalExecuted++;
+            budget--;
+        }
+
+        int dropped = droppedOptionalSinceLastTick;
+        droppedOptionalSinceLastTick = 0;
+        return new TickReceipt(tick, criticalExecuted, optionalExecuted, optionalQueue.size(), dropped);
+    }
+
+    public int pendingCriticalCount() {
+        return criticalQueue.size();
+    }
+
+    public int pendingOptionalCount() {
+        return optionalQueue.size();
+    }
+
+    public long droppedOptionalTotal() {
+        return droppedOptionalTotal;
+    }
+}
