@@ -35,7 +35,7 @@ jobs:
           assert len(m['files'])==24
           expected={f['path'] for f in m['files']}
           tracked=set(subprocess.check_output(['git','ls-files'], text=True).splitlines())
-          assert tracked==expected|{'README.md','installation.json','.github/workflows/verify-lydite-install.yml'}
+          assert tracked==expected|{'README.md','installation.json','.github/workflows/verify-lydite-install.yml','adopter/antwork-v003-cases.md'}
           for f in m['files']:
               assert subprocess.check_output(['git','hash-object',f['path']],text=True).strip()==f['blob'], f['path']
               mode=subprocess.check_output(['git','ls-files','-s',f['path']],text=True).split()[0]
@@ -43,6 +43,8 @@ jobs:
           print('24 upstream files verified against pinned source blobs and modes')
           PY
           python test-vault/validate_catalog.py
+          python test-vault/validate_catalog.py --catalog adopter/antwork-v003-cases.md | tee "$RUNNER_TEMP/mic-catalog.log"
+          grep -Fx 'Test Vault: 90 unique cases across 1 topics.' "$RUNNER_TEMP/mic-catalog.log"
           bad="$(mktemp)"
           sed 's/| P0 |/| P9 |/' test-vault/cases.md > "$bad"
           if python test-vault/validate_catalog.py --catalog "$bad"; then
@@ -67,4 +69,5 @@ jobs:
           path: |
             ${{ runner.temp }}/java.json
             ${{ runner.temp }}/bash.json
+            ${{ runner.temp }}/mic-catalog.log
           if-no-files-found: error
