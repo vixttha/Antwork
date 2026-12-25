@@ -15,6 +15,16 @@ dependencies {
     implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
 }
 
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'antwork_phase0_probe_test'
+        enableGameTests = true
+        enableClientGameTests = false
+        eula = true
+    }
+}
+
 java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(25)
