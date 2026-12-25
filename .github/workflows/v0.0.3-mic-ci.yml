@@ -101,6 +101,16 @@ jobs:
                   if tok.lower() in lower:
                       errors.append(f'{jf}: forbidden LAW-001 token {tok!r}')
 
+          import csv, subprocess
+          frozen_blobs = {
+              'docs/evidence/obligation-index.csv': '690f2235c063e5f0c3b8a33c4dcda25fcedaa260',
+              'docs/architecture/mic-v0.0.3/MIC-planning-matrix.json': 'ee393af7c0c3a9cee7d7680d42f9d357e1a92041',
+              'src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java': '1808bfba974cd638f5925bfae668252b7aa60dcf',
+          }
+          for path_str, expected_sha in frozen_blobs.items():
+              actual_sha = subprocess.check_output(['git', 'rev-parse', f'HEAD:{path_str}'], text=True).strip()
+              if actual_sha != expected_sha:
+                  errors.append(f'{path_str}: frozen blob drift expected={expected_sha} actual={actual_sha}')
           with (root / 'docs/evidence/obligation-index.csv').open(newline='', encoding='utf-8') as handle:
               rows = list(csv.DictReader(handle))
           if (len(rows) != 590 or len({(r['architecture'], r['obligation']) for r in rows}) != 590
@@ -112,7 +122,7 @@ jobs:
               for e in errors:
                   print('FAIL:', e)
               sys.exit(1)
-          print(f'PASS: security, supply-chain, and LAW-001 scan passed ({len(main_java)} main Java files checked)')
+          print(f'PASS: security, supply-chain, frozen blobs, and LAW-001 scan passed ({len(main_java)} main Java files checked)')
           PY
 
   build-unit-reproducibility-and-server:
@@ -159,6 +169,8 @@ jobs:
             sha256sum gradle/wrapper/gradle-wrapper.jar gradle/wrapper/gradle-wrapper.properties gradle.lockfile
           } 2>&1 | tee build-evidence.log
           grep -n "ANTWORK_V002_UNIT_TESTS_PASSED] total=185" build-evidence.log
+          grep -F '[ANTWORK_MIC_SIX_BOUNDARIES_PASSED] total=14' build-evidence.log
+          grep -F '[ANTWORK_MIC_WITNESSES_PASSED] independent_exec=84 extensions_exec=12 total_exec=96' build-evidence.log
           grep -F '[ANTWORK_MIC_FIXTURE_CHECKS_PASSED]' build-evidence.log
       - name: Dedicated-server startup smoke probe
         shell: bash
@@ -244,7 +256,28 @@ jobs:
           javac --release 25 -d /tmp/mic-classes @/tmp/sources.txt
           java -cp /tmp/mic-classes org.antwork.foundation.FoundationUnitTestSuite | tee /tmp/foundation.log
           grep -F '[ANTWORK_V002_UNIT_TESTS_PASSED] total=185' /tmp/foundation.log
-          java -cp /tmp/mic-classes org.antwork.mic.MicFixtureSuite | tee /tmp/mic.log
+          java -Dmic.receipt.out=/tmp/mic-witness-receipts.json -cp /tmp/mic-classes org.antwork.mic.MicFixtureSuite | tee /tmp/mic.log
+          grep -F '[ANTWORK_MIC_SIX_BOUNDARIES_PASSED] total=14' /tmp/mic.log
+          grep -F '[ANTWORK_MIC_WITNESSES_PASSED] independent_exec=84 extensions_exec=12 total_exec=96' /tmp/mic.log
           grep -F '[ANTWORK_MIC_FIXTURE_CHECKS_PASSED]' /tmp/mic.log
+          python3 - <<'PY'
+          import json
+          d = json.load(open('/tmp/mic-witness-receipts.json', encoding='utf-8'))
+          assert d['independent_exec'] == 84 and d['extensions_exec'] == 12 and d['total_exec'] == 96
+          assert len(d['gates']) == 96 and all(g['status'] == 'PASS' and g['assertions'] > 0 for g in d['gates'])
+          print('PASS: mic-witness-receipts.json verified (96/96 PASS, all assertions > 0)')
+          PY
           java -Xmx768m -cp /tmp/mic-classes org.antwork.mic.MicFixtureSuite endurance | tee /tmp/endurance.log
           for ticks in 1200 12000 72000 576000 1728000; do grep -F "[ANTWORK_MIC_ENDURANCE] ticks=$ticks ants=16" /tmp/endurance.log; done
+      - name: Retain pure-Java witness evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v0.0.3-mic-witness-evidence
+          path: |
+            /tmp/foundation.log
+            /tmp/mic.log
+            /tmp/endurance.log
+            /tmp/mic-witness-receipts.json
+          if-no-files-found: warn
+          retention-days: 7

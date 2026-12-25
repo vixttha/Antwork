@@ -7,12 +7,12 @@ import org.antwork.core.species.*;
 import static org.antwork.core.mic.BrainContracts.*;
 import static org.antwork.core.mic.BehaviorMachine.*;
 
-/** Fixture-only coordinator. No Minecraft world/resource mutations; all mutations confined to one thread. */
+/** Fixture-only coordinator with per-agent fail-stop isolation. No Minecraft world/resource mutations; confined to one thread. */
 public final class HeadlessMicRuntime {
     public record TickOutcome(Optional<MechanicalBrain.Receipt> receipt,int claims,int signals){}
     private static final class Agent {
         final MechanicalBrain brain;final MechanicalMemory memory;
-        final Scope scope;ColonyWork.Claim claim;
+        final Scope scope;ColonyWork.Claim claim;boolean failed;
         Agent(MechanicalBrain b,Scope scope){brain=b;this.scope=scope;memory=new MechanicalMemory(MechanicalMemory.Type.DISCOVERY,scope);}
     }
     private final Thread owner=Thread.currentThread();
@@ -21,16 +21,20 @@ public final class HeadlessMicRuntime {
     private final Set<Scope> scopes=new HashSet<>();
     private final RouteNetwork routes=new RouteNetwork();
     private final ColonyWork work=new ColonyWork();private final ScopedSignals signals=new ScopedSignals();private final FixtureNavigation navigation=new FixtureNavigation();
-    private boolean failed;
     public HeadlessMicRuntime(SpeciesRegistry registry,long seed){this.registry=Objects.requireNonNull(registry);if(!registry.isFrozen())throw new IllegalArgumentException("registry");this.seed=seed;}
-    private void guard(){if(Thread.currentThread()!=owner||failed)throw new IllegalStateException("fixture authority unavailable");}
+    private void guard(){if(Thread.currentThread()!=owner)throw new IllegalStateException("fixture authority unavailable");}
     public boolean publishDemand(ColonyWork.Demand d,long tick){guard();return work.publish(d,tick);}
     public int sample(ScopedSignals.Cell cell,long tick){guard();return signals.sample(cell,tick);}
     public int routes(){guard();return routes.size();}
     public boolean invalidateRoute(RouteNetwork.Edge edge){guard();return routes.invalidate(edge);}
     public Optional<RouteNetwork.Observation> route(RouteNetwork.Edge edge,long tick,long revision){guard();return routes.read(edge,tick,revision);}
     public int claims(){guard();return work.activeClaims();}
-    public boolean maintainSignals(long tick,int budget,Set<ScopedSignals.Cell> loaded){guard();signals.begin(tick);return signals.advance(tick,budget,loaded);}
+    public boolean isAgentFailed(AntId id){guard();Agent a=agents.get(id);return a!=null&&a.failed;}
+    public boolean maintainSignals(long tick,int budget,Set<ScopedSignals.Cell> loaded){
+        guard();
+        if(!signals.isStaged()&&!signals.begin(tick))return false;
+        return signals.advance(tick,budget,loaded);
+    }
     private Agent agent(Snapshot s){
         Agent a=agents.get(s.bio().id());
         if(a!=null){if(!a.scope.equals(s.scope()))throw new IllegalArgumentException("scope migration deferred");return a;}
@@ -66,13 +70,14 @@ public final class HeadlessMicRuntime {
     }
     /** Fixture-supplied blocked target receipts, never a live world query. */
     public TickOutcome tick(Snapshot s,Map<Goal,Integer> urgency,Set<String> blocked){
-        guard();Objects.requireNonNull(urgency);Objects.requireNonNull(blocked);
+        guard();Objects.requireNonNull(s);Objects.requireNonNull(urgency);Objects.requireNonNull(blocked);
         if(urgency.size()>6)throw new IllegalArgumentException("urgency cap");
         urgency.forEach((k,v)->{Objects.requireNonNull(k);bp(v);});
         if(blocked.size()>MAX_TARGETS)throw new IllegalArgumentException("blocked target cap");
         blocked.forEach(BrainContracts::key);
-        registry.getOrThrow(s.bio().speciesId());
+        BrainContracts.validateProfile(registry.getOrThrow(s.bio().speciesId()),s.profileVersion());
         Agent a=agent(s);
+        if(a.failed)throw new IllegalStateException("agent fail-stop");
         // Release invalid lease before asking the brain to make another decision.
         if(a.claim!=null&&(!work.valid(a.claim,s.tick(),s.revision())||s.emergency()||s.bio().stage()==LifeStage.DEAD
             ||s.fidelity()!=org.antwork.core.simulation.FidelityTier.INDIVIDUAL||demand(s,a.claim.target().target()).isEmpty()))release(a);
@@ -108,7 +113,7 @@ public final class HeadlessMicRuntime {
             Optional<MechanicalBrain.Receipt> receipt=a.brain.accept(s,i,result);
             if(receipt.isEmpty()){
                 if(acquired!=null)work.release(acquired);
-                failed=true;throw new IllegalStateException("unconfirmed fixture effect");
+                release(a);a.failed=true;throw new IllegalStateException("unconfirmed fixture effect");
             }
             if(result==Result.SUCCESS){
                 if(acquired!=null)a.claim=acquired;
@@ -121,6 +126,9 @@ public final class HeadlessMicRuntime {
                 }
             }else release(a);
             return new TickOutcome(receipt,work.activeClaims(),signals.size());
-        }catch(RuntimeException|Error e){failed=true;throw e;}
+        }catch(RuntimeException|Error e){
+            if(acquired!=null)work.release(acquired);
+            release(a);a.failed=true;throw e;
+        }
     }
 }

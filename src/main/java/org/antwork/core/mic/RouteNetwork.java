@@ -1,7 +1,7 @@
 package org.antwork.core.mic;
 import java.util.*;
 import static org.antwork.core.mic.BrainContracts.*;
-/** Sparse, scoped observations, never a source of movement authority. */
+/** Sparse, scoped observations with monotonic clock/revision protection, never a source of movement authority. */
 public final class RouteNetwork {
     public static final int PER_SCOPE=256, GLOBAL=2048, SCOPES=64;
     public record Edge(Scope scope,Position from,Position to) {
@@ -21,7 +21,10 @@ public final class RouteNetwork {
         Target t=s.validTarget(target).orElse(null);
         if(t==null||t.origin()!=Origin.LOCAL||s.position().equals(t.pos()))return false;
         Edge e=new Edge(s.scope(),s.position(),t.pos());
-        if(!edges.containsKey(e)){
+        Observation old=edges.get(e);
+        if(old!=null&&(s.revision()<old.revision()||(s.revision()==old.revision()&&s.tick()<old.observed())))
+            throw new IllegalArgumentException("stale route observation");
+        if(old==null){
             if(edges.size()>=GLOBAL||counts.getOrDefault(e.scope,0)>=PER_SCOPE||!counts.containsKey(e.scope)&&counts.size()>=SCOPES)return false;
             counts.merge(e.scope,1,Integer::sum);
         }

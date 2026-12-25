@@ -96,6 +96,34 @@ public final class BrainContracts {
         return switch(g){case EXPLORE->s.expressed.exploration;case SURVIVE->BP-s.expressed.riskTolerance;
             case SOCIAL,FORAGE->BP-s.expressed.recruitmentThreshold;default->5000;};
     }
+    public static final Set<String> KNOWN_BEHAVIORS = Set.of(
+            "claustral_founding",
+            "egg_laying",
+            "brood_care",
+            "foraging",
+            "trail_recruitment",
+            "stigmergic_excavation",
+            "nest_defense",
+            "alarm_response",
+            "discovery_scouting"
+    );
+    public static void validateProfile(SpeciesProfile profile, String profileVersion) {
+        Objects.requireNonNull(profile, "profile");
+        key(profileVersion);
+        Objects.requireNonNull(profile.id(), "profile.id");
+        Set<Caste> castes = Objects.requireNonNull(profile.supportedCastes(), "supportedCastes");
+        if (castes.isEmpty()) throw new IllegalArgumentException("empty supportedCastes");
+        Set<String> behaviors = Objects.requireNonNull(profile.supportedBehaviors(), "supportedBehaviors");
+        for (String token : behaviors) {
+            key(token);
+            if (!KNOWN_BEHAVIORS.contains(token))
+                throw new IllegalArgumentException("unknown capability token: " + token);
+        }
+        if (profile.claustralEggCostMicro() <= 0L)
+            throw new IllegalArgumentException("invalid claustralEggCostMicro");
+        if (profile.diapauseEntryTempTenthsC() > profile.minDevelopmentTempTenthsC())
+            throw new IllegalArgumentException("invalid temperature range");
+    }
     /** Validate the immutable candidate payload before an authoritative tick is consumed. */
     public static void validateCandidates(Snapshot s,List<Candidate> input) {
         Objects.requireNonNull(input);

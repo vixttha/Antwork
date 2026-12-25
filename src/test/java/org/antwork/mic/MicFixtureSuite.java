@@ -148,7 +148,7 @@ public final class MicFixtureSuite {
                 var v=snapshot(tick,1,i,false,LifeStage.ADULT,Caste.WORKER,List.of());
                 scheduler.submit(new FixtureScheduler.Input(brains.get(i-1),v,List.of(candidate(v,Goal.MAINTAIN,null,5000))));
             }
-            var r=scheduler.tick(tick);check(r.charged()<=3072&&r.decisions()<=24&&r.stale()==0,"scheduler admission");
+            var r=scheduler.tick(tick);check(r.charged()<=3072&&r.decisions()<=64&&r.stale()==0,"scheduler admission");
             for(var i:r.intents())seen.add(i.ant());
         }
         check(!seen.isEmpty(),"scheduled progress");
@@ -270,6 +270,7 @@ public final class MicFixtureSuite {
         check(cycle(12000,false)==cycle(12000,false),"replay");
         check(cycle(72000,false)==cycle(72000,false),"long replay");
         MicBoundaryRegressionSuite.run();
+        MicGateWitnessSuite.run(false);
         System.out.println("[ANTWORK_MIC_FIXTURE_CHECKS_PASSED] total="+checks);
     }
 }

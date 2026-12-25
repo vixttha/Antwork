@@ -53,8 +53,9 @@ tasks.register('unitTest', JavaExec) {
 }
 
 tasks.named('test') {
-    // Pure-Java foundation unit tests run via unitTest (JavaExec) to preserve lockfile purity without adding JUnit.
+    // Pure-Java foundation and MIC tests run via unitTest/micFixtureTest (JavaExec) to preserve lockfile purity without adding JUnit.
     failOnNoDiscoveredTests = false
+    dependsOn tasks.named('unitTest'), tasks.named('micFixtureTest')
 }
 
 tasks.named('check') {

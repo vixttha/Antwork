@@ -45,13 +45,16 @@ public final class BehaviorMachine {
     public static final class Cursor {
         private static final class Frame {final Node node;int index;Frame(Node n){node=n;}}
         private final Deque<Frame> frames=new ArrayDeque<>();
-        private boolean done,cancelled; private Result result;private Action outstanding;private NodeType outstandingType;
+        private boolean done,cancelled; private Result result;private Action outstanding;private NodeType outstandingType;private int lastStepUnits;
         public Cursor(Node root){validate(root);frames.push(new Frame(root));}
+        public int lastStepUnits(){return lastStepUnits;}
         public Optional<Action> next(int budget){
             if(budget<1||budget>32)throw new IllegalArgumentException("tree slice");
+            lastStepUnits=0;
             if(done||cancelled)return Optional.empty();
             if(outstanding!=null)return Optional.of(outstanding);
             while(budget-->0&&!frames.isEmpty()){
+                lastStepUnits++;
                 Frame f=frames.peek();Node n=f.node;
                 if(n.type==NodeType.ACTION||n.type==NodeType.CONDITION){outstanding=n.action;outstandingType=n.type;return Optional.of(outstanding);}
                 frames.push(new Frame(n.children.get(f.index)));
@@ -74,15 +77,17 @@ public final class BehaviorMachine {
         public boolean cancel(){if(done||cancelled)return false;cancelled=true;frames.clear();outstanding=null;outstandingType=null;return true;}
         public Optional<Result> result(){return Optional.ofNullable(result);}
     }
-    private State state=State.IDLE;private long tick=-1;private int transitions;
+    private State state=State.IDLE;private long tick=-1;private int transitions;private String lastReason="initial";
     public State state(){return state;}
+    public String lastReason(){return lastReason;}
     public boolean transition(long at,State next,boolean authoritativeDeath,boolean validCachedPlan){
         Objects.requireNonNull(next);
         if(at<0||at<tick)throw new IllegalArgumentException("stale tick");
         if(at!=tick){tick=at;transitions=0;}
-        if(state==State.TERMINAL)return false;
-        if(authoritativeDeath){state=State.TERMINAL;transitions++;return true;}
-        if(transitions>=4||next==State.TERMINAL)return false;
+        if(state==State.TERMINAL){lastReason="terminal_locked";return false;}
+        if(authoritativeDeath){state=State.TERMINAL;transitions++;lastReason="authoritative_death";return true;}
+        if(transitions>=4){lastReason="transition_cap";return false;}
+        if(next==State.TERMINAL){lastReason="illegal_edge";return false;}
         boolean valid=switch(state){
             case IDLE->next==State.SENSING;
             case SENSING->next==State.PLANNING||(next==State.EXECUTING&&validCachedPlan)||next==State.RECOVERING;
@@ -92,6 +97,7 @@ public final class BehaviorMachine {
             case RECOVERING->next==State.IDLE;
             case TERMINAL->false;
         };
-        if(valid){state=next;transitions++;}return valid;
+        if(valid){state=next;transitions++;lastReason="legal_transition";}else{lastReason="illegal_edge";}
+        return valid;
     }
 }
