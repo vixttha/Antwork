@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000005",
+  "title": "Colony task allocation",
+  "summary": "AM-004: demand and exclusive reservations.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [],
+  "acceptance_criteria": [
+    "No task or resource is claimed twice."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

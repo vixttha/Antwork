@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "IDEA-000012",
+  "title": "Performance calibration",
+  "summary": "Benchmark fidelity transitions and budgets on representative hardware.",
+  "kind": "research",
+  "origin": {
+    "created_by": "joint",
+    "source": "AntWork foundational planning AM-MBA-001 through AM-011; captured from conversation, not implementation evidence"
+  },
+  "lifecycle_status": "captured",
+  "implementation_status": "not_planned",
+  "testing": {
+    "status": "untested"
+  },
+  "importance": "unknown",
+  "complexity": "unknown",
+  "categories": [
+    "engineering"
+  ],
+  "benefits": [
+    "Scalable simulation"
+  ],
+  "risks": [
+    "Unverified performance thresholds"
+  ],
+  "related_ideas": [],
+  "evidence": []
+}

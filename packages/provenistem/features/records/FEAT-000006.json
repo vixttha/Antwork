@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000006",
+  "title": "Colony identity and social behavior",
+  "summary": "Affiliation, recognition, brood care and queen succession rules.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [],
+  "acceptance_criteria": [
+    "Identity survives save/load without duplication."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

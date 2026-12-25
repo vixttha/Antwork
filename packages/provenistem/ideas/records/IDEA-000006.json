@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "IDEA-000006",
+  "title": "Mixed-lineage chambers",
+  "summary": "Explore constrained coexistence and inheritance rules.",
+  "kind": "feature",
+  "origin": {
+    "created_by": "joint",
+    "source": "AntWork foundational planning AM-MBA-001 through AM-011; captured from conversation, not implementation evidence"
+  },
+  "lifecycle_status": "captured",
+  "implementation_status": "not_planned",
+  "testing": {
+    "status": "untested"
+  },
+  "importance": "unknown",
+  "complexity": "unknown",
+  "categories": [
+    "habitat"
+  ],
+  "benefits": [
+    "Colony variety"
+  ],
+  "risks": [
+    "Compatibility and identity complexity"
+  ],
+  "related_ideas": [],
+  "evidence": []
+}

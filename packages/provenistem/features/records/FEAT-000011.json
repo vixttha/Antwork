@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000011",
+  "title": "Companion loyalty",
+  "summary": "AM-008: individual loyalty distinct from colony affiliation.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [],
+  "acceptance_criteria": [
+    "Loyalty cannot bypass ownership or biological gates."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

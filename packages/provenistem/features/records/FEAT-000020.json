@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000020",
+  "title": "Player-facing ant progression",
+  "summary": "Discovery, observation, colony stewardship and gated specialization.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000004",
+    "IDEA-000007",
+    "IDEA-000010"
+  ],
+  "acceptance_criteria": [
+    "Progression does not bypass ecology or genetics."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

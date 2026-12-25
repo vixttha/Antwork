@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000014",
+  "title": "Permanent death and rescue",
+  "summary": "Emergency rescue before irreversible death.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [],
+  "acceptance_criteria": [
+    "Dead ants cannot be resurrected by reload or transfer."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "IDEA-000009",
+  "title": "Colony warfare influence",
+  "summary": "Explore indirect player influence over natural conflicts.",
+  "kind": "feature",
+  "origin": {
+    "created_by": "joint",
+    "source": "AntWork foundational planning AM-MBA-001 through AM-011; captured from conversation, not implementation evidence"
+  },
+  "lifecycle_status": "captured",
+  "implementation_status": "not_planned",
+  "testing": {
+    "status": "untested"
+  },
+  "importance": "unknown",
+  "complexity": "unknown",
+  "categories": [
+    "combat"
+  ],
+  "benefits": [
+    "Emergent gameplay"
+  ],
+  "risks": [
+    "Griefing and runaway conflict"
+  ],
+  "related_ideas": [],
+  "evidence": []
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000003",
+  "title": "Biological life cycle",
+  "summary": "AM-002: egg, larva, pupa, adult and death.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [],
+  "acceptance_criteria": [
+    "Transitions conserve individuals and respect developmental gates."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

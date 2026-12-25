@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000004",
+  "title": "Species profiles",
+  "summary": "AM-003: shared engine with species-specific traits and castes.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [],
+  "acceptance_criteria": [
+    "Unsupported castes and behaviors are rejected."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000009",
+  "title": "Nest and chamber system",
+  "summary": "AM-006: nest construction, storage and brood habitat.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [],
+  "acceptance_criteria": [
+    "Chamber capacity and resource conservation hold."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

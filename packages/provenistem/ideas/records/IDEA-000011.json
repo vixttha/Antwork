@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "IDEA-000011",
+  "title": "Species evidence dossier",
+  "summary": "Verify taxonomy, founding, diet, morphology and ecology against reliable references.",
+  "kind": "research",
+  "origin": {
+    "created_by": "joint",
+    "source": "AntWork foundational planning AM-MBA-001 through AM-011; captured from conversation, not implementation evidence"
+  },
+  "lifecycle_status": "captured",
+  "implementation_status": "not_planned",
+  "testing": {
+    "status": "untested"
+  },
+  "importance": "unknown",
+  "complexity": "unknown",
+  "categories": [
+    "research"
+  ],
+  "benefits": [
+    "Biological accuracy"
+  ],
+  "risks": [
+    "Incomplete or conflicting sources"
+  ],
+  "related_ideas": [],
+  "evidence": []
+}

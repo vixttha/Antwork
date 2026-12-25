@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "IDEA-000010",
+  "title": "Ant encyclopedia",
+  "summary": "Explore in-game species, caste and behavior discovery records.",
+  "kind": "feature",
+  "origin": {
+    "created_by": "joint",
+    "source": "AntWork foundational planning AM-MBA-001 through AM-011; captured from conversation, not implementation evidence"
+  },
+  "lifecycle_status": "captured",
+  "implementation_status": "not_planned",
+  "testing": {
+    "status": "untested"
+  },
+  "importance": "unknown",
+  "complexity": "unknown",
+  "categories": [
+    "interface"
+  ],
+  "benefits": [
+    "Readable biological learning"
+  ],
+  "risks": [
+    "Content maintenance"
+  ],
+  "related_ideas": [],
+  "evidence": []
+}

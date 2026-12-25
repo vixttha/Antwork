@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000018",
+  "title": "Performance budgets and diagnostics",
+  "summary": "Bounded pathfinding, scheduling, graceful degradation and decision traces.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000012"
+  ],
+  "acceptance_criteria": [
+    "Overload degrades optional work without losing authoritative state."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

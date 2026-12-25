@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000010",
+  "title": "Ecological survival",
+  "summary": "AM-007: food, water, climate, predators and resource scarcity.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [],
+  "acceptance_criteria": [
+    "Starvation and environmental hazards remain meaningful."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

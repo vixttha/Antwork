@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "IDEA-000003",
+  "title": "Natural, Extended and Fantasy presets",
+  "summary": "Explore separate realism boundaries for inherited specializations.",
+  "kind": "feature",
+  "origin": {
+    "created_by": "joint",
+    "source": "AntWork foundational planning AM-MBA-001 through AM-011; captured from conversation, not implementation evidence"
+  },
+  "lifecycle_status": "captured",
+  "implementation_status": "not_planned",
+  "testing": {
+    "status": "untested"
+  },
+  "importance": "unknown",
+  "complexity": "unknown",
+  "categories": [
+    "genetics"
+  ],
+  "benefits": [
+    "Supports multiple play styles"
+  ],
+  "risks": [
+    "Preset migration and balance"
+  ],
+  "related_ideas": [],
+  "evidence": []
+}

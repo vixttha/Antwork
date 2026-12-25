@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000001",
+  "title": "Mechanical decision engine",
+  "summary": "AM-MBA-001: gated utility selection, state machines, bounded planning and seeded randomness.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [],
+  "acceptance_criteria": [
+    "No runtime model calls; identical seeded inputs reproduce decisions."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

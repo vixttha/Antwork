@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000016",
+  "title": "Adaptive simulation fidelity",
+  "summary": "AM-010: individual, cohort, colony and regional representation.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000012"
+  ],
+  "acceptance_criteria": [
+    "Transitions conserve population, custody and resources."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

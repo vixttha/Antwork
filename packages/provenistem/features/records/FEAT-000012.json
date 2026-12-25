@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000012",
+  "title": "Portable ant habitat",
+  "summary": "Backpack mini-anthill, limited advanced production and persistent loss.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000008"
+  ],
+  "acceptance_criteria": [
+    "Transfer and recovery never duplicate ants or inventories."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

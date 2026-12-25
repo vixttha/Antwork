@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "IDEA-000007",
+  "title": "Ancestral colony stewardship",
+  "summary": "Explore player-maintained ancestral colonies.",
+  "kind": "feature",
+  "origin": {
+    "created_by": "joint",
+    "source": "AntWork foundational planning AM-MBA-001 through AM-011; captured from conversation, not implementation evidence"
+  },
+  "lifecycle_status": "captured",
+  "implementation_status": "not_planned",
+  "testing": {
+    "status": "untested"
+  },
+  "importance": "unknown",
+  "complexity": "unknown",
+  "categories": [
+    "progression"
+  ],
+  "benefits": [
+    "Long-term attachment"
+  ],
+  "risks": [
+    "Maintenance burden"
+  ],
+  "related_ideas": [],
+  "evidence": []
+}

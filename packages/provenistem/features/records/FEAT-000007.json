@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000007",
+  "title": "Genetics and inheritance",
+  "summary": "AM-005: bounded inherited traits and developmental expression.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [],
+  "acceptance_criteria": [
+    "Offspring traits obey inheritance bounds."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000017",
+  "title": "Server authority and persistence",
+  "summary": "Authoritative state, durable events and bounded asynchronous work.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [],
+  "acceptance_criteria": [
+    "Stale results and duplicate events cannot mutate state twice."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

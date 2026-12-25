@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000019",
+  "title": "Species 001 starter colony",
+  "summary": "AM-011 candidate black garden ant, with founding, foraging, brood and defense.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000001",
+    "IDEA-000002",
+    "IDEA-000011"
+  ],
+  "acceptance_criteria": [
+    "Starter colony completes its life cycle without unsupported soldier caste."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

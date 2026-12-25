@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "IDEA-000002",
+  "title": "Carpenter ant alternative",
+  "summary": "Evaluate Camponotus species as an alternative starter with worker size variation.",
+  "kind": "feature",
+  "origin": {
+    "created_by": "joint",
+    "source": "AntWork foundational planning AM-MBA-001 through AM-011; captured from conversation, not implementation evidence"
+  },
+  "lifecycle_status": "captured",
+  "implementation_status": "not_planned",
+  "testing": {
+    "status": "untested"
+  },
+  "importance": "unknown",
+  "complexity": "unknown",
+  "categories": [
+    "species"
+  ],
+  "benefits": [
+    "Distinct visual anatomy"
+  ],
+  "risks": [
+    "Species-specific nesting complexity"
+  ],
+  "related_ideas": [],
+  "evidence": []
+}
