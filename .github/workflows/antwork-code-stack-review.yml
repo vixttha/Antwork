@@ -1,0 +1,118 @@
+name: One-time Antwork Code Stack v0.0.2 review
+on:
+  push:
+    branches: ['Code-Stack']
+    paths: ['.github/workflows/antwork-code-stack-review.yml']
+permissions: {}
+jobs:
+  review:
+    if: github.actor == 'vixttha' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      manifest_sha: ${{ steps.review.outputs.manifest_sha }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12'
+      - name: Execute native static review twice and verify source bindings
+        id: review
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = "vixttha/Antwork"
+          test "$GITHUB_REF" = "refs/heads/Code-Stack"
+          test "$GITHUB_ACTOR" = vixttha
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          source=8358867bcbc51e72f168d1bf198bc07d3a43116e
+          template=60546fa78456211b94df660683b11e0e529e7b24
+          work="$RUNNER_TEMP/code-stack-review"
+          mkdir -p "$work"
+          python3 - <<'PY'
+          import json,subprocess
+          from pathlib import Path
+          m=json.loads(Path("install-manifest.json").read_text())
+          assert m["source_repository"]=="vixttha/Code-Stack" and m["source_commit"]=="60546fa78456211b94df660683b11e0e529e7b24" and m["target_repository"]=="vixttha/Antwork" and m["install_branch"]=="Code-Stack" and m["package_version"]=="v0.0.3.4"
+          assert len(m["package_files"])==35
+          for p,v in m["package_files"].items():
+              line=subprocess.check_output(["git","ls-tree","HEAD","--",p],text=True).strip()
+              mode,typ,blob=line.split("\t",1)[0].split()
+              assert mode==v["mode"] and typ=="blob" and blob==v["blob"],p
+          print("CODE_STACK_INSTALLATION_VERIFIED 35/35")
+          PY
+          git clone --no-checkout --single-branch --branch v0.0.2-foundation-hardening https://github.com/vixttha/Antwork.git "$work/project"
+          test "$(git -C "$work/project" rev-parse refs/remotes/origin/v0.0.2-foundation-hardening)" = "$source"
+          python3 tools/stack.py --repo "$work/project" --ref "$source" --project Antwork --template-commit "$template" --out "$work/state"
+          python3 tools/stack.py --repo "$work/project" --ref "$source" --project Antwork --template-commit "$template" --out "$work/repeat"
+          for file in code-stack.json REPORT.md receipt.json; do cmp "$work/state/$file" "$work/repeat/$file"; done
+          python3 - "$work" <<'PY'
+          import hashlib,json,pathlib,subprocess,sys
+          work=pathlib.Path(sys.argv[1]); state=work/"state"
+          r=json.loads((state/"receipt.json").read_text()); g=json.loads((state/"code-stack.json").read_text())
+          assert r["result"]=="pass" and r["source_commit"]=="8358867bcbc51e72f168d1bf198bc07d3a43116e" and r["template_commit"]=="60546fa78456211b94df660683b11e0e529e7b24" and r["package_version"]=="v0.0.3.4" and r["runtime_validated"] is False
+          assert g["source_commit"]==r["source_commit"] and g["source_repository"]=="vixttha/Antwork" and g["schema_version"]==3
+          assert not g["approved_decisions"], "No new technology decisions were explicitly approved; recommendations remain advisory"
+          for p,d in r["outputs_sha256"].items(): assert hashlib.sha256((state/p).read_bytes()).hexdigest()==d
+          entries=subprocess.check_output(["git","-C",str(work/"project"),"ls-tree","-r","-z","8358867bcbc51e72f168d1bf198bc07d3a43116e"]).decode().split("\0")
+          blobs={p.split("\t",1)[1]:p.split("\t",1)[0].split()[2] for p in entries if p}
+          assert len(blobs)==g["tracked_entries"]==r["tracked_entries"]
+          assert len(g["evidence"])==r["evidence_paths_bound"]
+          for p,e in g["evidence"].items(): assert blobs.get(p)==e["blob"], p
+          handoff={"schema_version":1,"target_repository":"vixttha/Antwork","target_branch":"v0.0.2-foundation-hardening","target_sha":"8358867bcbc51e72f168d1bf198bc07d3a43116e","package_source_sha":"60546fa78456211b94df660683b11e0e529e7b24","status":"idle","next_action":"Use revision-bound static recommendations for the existing foundation. Refresh when the candidate changes; obtain explicit owner decisions only for technology changes. Runtime CI evidence is separate. No new dependency or migration approved.","evidence_refs":["https://github.com/vixttha/Antwork/pull/1","https://github.com/vixttha/Antwork/actions/runs/51774766213","https://github.com/vixttha/Antwork/actions/runs/51775365137"]}
+          (state/"handoff.json").write_text(json.dumps(handoff,indent=2)+"\n")
+          print("CODE_STACK_VERIFIED",r["tracked_entries"],r["evidence_paths_bound"],r["recommendations"],json.dumps([(x["language"],x["verdict"]) for x in g["recommendations"]]))
+          PY
+          (cd "$work/state" && sha256sum REPORT.md code-stack.json receipt.json handoff.json > "$work/SHA256SUMS")
+          cp "$work/SHA256SUMS" "$work/state/SHA256SUMS"
+          echo "manifest_sha=$(sha256sum "$work/state/SHA256SUMS" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: antwork-code-stack-v002
+          path: ${{ runner.temp }}/code-stack-review/state
+          if-no-files-found: error
+  publish:
+    needs: review
+    if: github.actor == 'vixttha' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/download-artifact@v4
+        with:
+          name: antwork-code-stack-v002
+          path: ${{ runner.temp }}/verified
+      - name: Write only the four verified adopter state paths
+        shell: bash
+        env:
+          MANIFEST_SHA: ${{ needs.review.outputs.manifest_sha }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = "vixttha/Antwork"
+          test "$GITHUB_REF" = "refs/heads/Code-Stack"
+          test "$GITHUB_ACTOR" = vixttha
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/Code-Stack | cut -f1)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "0a92c26b647db83bc7d9739eca50c62f67354451"
+          test "$(git ls-remote origin refs/heads/v0.0.2-foundation-hardening | cut -f1)" = "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+          out="$RUNNER_TEMP/verified"
+          test "$(sha256sum "$out/SHA256SUMS" | cut -d' ' -f1)" = "$MANIFEST_SHA"
+          (cd "$out" && sha256sum -c SHA256SUMS)
+          for file in REPORT.md code-stack.json receipt.json handoff.json; do test ! -e "state/$file"; cp "$out/$file" "state/$file"; done
+          git add -- state/REPORT.md state/code-stack.json state/receipt.json state/handoff.json
+          git diff --cached --name-only | grep -vE '^state/(REPORT\.md|code-stack\.json|receipt\.json|handoff\.json)$' && exit 1 || true
+          git -c user.name="Antwork Code Stack" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Persist verified Code Stack analysis of Antwork v0.0.2"
+          test "$(git rev-parse HEAD^)" = "$GITHUB_SHA"
+          git push origin HEAD:refs/heads/Code-Stack
+          test "$(git ls-remote origin refs/heads/Code-Stack | cut -f1)" = "$(git rev-parse HEAD)"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "0a92c26b647db83bc7d9739eca50c62f67354451"
+          echo "CODE_STACK_PUBLISHED $(git rev-parse HEAD)"
