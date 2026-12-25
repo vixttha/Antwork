@@ -21,8 +21,13 @@ public final class ScopedSignals {
     private Iterator<Map.Entry<Cell,Integer>> cursor;
     private Map.Entry<Cell,Integer> current;private int neighbor,send;
     private boolean copying;
-    private long epoch=-1,lastEpoch=-1,loss,pendingLoss;
-    public int sample(Cell c,long tick){return lastEpoch>=0&&tick-lastEpoch>=40?0:published.getOrDefault(c,0);}
+    private long epoch=-1,lastEpoch=-1,latestPublishedTick=-1,loss,pendingLoss;
+    public int sample(Cell c,long tick){
+        if(tick<0)throw new IllegalArgumentException("negative signal read tick");
+        // This field exposes current published state, not historical versions.
+        if(tick<latestPublishedTick)return 0;
+        return lastEpoch>=0&&tick-lastEpoch>=40?0:published.getOrDefault(c,0);
+    }
     public int size(){return published.size();}
     public long loss(){return loss;}
     public int deposit(Cell c,int quality,int threshold,int crowd,long tick){
@@ -31,7 +36,7 @@ public final class ScopedSignals {
         int old=published.getOrDefault(c,0);int amount=(int)((1000L*(8-crowd)/8)*(BP-old)/BP);
         if(amount<=0)return 0;
         if(!published.containsKey(c)&&!admit(published,counts,c))return 0;
-        published.put(c,old+amount);if(lastEpoch<0)lastEpoch=tick;return amount;
+        published.put(c,old+amount);latestPublishedTick=Math.max(latestPublishedTick,tick);if(lastEpoch<0)lastEpoch=tick;return amount;
     }
     private static boolean admit(Map<Cell,Integer> m,Map<Scope,Integer> counts,Cell c){
         if(m.containsKey(c))return true;
@@ -57,7 +62,7 @@ public final class ScopedSignals {
             }
             if(current==null){
                 if(!cursor.hasNext()){
-                    published=staged;counts=stagingCounts;staged=null;cursor=null;lastEpoch=epoch;loss=Math.addExact(loss,pendingLoss);return true;
+                    published=staged;counts=stagingCounts;staged=null;cursor=null;lastEpoch=epoch;latestPublishedTick=Math.max(latestPublishedTick,tick);loss=Math.addExact(loss,pendingLoss);return true;
                 }
                 current=cursor.next();neighbor=0;send=Math.max(0,current.getValue()-250)/16;
                 if(send==0){current=null;continue;}
