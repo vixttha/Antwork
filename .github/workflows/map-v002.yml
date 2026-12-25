@@ -1,0 +1,170 @@
+name: Antwork Veraphify v0.0.2 candidate archive
+on:
+  push:
+    branches: [Veraphify]
+    paths: ['.github/workflows/map-v002.yml']
+permissions: {}
+jobs:
+  build-evidence:
+    if: github.actor == 'vixttha' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      manifest_sha: ${{ steps.build.outputs.manifest_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: antwork-v001-veraphify
+          run-id: 51777952218
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/prior
+      - name: Build, independently verify and preserve native archives
+        id: build
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = "vixttha/Antwork"
+          test "$GITHUB_REF" = "refs/heads/Veraphify"
+          test "$GITHUB_ACTOR" = vixttha
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          source=8358867bcbc51e72f168d1bf198bc07d3a43116e
+          prior=d674f3129bea53fdb9970636bebb1adda434e13f
+          prior_digest=8e7429a4fe72cddaf8d04714b799471d96116a5b54a1c0dbd1fa986779ac271a
+          cli="$GITHUB_WORKSPACE/veraphifiy.mjs"
+          work="$RUNNER_TEMP/map-v002"
+          record="$work/record"
+          mkdir -p "$record/archive" "$record/v0.0.1" "$record/v0.0.2"
+          cp -a "$RUNNER_TEMP/prior/archive/." "$record/archive/"
+          cp "$RUNNER_TEMP/prior/pins.json" "$record/v0.0.1/pins.json"
+          cp "$RUNNER_TEMP/prior/manifest.json" "$record/v0.0.1/manifest.json"
+          node "$cli" verify --archive "$record/archive" --project vixttha/Antwork --version v0.0.1 --source "$prior" --archive-sha256 "$prior_digest" > "$record/v0.0.1/verification.json"
+          python3 - "$record/v0.0.1/pins.json" "$prior" "$prior_digest" <<'PY'
+          import json,sys
+          p=json.load(open(sys.argv[1])); assert p["source"]==sys.argv[2] and p["archive_sha256"]==sys.argv[3]
+          PY
+          (cd "$record/archive" && sha256sum *.json > "$work/prior.sha256")
+          git init -q "$work/project"
+          git -C "$work/project" fetch --depth=1 https://github.com/vixttha/Antwork.git "$source"
+          git -C "$work/project" checkout --detach "$source"
+          test "$(git -C "$work/project" rev-parse HEAD)" = "$source"
+          git init -q "$work/kit"
+          git -C "$work/kit" fetch --depth=1 https://github.com/vixttha/Blender-Agent-Refinement-Toolkit.git 6af3c2025be3f51e02dca4e4502088c526aae6d1
+          git -C "$work/kit" checkout --detach FETCH_HEAD
+          kit="$work/kit/versions/v0.0.8"
+          python -m venv "$work/venv"
+          export PATH="$work/venv/bin:$PATH"
+          python -m pip install --require-hashes --no-deps --only-binary=:all: -r "$kit/requirements.txt"
+          python -m pip check
+          cp "$GITHUB_WORKSPACE/adopter/antwork-v002-manifest.json" "$record/v0.0.2/manifest.json"
+          export GRAPHIFY_QUERY_LOG_DISABLE=1 PYTHONHASHSEED=0
+          cd "$work/project"
+          python "$kit/evidence_map.py" "$record/v0.0.2/manifest.json" "$work/evidence" --verify-pr
+          python "$kit/evidence_map.py" "$record/v0.0.2/manifest.json" "$work/evidence" --check
+          node "$cli" import --archive "$record/archive" --project vixttha/Antwork --version v0.0.2 --source "$source" --checkout "$work/project" --evidence "$work/evidence" > "$record/v0.0.2/pins.json"
+          digest=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["archive_sha256"])' "$record/v0.0.2/pins.json")
+          node "$cli" verify --archive "$record/archive" --project vixttha/Antwork --version v0.0.2 --source "$source" --archive-sha256 "$digest" > "$record/v0.0.2/verification.json"
+          (cd "$record/archive" && sha256sum -c "$work/prior.sha256")
+          node "$cli" verify --archive "$record/archive" --project vixttha/Antwork --version v0.0.1 --source "$prior" --archive-sha256 "$prior_digest" > "$record/v0.0.1/verification.json"
+          python - "$record" "$cli" "$source" "$digest" <<'PY'
+          import json, pathlib, subprocess, sys, os, urllib.request
+          record=pathlib.Path(sys.argv[1]); cli,source,digest=sys.argv[2:]
+          m=json.loads((record/"v0.0.2/manifest.json").read_text())
+          lookups=[]
+          for f in m["features"]:
+              result=json.loads(subprocess.check_output(["node",cli,"lookup","--archive",str(record/"archive"),"--project","vixttha/Antwork","--version","v0.0.2","--source",source,"--archive-sha256",digest,"--feature","feature:"+f["id"]],text=True))
+              assert result["source"]==source and result["archive_sha256"]==digest and result["citations"], f["id"]
+              lookups.append(result)
+          assert len(lookups)==11
+          (record/"v0.0.2/lookups.json").write_text(json.dumps(lookups,indent=2)+"\n")
+          # Read live public CI metadata for the exact candidate. No release claim.
+          def get(path):
+              req=urllib.request.Request("https://api.github.com/repos/vixttha/Antwork/"+path,headers={"Accept":"application/vnd.github+json","User-Agent":"Antwork-Veraphify","Authorization":"Bearer "+os.environ["GH_TOKEN"]})
+              with urllib.request.urlopen(req,timeout=30) as r: return json.load(r)
+          pr=get("pulls/1"); assert pr["head"]["sha"]==source and pr["base"]["sha"]=="d674f3129bea53fdb9970636bebb1adda434e13f"
+          runs=[]
+          for rid in (51774766213,51775365137):
+              row=get("actions/runs/"+str(rid))
+              assert row["head_sha"]==source and row["status"]=="completed" and row["conclusion"]=="success"
+              runs.append({k:row[k] for k in ("id","head_sha","event","status","conclusion","html_url")})
+          (record/"v0.0.2/candidate-evidence.json").write_text(json.dumps({"candidate_only":True,"source":source,"base":"d674f3129bea53fdb9970636bebb1adda434e13f","catalog_commit":"542f7b92d79d60e9ca0afe1bc553734d0cba9e39","pr":{"number":1,"draft":pr["draft"],"state":pr["state"],"merged":pr["merged"]},"ci":runs,"linked_partial_features":len(lookups),"other_features_not_mapped":9,"scope":"Foundation primitives and extracted citations, not full implemented features, clinical calibration, release or obligation closure."},indent=2)+"\n")
+          print("VERAPHIFY_V002_VERIFIED",source,digest,len(lookups))
+          PY
+          cat > "$record/README.md" <<'EOF'
+          # Antwork version evidence
+          The native archive preserves v0.0.1 (original exact bytes from run 51777952218) and adds v0.0.2 (candidate 8358867, not merged or released).
+          v0.0.2 maps 11 partial foundation features against Provenistem's IDs (lowercase in the graph). Changed-in links identify relevant source files modified in the candidate; retained primitive anchors are not claims that those exact lines changed. Nine proposed features remain unmapped. Extracted test citations are source links; candidate-evidence.json separately records successful exact-SHA CI. No obligation, feature, or release completion is asserted.
+          Use the native CLI with the pinned source and archive SHA-256 in each version's pins.json.
+          EOF
+          (cd "$record" && find . -type f -print0 | sort -z | xargs -0 sha256sum > "$work/SHA256SUMS")
+          cp "$work/SHA256SUMS" "$record/SHA256SUMS"
+          echo "manifest_sha=$(sha256sum "$record/SHA256SUMS" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: antwork-veraphify-v002-verified
+          path: ${{ runner.temp }}/map-v002/record
+          if-no-files-found: error
+  publish-evidence:
+    needs: build-evidence
+    if: github.actor == 'vixttha' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: antwork-veraphify-v002-verified
+          path: ${{ runner.temp }}/verified
+      - name: Publish only verified archive files to Veraphify
+        shell: bash
+        env:
+          MANIFEST_SHA: ${{ needs.build-evidence.outputs.manifest_sha }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = "vixttha/Antwork"
+          test "$GITHUB_REF" = "refs/heads/Veraphify"
+          test "$GITHUB_ACTOR" = vixttha
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/Veraphify | cut -f1)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "0a92c26b647db83bc7d9739eca50c62f67354451"
+          test "$(git ls-remote origin refs/heads/v0.0.2-foundation-hardening | cut -f1)" = "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+          test ! -e state/antwork
+          r="$RUNNER_TEMP/verified"
+          test "$(sha256sum "$r/SHA256SUMS" | cut -d' ' -f1)" = "$MANIFEST_SHA"
+          (cd "$r" && sha256sum -c SHA256SUMS)
+          python3 - "$r" <<'PY'
+          import pathlib,sys,re,json
+          r=pathlib.Path(sys.argv[1]); files=[p for p in r.rglob("*") if p.is_file()]
+          assert not any(p.is_symlink() for p in r.rglob("*"))
+          assert sum(p.stat().st_size for p in files)<20*1024*1024
+          assert len(list((r/"archive").glob("*.json")))==2
+          assert all(p.relative_to(r).as_posix() in {"README.md","SHA256SUMS"} or re.fullmatch(r"archive/[0-9a-f]{64}\.json|v0\.0\.[12]/[a-z0-9-]+\.json",p.relative_to(r).as_posix()) for p in files)
+          assert json.loads((r/"v0.0.2/candidate-evidence.json").read_text())["source"]=="8358867bcbc51e72f168d1bf198bc07d3a43116e"
+          PY
+          mkdir -p state/antwork
+          cp -a "$r/." state/antwork/
+          git add -- state/antwork
+          git diff --cached --name-only | grep -v '^state/antwork/' && exit 1 || true
+          git -c user.name="Antwork Veraphify" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Preserve verified Antwork v0.0.1 and v0.0.2 candidate evidence"
+          test "$(git rev-parse HEAD^)" = "$GITHUB_SHA"
+          git push origin HEAD:refs/heads/Veraphify
+          test "$(git ls-remote origin refs/heads/Veraphify | cut -f1)" = "$(git rev-parse HEAD)"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "0a92c26b647db83bc7d9739eca50c62f67354451"
+          echo "VERAPHIFY_PUBLISHED $(git rev-parse HEAD)"
