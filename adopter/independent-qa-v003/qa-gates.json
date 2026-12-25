@@ -1,0 +1,982 @@
+{
+  "schema_version": 1,
+  "scope": "independent QA planning/readback only; no frozen matrix changes",
+  "ratified_head": "5928e6f2819753fd5f9b8367d43bf83dc061bb62",
+  "integrated_base": "0185b0a5ffdc81a410880f8aa3fdaeb8a584c62d",
+  "provenistem_pin": "c0618111fc0e05fa261a0309b76c55953baca278",
+  "lydite_pin": "b5c2c13deea458c2dd2d830433bffa1ed40800e0",
+  "veraphify_pin": "9a70fd2191e445faa5181dc4ef4b0c09870d3f8a",
+  "summary": {
+    "frozenMatrixExact": true,
+    "frozenMatrixSemanticallyEqual": true,
+    "original": 64,
+    "additional": 56,
+    "independent": 90,
+    "unique": 90,
+    "lyditeRows": 90,
+    "veraphifyRows": 90,
+    "veraphifyIdEqual": true,
+    "lyditeMismatch": [],
+    "extensionCounts": {
+      "E": 12,
+      "A": 18
+    },
+    "extensionMismatch": [],
+    "extensionBaseExists": true,
+    "legacyRows": 590,
+    "obligationBlob": "690f2235c063e5f0c3b8a33c4dcda25fcedaa260",
+    "sourceBuildWorkflowFilesSame": true,
+    "count": 48,
+    "runtimeReceipts": 0,
+    "ratificationHead": "5928e6f2819753fd5f9b8367d43bf83dc061bb62",
+    "actualCodeStatus": "unchanged from v0.0.2"
+  },
+  "findings": [
+    {
+      "id": "QA-MIC-001",
+      "priority": "P0",
+      "kind": "qualification-count ambiguity",
+      "sources": [
+        "MIC-AC-064",
+        "Rev 0.3 G-02"
+      ],
+      "finding": "The retained original AC-064 expected line still says 64 distinct new tests. The ratified addendum requires 90 independent gates plus 12 mandatory extension assertions; the 18 aliases are trace only. A runner checking the old literal count can fail correct work or falsely clear incomplete work.",
+      "check": "Enforce ID sets, not a magic total: 64 originals + 26 new independent, each of 12 named assertions mapped to its base case, aliases excluded from independent counts. Keep original row and reference addendum precedence; no renumbering."
+    },
+    {
+      "id": "QA-MIC-002",
+      "priority": "P0",
+      "kind": "receipt granularity gap",
+      "sources": [
+        "MIC-AC-065/071/072/076/080/089/098/100/101/110/111/113",
+        "Veraphify evidence plan"
+      ],
+      "finding": "Lydite and Provenistem preserve 12 extension assertions separately, but Veraphify lists only the 90 independent case IDs plus a general extension requirement. A base-case pass alone does not show all required extension assertions ran.",
+      "check": "For each extension record its exact ID, parent independent gate, named assertion, test locator, observed result and exact run/job; require all 12 before clearance. Do not register aliases as executable standalone tests."
+    },
+    {
+      "id": "QA-MIC-003",
+      "priority": "P0",
+      "kind": "negative boundary coverage recommendation",
+      "sources": [
+        "P-01",
+        "MIC-AC-023/047"
+      ],
+      "finding": "AC-023 explicitly covers term ranges, null required data and duplicate candidate keys, but P-01 also requires 16/17 observed targets and candidates, 128-byte UTF-8 IDs and checked nonnegative monotonic time/revision. These boundaries are not explicit in its current oracle.",
+      "check": "Within AC-023/047 add 16 vs 17, 128 vs 129 UTF-8 bytes (including multibyte), duplicate keys, negative/max tick/revision, and expiry addition overflow; assert no authoritative effects on rejection."
+    },
+    {
+      "id": "QA-MIC-004",
+      "priority": "P0",
+      "kind": "atomic stage and scope coverage recommendation",
+      "sources": [
+        "P-08",
+        "MIC-AC-034/035/036/049"
+      ],
+      "finding": "The numeric diffusion example and scope/cap cases do not explicitly witness invisible partial epochs, blocked-share conservation when stage budget is exhausted, or discarding overdue unpublished staged state.",
+      "check": "Interrupt incremental maintenance after partial work, inspect old/expired read state, resume or invalidate epoch and compare full source/destination mass and loss accounting; no partial visibility or cross-scope contamination."
+    },
+    {
+      "id": "QA-MIC-005",
+      "priority": "P0",
+      "kind": "reservation and demand cap coverage recommendation",
+      "sources": [
+        "P-10",
+        "MIC-AC-041/043/044"
+      ],
+      "finding": "Case 44 specifies 1024 active claims, but the distinct demand caps (128 per colony and 1024 globally) and matching-token renewal after same-holder reclaims need direct witness.",
+      "check": "Exercise 128/129 local and 1024/1025 global tasks with multiple colonies, rejection no mutation, renewal with current vs stale generation; ensure same physical target across colonies still exclusive."
+    },
+    {
+      "id": "QA-MIC-006",
+      "priority": "P1",
+      "kind": "inspector boundary coverage recommendation",
+      "sources": [
+        "P-14",
+        "MIC-AC-008/024/051"
+      ],
+      "finding": "Inspector limits include 64 global decisions, 2048 serialized bytes/decision, 8 exports/tick and no raw seed. Current broad overload and trace assertions should name those exact boundaries.",
+      "check": "Test 64/65 decisions, multibyte 2048-byte boundary with deterministic truncation count, 8/9 exports, disabled vs enabled authoritative digest and absence of raw seed."
+    },
+    {
+      "id": "QA-MIC-007",
+      "priority": "P0",
+      "kind": "workflow gate not implemented at ratification",
+      "sources": [
+        "P-16",
+        "MIC-AC-058/059/061/062"
+      ],
+      "finding": "Current v0.0.3 ratification commit contains no new product code or v0.0.3 CI. Existing .1/.2 workflow branch filters do not qualify the development branch. No MIC test can be declared passing yet.",
+      "check": "Builder adds exact branch/PR workflow and explicit version/marker contract. Verify candidate head and event, 185 baseline scenarios plus three existing GameTests, all new gates, no skipped required jobs, reproducible builds and server witness."
+    }
+  ],
+  "gates": [
+    {
+      "id": "MIC-AC-001",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-002",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-003",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": [
+        "MIC-AC-094"
+      ]
+    },
+    {
+      "id": "MIC-AC-004",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-005",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-006",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-007",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-008",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-009",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-010",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-011",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-012",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-013",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": [
+        "MIC-AC-092"
+      ]
+    },
+    {
+      "id": "MIC-AC-014",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-015",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-016",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-017",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [
+        "MIC-AC-100"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-018",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-019",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": [
+        "MIC-AC-078"
+      ]
+    },
+    {
+      "id": "MIC-AC-020",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-021",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-022",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": [
+        "MIC-AC-073",
+        "MIC-AC-082"
+      ]
+    },
+    {
+      "id": "MIC-AC-023",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [
+        "MIC-AC-098"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-024",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": [
+        "MIC-AC-118"
+      ]
+    },
+    {
+      "id": "MIC-AC-025",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-026",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-027",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-028",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-029",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-030",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-031",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": [
+        "MIC-AC-093"
+      ]
+    },
+    {
+      "id": "MIC-AC-032",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-033",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [
+        "MIC-AC-065"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-034",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": [
+        "MIC-AC-067"
+      ]
+    },
+    {
+      "id": "MIC-AC-035",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": [
+        "MIC-AC-079"
+      ]
+    },
+    {
+      "id": "MIC-AC-036",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-037",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-038",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [
+        "MIC-AC-071",
+        "MIC-AC-072"
+      ],
+      "aliases": [
+        "MIC-AC-102"
+      ]
+    },
+    {
+      "id": "MIC-AC-039",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [
+        "MIC-AC-101"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-040",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-041",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [
+        "MIC-AC-076"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-042",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-043",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": [
+        "MIC-AC-091"
+      ]
+    },
+    {
+      "id": "MIC-AC-044",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": [
+        "MIC-AC-075"
+      ]
+    },
+    {
+      "id": "MIC-AC-045",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": [
+        "MIC-AC-103"
+      ]
+    },
+    {
+      "id": "MIC-AC-046",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [
+        "MIC-AC-113"
+      ],
+      "aliases": [
+        "MIC-AC-099",
+        "MIC-AC-115"
+      ]
+    },
+    {
+      "id": "MIC-AC-047",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-048",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-049",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [
+        "MIC-AC-110"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-050",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-051",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-052",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-053",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-054",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [
+        "MIC-AC-111"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-055",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [
+        "MIC-AC-089"
+      ],
+      "aliases": [
+        "MIC-AC-096"
+      ]
+    },
+    {
+      "id": "MIC-AC-056",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-057",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-058",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": [
+        "MIC-AC-120"
+      ]
+    },
+    {
+      "id": "MIC-AC-059",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-060",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [
+        "MIC-AC-080"
+      ],
+      "aliases": [
+        "MIC-AC-081"
+      ]
+    },
+    {
+      "id": "MIC-AC-061",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-062",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-063",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-064",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-066",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-068",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-069",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-070",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-074",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-077",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-083",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-084",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-085",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-086",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-087",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-088",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-090",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-095",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-097",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-104",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-105",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-106",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-107",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-108",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-109",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-112",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-114",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-116",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-117",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "MIC-AC-119",
+      "planning_mapping": "Provenistem/Lydite/Veraphify aligned",
+      "execution": "NOT RUN",
+      "source_locator": null,
+      "test_locator": null,
+      "required_extension_ids": [],
+      "aliases": []
+    }
+  ]
+}
