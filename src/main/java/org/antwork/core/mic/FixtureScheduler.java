@@ -15,6 +15,17 @@ public final class FixtureScheduler {
     private static final Comparator<AntId> ORDER=Comparator.comparingLong(AntId::colonyValue).thenComparingLong(AntId::sequence);
     private final TreeMap<AntId,Input> pending=new TreeMap<>(ORDER);
     private AntId cursor;
+    public record Cleanup(ColonyWork work,ColonyWork.Claim token){
+        public Cleanup{Objects.requireNonNull(work);Objects.requireNonNull(token);}
+    }
+    public record Accounting(int dispatches,int staleDiscards,int cleanupAttempts,int cleanupCommits,int reservedOptionalUnits,int criticalDeferred){}
+    private final ArrayDeque<Cleanup> critical=new ArrayDeque<>();
+    private Accounting accounting=new Accounting(0,0,0,0,0,0);
+    public boolean submitCleanup(Cleanup cleanup){
+        Objects.requireNonNull(cleanup);if(critical.size()>=4096)return false;
+        critical.addLast(cleanup);return true;
+    }
+    public Accounting accounting(){return accounting;}
     public void submit(Input i){
         AntId id=i.snapshot.bio().id();
         if(!pending.containsKey(id)&&pending.size()>=256)throw new IllegalStateException("backpressure");
@@ -24,9 +35,12 @@ public final class FixtureScheduler {
     }
     public TickResult tick(long tick){
         if(tick<0)throw new IllegalArgumentException("tick");
-        int used=0,done=0,stale=0;List<MechanicalBrain.Intent> intents=new ArrayList<>();
+        int used=0,done=0,stale=0,cleaned=0,committed=0;
+        while(cleaned<1024&&!critical.isEmpty()){
+            Cleanup task=critical.removeFirst();cleaned++;if(task.work.release(task.token))committed++;
+        }List<MechanicalBrain.Intent> intents=new ArrayList<>();
         // Charge a conservative fixed slice per admitted brain; 1024 left outside optional admission.
-        while(used+128<=3072&&!pending.isEmpty()){
+        while(critical.isEmpty()&&used+128<=3072&&!pending.isEmpty()){
             var next=cursor==null?pending.firstEntry():pending.higherEntry(cursor);
             if(next==null)next=pending.firstEntry();
             Input i=next.getValue();cursor=next.getKey();pending.remove(cursor);
@@ -36,6 +50,7 @@ public final class FixtureScheduler {
             }
             done++;i.brain.tick(i.snapshot,i.candidates).ifPresent(intents::add);
         }
-        return new TickResult(used,done,pending.size(),stale,intents);
+        accounting=new Accounting(done,stale,cleaned,committed,used,critical.size());
+        return new TickResult(used+cleaned,done,pending.size(),stale,intents);
     }
 }

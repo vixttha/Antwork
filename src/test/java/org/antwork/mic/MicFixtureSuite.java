@@ -153,6 +153,56 @@ public final class MicFixtureSuite {
         }
         check(!seen.isEmpty(),"scheduled progress");
     }
+    public static void resilience(){
+        Scope scope=new Scope("fixture","overworld",new ColonyId(1));
+        var w=new RetryWindow();var choice=new Choice(Goal.FORAGE,"food");
+        check(w.fail(choice,Action.MOVE_TO_FOOD,100,1).retryAt()==120&&!w.permitted(choice,119,1),"retry 20");
+        check(w.fail(choice,Action.MOVE_TO_FOOD,120,1).retryAt()==160&&!w.permitted(choice,159,1),"retry 40");
+        check(w.fail(choice,Action.MOVE_TO_FOOD,160,1).retryAt()==240&&!w.permitted(choice,239,1),"retry 80");
+        check(w.failure(choice).orElseThrow().attempts()==3&&w.permitted(choice,240,1),"retry saturation");
+        w.revise(2);check(w.permitted(choice,161,2)&&w.size()==0,"revision invalidates retry");
+        var a=target("a",Kind.FOOD,1,1,1,100);var b=target("b",Kind.FOOD,1,1,2,100);
+        var s=snapshot(1,1,1,false,LifeStage.ADULT,Caste.WORKER,List.of(a,b));
+        var net=new RouteNetwork();check(net.observe(s,"a")&&net.observe(s,"b"),"route admission");
+        var ea=new RouteNetwork.Edge(scope,s.position(),a.pos());var eb=new RouteNetwork.Edge(scope,s.position(),b.pos());
+        check(net.invalidate(ea)&&net.read(ea,2,1).isEmpty()&&net.read(eb,2,1).isPresent(),"edge invalidation isolation");
+        check(net.read(eb,2,2).isEmpty()&&net.expire(eb,100)&&net.size()==0,"route revision and expiry");
+        var work=new ColonyWork();var task=target("task",Kind.TASK,1,1,1,100);
+        var view=snapshot(0,1,1,false,LifeStage.ADULT,Caste.WORKER,List.of(task));
+        var d=new ColonyWork.Demand(scope,"task",new ColonyWork.TargetKey("fixture","overworld","task"),10000,1,100);
+        check(work.publish(d,0),"renew demand");var old=work.claim(view,d).orElseThrow();
+        var fresh=work.renew(snapshot(20,1,1,false,LifeStage.ADULT,Caste.WORKER,List.of(task)),d,old).orElseThrow();
+        check(fresh.expiresAt()==60&&!work.release(old)&&work.valid(fresh,59,1),"renew generation");
+        var scheduler=new FixtureScheduler();check(scheduler.submitCleanup(new FixtureScheduler.Cleanup(work,fresh)),"critical enqueue");
+        check(scheduler.tick(21).charged()==1&&scheduler.accounting().cleanupCommits()==1&&work.activeClaims()==0,"critical drain");
+        check(!work.releaseHolder(new AntId(1,1)),"duplicate holder release");
+        check(changing(1200)==changing(1200),"changing fixture deterministic");
+    }
+    public static long changing(int ticks){
+        var runtime=new HeadlessMicRuntime(SpeciesRegistry.withDefaults(),42);
+        long hash=0;int reports=0,failures=0,claims=0;
+        for(int tick=0;tick<ticks;tick++)for(int ant=1;ant<=4;ant++){
+            int epoch=tick/100;long rev=epoch+1;long expiry=(epoch+1)*100L;
+            var food=target("a",Kind.FOOD,ant,rev,1,expiry);
+            var alternate=target("b",Kind.FOOD,ant,rev,2,expiry);
+            var home=target("home",Kind.HOME,ant,rev,0,expiry);
+            var task=target("task",Kind.TASK,ant,rev,1,expiry);
+            var v=snapshot(tick,rev,ant,tick%100==70,LifeStage.ADULT,Caste.WORKER,List.of(food,alternate,home,task));
+            if(ant==1&&tick%100==0)runtime.publishDemand(new ColonyWork.Demand(v.scope(),"task",new ColonyWork.TargetKey("fixture","overworld","task"),10000,rev,expiry),tick);
+            var outcome=runtime.tick(v,Map.of(Goal.FORAGE,10000,Goal.COLONY_WORK,tick%100<40?10000:0),epoch%2==0?Set.of("a"):Set.of());
+            if(outcome.claims()>1)throw new AssertionError("duplicate custody");
+            if(outcome.receipt().isPresent()){
+                var r=outcome.receipt().get();hash=31*hash+r.intent().sequence()+r.intent().action().ordinal()+r.result().ordinal();
+                if(r.result()==Result.FAILURE)failures++;
+                if(r.result()==Result.SUCCESS&&r.intent().action()==Action.REPORT_DISCOVERY)reports++;
+                if(r.result()==Result.SUCCESS&&r.intent().action()==Action.CLAIM_TASK)claims++;
+            }
+        }
+        for(int ant=1;ant<=4;ant++)runtime.unload(new AntId(1,ant));
+        check(runtime.claims()==0&&reports>0&&failures>0&&claims>0,"changing fixture progress and cleanup");
+        System.out.println("[ANTWORK_MIC_CHANGING] ticks="+ticks+" reports="+reports+" failures="+failures+" claims="+claims+" digest="+Long.toUnsignedString(hash));
+        return hash;
+    }
     public static void endurance(){
         // Fixed 16-agent, one-scope no-effect fixture. All time is logical tick time.
         for(int ticks:new int[]{1200,12000,72000,576000,1728000}){
@@ -171,7 +221,7 @@ public final class MicFixtureSuite {
     }
     public static void main(String[] args){
         if(args.length==1&&args[0].equals("endurance")){endurance();return;}
-        contracts();behavior();coordination();integrated();scheduler();check(cycle(1200,true)==cycle(1200,false),"diagnostic isolation");
+        contracts();behavior();coordination();integrated();scheduler();resilience();check(cycle(1200,true)==cycle(1200,false),"diagnostic isolation");
         check(cycle(12000,false)==cycle(12000,false),"replay");
         check(cycle(72000,false)==cycle(72000,false),"long replay");
         System.out.println("[ANTWORK_MIC_FIXTURE_CHECKS_PASSED] total="+checks);

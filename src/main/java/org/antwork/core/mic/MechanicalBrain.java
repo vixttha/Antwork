@@ -16,6 +16,7 @@ public final class MechanicalBrain {
     public record Inspector(long tick,State state,Choice goal,String reason,int score){}
     private final Thread owner=Thread.currentThread();private final AntId id;private final SpeciesRegistry registry;private final long seed;
     private final BehaviorMachine machine=new BehaviorMachine();
+    private final RetryWindow retries=new RetryWindow();
     private final IdempotentLedger ledger=new IdempotentLedger(64);
     private Choice active,previous;private long committedAt,lastDecision=-1,previousUntil,lastTick=-1,lastRevision=-1,sequence,lastProgress;
     private Scope scope;private String profileVersion;
@@ -49,6 +50,12 @@ public final class MechanicalBrain {
         if(machine.state()!=State.SENSING||!machine.transition(s.tick(),State.PLANNING,false,false))throw new IllegalStateException("start state");
         List<Action> actions=flattenTemplate(c);List<BoundedPlanner.Step> steps=new ArrayList<>();
         for(int i=0;i<actions.size();i++)steps.add(new BoundedPlanner.Step(actions.get(i),(1L<<i)-1,1L<<i,0,1));
+        // A locally observed food target needs no additional locating action. A scoped
+        // report may instead use the explicit locate step; both reach the same predicates.
+        if(c.goal()==Goal.FORAGE&&s.validTarget(c.target()).filter(t->t.origin()==Origin.LOCAL).isPresent()){
+            steps.set(0,new BoundedPlanner.Step(Action.LOCATE_FOOD,0,1,0,3));
+            steps.add(new BoundedPlanner.Step(Action.SCAN_LOCAL,0,1,0,1));
+        }
         planner=new BoundedPlanner(0,(1L<<actions.size())-1,steps,s.tick(),s.revision());
     }
     /** At most one intent per tick. Inputs are immutable authorized fixture snapshots. */
@@ -58,14 +65,16 @@ public final class MechanicalBrain {
         if(s.bio().stage()==LifeStage.DEAD){clear();machine.transition(s.tick(),State.TERMINAL,true,false);lastRevision=s.revision();return Optional.empty();}
         if(machine.state()==State.TERMINAL)return Optional.empty();
         boolean changed=lastRevision>=0&&(s.revision()!=lastRevision||!Objects.equals(scope,s.scope())||!Objects.equals(profileVersion,s.profileVersion()));
-        lastRevision=s.revision();scope=s.scope();profileVersion=s.profileVersion();
+        lastRevision=s.revision();scope=s.scope();profileVersion=s.profileVersion();retries.revise(s.revision());
         if(active!=null&&(changed||!eligible(s,p,active)||s.tick()-lastProgress>=40)){
+            if(!changed&&eligible(s,p,active))retries.fail(active,pending==null?null:pending.action(),s.tick(),s.revision());
             recover(s.tick(),"invalidated/no_progress");return Optional.empty();
         }
         if(machine.state()==State.RECOVERING){machine.transition(s.tick(),State.IDLE,false,false);return Optional.empty();}
         if(pending!=null)return Optional.empty();
-        if(active==null||lastDecision<0||s.tick()-lastDecision>=20){
-            var selected=BrainContracts.select(s,p,candidates,seed);lastDecision=s.tick();
+        if(lastDecision<0||s.tick()-lastDecision>=20||s.emergency()){
+            var allowed=candidates.stream().filter(c->s.emergency()||retries.permitted(c.choice(),s.tick(),s.revision())&&(!c.choice().equals(previous)||s.tick()>=previousUntil)).toList();
+            var selected=BrainContracts.select(s,p,allowed,seed);lastDecision=s.tick();
             Choice winner=selected.selectedAction().orElse(null);
             int winScore=selected.evaluations().stream().filter(e->e.action().equals(winner)).mapToInt(e->e.finalScoreBp()).findFirst().orElse(0);
             if(active!=null&&winner!=null&&!winner.equals(active)&&s.tick()-committedAt>=20){
@@ -81,7 +90,9 @@ public final class MechanicalBrain {
         if(machine.state()==State.PLANNING){
             var r=planner.advance(s.tick(),s.revision(),1);
             if(r==BoundedPlanner.Status.RUNNING)return Optional.empty();
-            if(r!=BoundedPlanner.Status.SUCCESS){recover(s.tick(),"no_plan");return Optional.empty();}
+            if(r!=BoundedPlanner.Status.SUCCESS){
+                retries.fail(active,null,s.tick(),s.revision());recover(s.tick(),"no_plan");return Optional.empty();
+            }
             List<Action> actions=planner.plan();if(actions.isEmpty()){recover(s.tick(),"empty_plan");return Optional.empty();}
             cursor=new Cursor(Node.seq(actions.toArray(Action[]::new)));planner=null;
             if(!machine.transition(s.tick(),State.EXECUTING,false,false))return Optional.empty();
@@ -104,8 +115,8 @@ public final class MechanicalBrain {
             if(outcome!=IdempotentLedger.Outcome.APPLIED)return Optional.empty();
             pending=null;lastProgress=s.tick();
             if(cursor.result().isPresent()){
-                if(cursor.result().get()==Result.SUCCESS){machine.transition(s.tick(),State.EXECUTING,false,false);machine.transition(s.tick(),State.IDLE,false,false);clear();}
-                else recover(s.tick(),"leaf_failure");
+                if(cursor.result().get()==Result.SUCCESS){retries.succeeded(active);machine.transition(s.tick(),State.EXECUTING,false,false);machine.transition(s.tick(),State.IDLE,false,false);clear();}
+                else {retries.fail(active,intent.action(),s.tick(),s.revision());recover(s.tick(),"leaf_failure");}
             }else machine.transition(s.tick(),State.EXECUTING,false,false);
             return Optional.of(new Receipt(intent,result));
         }catch(RuntimeException|Error e){failed=true;throw e;}

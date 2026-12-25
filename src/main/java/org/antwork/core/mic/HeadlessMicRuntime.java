@@ -19,12 +19,16 @@ public final class HeadlessMicRuntime {
     private final SpeciesRegistry registry;private final long seed;
     private final Map<AntId,Agent> agents=new HashMap<>();
     private final Set<Scope> scopes=new HashSet<>();
+    private final RouteNetwork routes=new RouteNetwork();
     private final ColonyWork work=new ColonyWork();private final ScopedSignals signals=new ScopedSignals();private final FixtureNavigation navigation=new FixtureNavigation();
     private boolean failed;
     public HeadlessMicRuntime(SpeciesRegistry registry,long seed){this.registry=Objects.requireNonNull(registry);if(!registry.isFrozen())throw new IllegalArgumentException("registry");this.seed=seed;}
     private void guard(){if(Thread.currentThread()!=owner||failed)throw new IllegalStateException("fixture authority unavailable");}
     public boolean publishDemand(ColonyWork.Demand d,long tick){guard();return work.publish(d,tick);}
     public int sample(ScopedSignals.Cell cell,long tick){guard();return signals.sample(cell,tick);}
+    public int routes(){guard();return routes.size();}
+    public boolean invalidateRoute(RouteNetwork.Edge edge){guard();return routes.invalidate(edge);}
+    public Optional<RouteNetwork.Observation> route(RouteNetwork.Edge edge,long tick,long revision){guard();return routes.read(edge,tick,revision);}
     public int claims(){guard();return work.activeClaims();}
     public boolean maintainSignals(long tick,int budget,Set<ScopedSignals.Cell> loaded){guard();signals.begin(tick);return signals.advance(tick,budget,loaded);}
     private Agent agent(Snapshot s){
@@ -59,7 +63,11 @@ public final class HeadlessMicRuntime {
         return List.copyOf(result);
     }
     public TickOutcome tick(Snapshot s,Map<Goal,Integer> urgency){
-        guard();registry.getOrThrow(s.bio().speciesId());
+        return tick(s,urgency,Set.of());
+    }
+    /** Fixture-supplied blocked target receipts, never a live world query. */
+    public TickOutcome tick(Snapshot s,Map<Goal,Integer> urgency,Set<String> blocked){
+        guard();if(blocked.size()>MAX_TARGETS)throw new IllegalArgumentException("blocked target cap");registry.getOrThrow(s.bio().speciesId());
         Agent a=agent(s);
         // Release invalid lease before asking the brain to make another decision.
         if(a.claim!=null&&(!work.valid(a.claim,s.tick(),s.revision())||s.emergency()||s.bio().stage()==LifeStage.DEAD
@@ -86,7 +94,8 @@ public final class HeadlessMicRuntime {
                     else{
                         var request=navigation.request(s,target);
                         if(request.isEmpty())result=Result.FAILURE;
-                        else if(navigation.answer(s,request.get(),FixtureNavigation.Result.SUCCESS)!=FixtureNavigation.Result.SUCCESS){navigation.cancel(request.get());result=Result.FAILURE;}
+                        else if(navigation.answer(s,request.get(),blocked.contains(target)?FixtureNavigation.Result.UNREACHABLE:FixtureNavigation.Result.SUCCESS)!=FixtureNavigation.Result.SUCCESS){navigation.cancel(request.get());result=Result.FAILURE;
+                            var observed=s.validTarget(target).orElse(null);if(observed!=null&&!observed.pos().equals(s.position())&&observed.pos().distance(s.position())<=4)routes.invalidate(new RouteNetwork.Edge(s.scope(),s.position(),observed.pos()));}
                     }
                 }
                 case OBSERVE_RESOURCE,LOCATE_FOOD,SCAN_LOCAL,SAMPLE_SIGNAL,REPORT_DISCOVERY -> {if(t==null)result=Result.FAILURE;}
@@ -101,6 +110,7 @@ public final class HeadlessMicRuntime {
                 if(acquired!=null)a.claim=acquired;
                 if(i.action()==Action.RELEASE_TASK)release(a);
                 if(i.action()==Action.REPORT_DISCOVERY&&t!=null){
+                    routes.observe(s,t.id());
                     a.memory.observe(t.id(),s.tick(),s.revision(),5000);
                     if(i.goal().goal()==Goal.FORAGE&&registry.getOrThrow(s.bio().speciesId()).supportedBehaviors().contains("trail_recruitment"))
                         signals.deposit(trail(t),8000,s.expressed().recruitmentThreshold(),0,s.tick());

@@ -35,16 +35,29 @@ public final class ColonyWork {
         Demand d=m.get(id);if(d==null||tick<d.expiry)return false;
         m.remove(id);demandCount--;if(m.isEmpty())demand.remove(s);return true;
     }
-    public Optional<Claim> claim(Snapshot s,Demand d){
-        if(!s.scope().equals(d.scope)||read(d.scope,d.id,s.tick(),s.revision()).filter(d::equals).isEmpty()
+    private boolean eligibleClaim(Snapshot s,Demand d){
+        return !(!s.scope().equals(d.scope)||read(d.scope,d.id,s.tick(),s.revision()).filter(d::equals).isEmpty()
            ||s.bio().stage()!=org.antwork.core.biology.LifeStage.ADULT||s.bio().caste()!=org.antwork.core.species.Caste.WORKER
-           ||s.fidelity()!=org.antwork.core.simulation.FidelityTier.INDIVIDUAL||s.emergency()||s.validTarget(d.target.target).filter(t->t.kind()==Kind.TASK).isEmpty())return Optional.empty();
+           ||s.fidelity()!=org.antwork.core.simulation.FidelityTier.INDIVIDUAL||s.emergency()||s.validTarget(d.target.target).filter(t->t.kind()==Kind.TASK).isEmpty());
+    }
+    public Optional<Claim> claim(Snapshot s,Demand d){
+        if(!eligibleClaim(s,d))return Optional.empty();
         TargetKey existing=byHolder.get(s.bio().id());if(existing!=null)expire(existing,s.tick());
         expire(d.target,s.tick());
         if(byHolder.containsKey(s.bio().id())||claims.containsKey(d.target)||claims.size()>=1024)return Optional.empty();
-        long end=Math.addExact(s.tick(),40);long g=Math.incrementExact(generation);
+        long end=Math.min(d.expiry,Math.addExact(s.tick(),40));long g=Math.incrementExact(generation);
         Claim c=new Claim(d.target,s.bio().id(),g,end,s.revision());generation=g;
         claims.put(c.target,c);byHolder.put(c.holder,c.target);return Optional.of(c);
+    }
+    public Optional<Claim> renew(Snapshot s,Demand d,Claim token){
+        if(!eligibleClaim(s,d)||!token.holder.equals(s.bio().id())||!token.target.equals(d.target)||!valid(token,s.tick(),s.revision()))return Optional.empty();
+        long end=Math.min(d.expiry,Math.addExact(s.tick(),40));
+        long g=Math.incrementExact(generation);generation=g;
+        Claim next=new Claim(token.target,token.holder,g,end,token.revision);
+        claims.put(next.target,next);return Optional.of(next);
+    }
+    public boolean releaseHolder(AntId holder){
+        TargetKey target=byHolder.get(holder);return target!=null&&release(claims.get(target));
     }
     public boolean release(Claim token){
         Claim c=claims.get(token.target);if(!token.equals(c))return false;
@@ -53,6 +66,6 @@ public final class ColonyWork {
     public boolean expire(TargetKey target,long tick){
         Claim c=claims.get(target);return c!=null&&tick>=c.expiresAt&&release(c);
     }
-    public boolean valid(Claim c,long tick,long revision){return c.equals(claims.get(c.target))&&tick<c.expiresAt&&revision==c.revision;}
+    public boolean valid(Claim c,long tick,long revision){return c.equals(claims.get(c.target))&&tick>=0&&tick<c.expiresAt&&revision==c.revision;}
     public int activeClaims(){return claims.size();}
 }
