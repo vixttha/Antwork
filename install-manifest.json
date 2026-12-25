@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "example_only": false,
+  "package": "Code-Stack",
+  "package_version": "v0.0.3.4",
+  "source_repository": "vixttha/Code-Stack",
+  "source_commit": "60546fa78456211b94df660683b11e0e529e7b24",
+  "target_repository": "vixttha/Antwork",
+  "product_branch": "main",
+  "target_baseline_sha": "0a92c26b647db83bc7d9739eca50c62f67354451",
+  "install_branch": "Code-Stack",
+  "package_files": {
+    "AGENTS.md": {
+      "blob": "f902fd0a41cd69bd2d488e654d4038cd814b241e",
+      "mode": "100644"
+    },
+    "AUDIT.md": {
+      "blob": "3ea376f7d5f18a2514eaf4c1ff44d9a99b427744",
+      "mode": "100644"
+    },
+    "HOST-PROFILES.md": {
+      "blob": "34aecd6b86ee8ca2ec467acb06955dfa944a493a",
+      "mode": "100644"
+    },
+    "LICENSE": {
+      "blob": "90abd0e6c64a135f42451762337a397bf27f4862",
+      "mode": "100644"
+    },
+    "LICENSES/MIT-v0.0.3.txt": {
+      "blob": "3a31b6b1dcedea9bb0ca27243d3d7b0cb504a4f5",
+      "mode": "100644"
+    },
+    "LIFECYCLE.md": {
+      "blob": "8dc932706d2c90903b12c0c6258ecefb8f0fe54e",
+      "mode": "100644"
+    },
+    "MIGRATION.md": {
+      "blob": "2a6253081aa6606bd3999db235a472ac4d1bc514",
+      "mode": "100644"
+    },
+    "NOTICE.md": {
+      "blob": "7fc3f5755202e297f9fe52e00ef132e515b2f1e6",
+      "mode": "100644"
+    },
+    "PROPOSAL.md": {
+      "blob": "b8e58cb9041810603ef0298b241d13faab390c16",
+      "mode": "100644"
+    },
+    "README.md": {
+      "blob": "679882499665136ca8d0163e386ddbee67009acc",
+      "mode": "100644"
+    },
+    "SCOPE.md": {
+      "blob": "dd3960267379e3e3366de95e9856695c5905deae",
+      "mode": "100644"
+    },
+    "STACK.md": {
+      "blob": "240d6cdcd58fdda3969a1dd42f55bf4a526da588",
+      "mode": "100644"
+    },
+    "STACK_MEMORY.md": {
+      "blob": "e5581b4afa5c885a399bf7ef4ba622dc20be2964",
+      "mode": "100644"
+    },
+    "VERSION": {
+      "blob": "77fc9e4d8eb67a64466d994284d9a3310a1946e8",
+      "mode": "100644"
+    },
+    "WORKFLOW.md": {
+      "blob": "12e0127fa4431901336f92544a73577a91b94155",
+      "mode": "100644"
+    },
+    "host_profiles.py": {
+      "blob": "2718a2b5a07d88736cdda0f638e08ebb9f6b3bb1",
+      "mode": "100644"
+    },
+    "install-manifest.example.json": {
+      "blob": "84112b919231600042afa26894ede4a7331c4717",
+      "mode": "100644"
+    },
+    "registry.example.json": {
+      "blob": "bc2f20717097dd94e49d3650358994e2565599b8",
+      "mode": "100644"
+    },
+    "skills/code-stack/SKILL.md": {
+      "blob": "c3c2f5acf8f41fa70924b49c6cb36c2be5b2d2d0",
+      "mode": "100644"
+    },
+    "state/README.md": {
+      "blob": "f72569491e82f4c28a40744b8462a49f03763cb4",
+      "mode": "100644"
+    },
+    "test_host_profiles.py": {
+      "blob": "8e967ab684ae27d8be1bede597ddf0ebdd5580ee",
+      "mode": "100644"
+    },
+    "tools/audit.py": {
+      "blob": "19b16c2c4e2a0d5122c455aaebfe230e91292f00",
+      "mode": "100644"
+    },
+    "tools/component_intelligence.py": {
+      "blob": "a86891109c7673aa5f18eb7efe76a4b51b6fe73b",
+      "mode": "100644"
+    },
+    "tools/discovery.py": {
+      "blob": "494c59c52e077049371f07c2e1181436aeb93d55",
+      "mode": "100644"
+    },
+    "tools/folder.py": {
+      "blob": "ce34330e8a09a389a0890e57cd746a6444cd2757",
+      "mode": "100644"
+    },
+    "tools/language_profiles.py": {
+      "blob": "4e9075322effa437f980388ecd7197466e9b410e",
+      "mode": "100644"
+    },
+    "tools/scan.py": {
+      "blob": "3d4f8d69e474faf1aac1c4eb61f76ef137d58746",
+      "mode": "100644"
+    },
+    "tools/stack.py": {
+      "blob": "e9efa63ecbd97d0ccd4be8b6c3bcd7d0a950098e",
+      "mode": "100644"
+    },
+    "tools/test_audit.py": {
+      "blob": "3c2a679571089203951c2466da78e540a5489037",
+      "mode": "100644"
+    },
+    "tools/test_component_intelligence.py": {
+      "blob": "3d32de836cc580ebd588583add7878daefb9471c",
+      "mode": "100644"
+    },
+    "tools/test_discovery.py": {
+      "blob": "467793118a01a6220a04ed9da5bb50218ddace5a",
+      "mode": "100644"
+    },
+    "tools/test_folder.py": {
+      "blob": "bdf9b08c325309e4fcb84c8693fbffb0f3a8de9b",
+      "mode": "100644"
+    },
+    "tools/test_foundation.py": {
+      "blob": "8f926baacdf8a2e5c1872f02f9b2c8139dd6b72d",
+      "mode": "100644"
+    },
+    "tools/test_stack.py": {
+      "blob": "8e0d76207e267e2c2ce5209488bbaed31af2c69d",
+      "mode": "100644"
+    },
+    "workflow.example.yml": {
+      "blob": "f3756abfc1979c76df90b43c8e2642d203f660a9",
+      "mode": "100644"
+    }
+  }
+}
