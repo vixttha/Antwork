@@ -1,0 +1,55 @@
+{
+  "candidate": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+  "previous_candidate": "8d0ba7899d7bf43f6fc1220b677487e0634fbd10",
+  "candidate_ci_run": 51856030587,
+  "candidate_ci_url": "https://github.com/vixttha/Antwork/actions/runs/51856030587",
+  "jar_sha256": "94c4c90bf7a3b8d1426b1dd5376a633972d609c9a2e09b293e375cfda3a99718",
+  "witness_receipt_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52",
+  "decision": "Technical defects MR-01..MR-04 and NEW-01..NEW-04 resolved on development candidate; 102/102 witnesses covered (96 W + 6 CI, 0 P, 0 U). Not a release, main merge, or legacy obligation closure.",
+  "local_probe_results": [
+    "MR-01 OBSERVED future_charge=1 future_decisions=0 due_charge=4 due_decisions=1",
+    "MR-01-ACCOUNTING | OBSERVED",
+    "MR-02-ADMISSION-RECOVERY | PASS",
+    "MR-03-RETRO-DEPOSIT | PASS",
+    "MR-03-RETRO-EPOCH | PASS",
+    "MR-03-NEGATIVE-ADVANCE | PASS",
+    "MR-04-FUTURE-CLAIM | PASS",
+    "MR-04-RETRO-ROUTE | PASS",
+    "MR-05-RETRY-BOUNDARY-CONTROL | PASS",
+    "MR_PROBES_EXECUTED=8"
+  ],
+  "resolution_summary": {
+    "MR01": "Resolved: exact primitive metering across BehaviorMachine.Cursor, BoundedPlanner, MechanicalBrain, and FixtureScheduler (future_charge=1, future_decisions=0; due_charge=4, due_decisions=1; <=128/agent, <=3072 optional, <=4096 total, <=64 decisions/tick).",
+    "MR02": "Resolved: FixtureScheduler.Input pre-admission validation (identity, profile, candidates) and Submit thread/fail-stop check; try/catch updates accounting on runtime exceptions.",
+    "MR03": "Resolved: ScopedSignals rejects retroactive deposit/epoch/advance ticks (< latestPublishedTick / < epoch / < 0), checks admit() in copy phase recording pendingLoss, and guards null srcVal during diffusion.",
+    "MR04": "Resolved: ColonyWork.Claim stores issuedAt and enforces tick >= issuedAt in renew()/valid() with null-safe release/valid; RouteNetwork checks stale revision/tick before capacity.",
+    "MR05": "Resolved: RetryWindow tracks lastFailedAt, requires observedAt > lastFailedAt after 3rd retry via observeFresh()/permittedWithObservation(), saturates at 3 (20/40/80 backoff), and evicts expired/stale entries first at cap 16.",
+    "MR06": "Resolved: MicGateWitnessSuite covers all 96 in-process gates (84 Independent + 12 Extension) with non-zero assertion checks and JSON receipt output; 6 CI gates (058, 059, 061, 062, 063, 064) verified via GitHub Actions.",
+    "MR07": "In progress: five-tool native ecosystem reconciliation running against exact commit 7dae47d10b1057bc495452e080b1b07e1dde2a84.",
+    "NEW01": "Resolved: ScopedSignals copy-phase admission/loss accounting and HeadlessMicRuntime.maintainSignals checking isStaged() before begin(tick).",
+    "NEW02": "Resolved: HeadlessMicRuntime per-agent Agent.failed fail-stop isolation replacing runtime-wide failed flag; validation and brain.tick moved outside effect try/catch.",
+    "NEW03": "Resolved: BrainContracts.KNOWN_BEHAVIORS and validateProfile() enforced pre-execution and pre-admission.",
+    "NEW04": "Resolved: MechanicalBrain.start() guards flattened template actions.size() > 8 before 1L << actions.size()."
+  },
+  "witnesses": {
+    "W": 96,
+    "CI": 6,
+    "P": 0,
+    "U": 0,
+    "independent_exec": 84,
+    "extensions_exec": 12,
+    "total_required": 102
+  },
+  "legacy_obligations": {
+    "total": 590,
+    "closed": 0
+  },
+  "MR08": {
+    "status": "Open non-code CI note: workflows still use actions/checkout@v4, actions/setup-java@v4, and actions/upload-artifact@v4 emitting Node.js 20 deprecation warnings on GitHub-hosted runners.",
+    "candidate_pins_from_prior_review": [
+      {"action": "actions/checkout", "tag": "v7.0.1", "sha": "3d3c42e5aac5ba805825da76410c181273ba90b1"},
+      {"action": "actions/setup-java", "tag": "v6.3.0", "sha": "d1374f8ac74474200d16ef8ecee22c7ae7a51880"},
+      {"action": "actions/upload-artifact", "tag": "v7.0.2", "sha": "cf430e030ddbb5b0abf93d22962f4752f3646cd9"}
+    ]
+  }
+}
