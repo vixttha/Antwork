@@ -60,8 +60,13 @@ public final class FoundationUnitTestSuite {
         run("testFidelityWrongIdentity", FoundationUnitTestSuite::testFidelityWrongIdentity);
         run("testOptionalQueueLimit", () -> assertThrows(IllegalArgumentException.class,
                 () -> new TickBudgetScheduler(TickBudgetScheduler.MAX_OPTIONAL_QUEUE + 1), "optional queue bound"));
+        run("testColonyIdentityDirectRejection", FoundationUnitTestSuite::testColonyIdentityDirectRejection);
+        run("testColonyIdentityFoundingRejection", FoundationUnitTestSuite::testColonyIdentityFoundingRejection);
+        run("testColonyIdentityBroodRejection", FoundationUnitTestSuite::testColonyIdentityBroodRejection);
+        run("testColonyIdentityRegistrationRejection", FoundationUnitTestSuite::testColonyIdentityRegistrationRejection);
+        run("testColonyIdentityFidelityIsolation", FoundationUnitTestSuite::testColonyIdentityFidelityIsolation);
         runHardeningMatrix();
-        if (passed != 180) throw new AssertionError("Expected 180 unit scenarios, got " + passed);
+        if (passed != 185) throw new AssertionError("Expected 185 unit scenarios, got " + passed);
         System.out.println("[ANTWORK_V002_UNIT_TESTS_PASSED] total=" + passed);
     }
 
@@ -141,6 +146,71 @@ public final class FoundationUnitTestSuite {
         assertThrows(IllegalArgumentException.class, () -> account.promoteToIndividual(key, ant.id(), new ColonyId(2), ant.originStage()), "wrong colony");
         assertThrows(IllegalArgumentException.class, () -> account.promoteToIndividual(key, ant.id(), ant.colonyId(), ColonyMaturityStage.FOUNDING_EARLY), "wrong origin");
         assertEquals(ant, account.promoteToIndividual(key, ant.id(), ant.colonyId(), ant.originStage()), "exact state restored after rejections");
+    }
+
+    private static AntBiologicalState crossColonyAnt() {
+        return new AntBiologicalState(new AntId(1, 2), new ColonyId(2),
+                LasiusNigerProfile.ID, Caste.WORKER, LifeStage.LARVA, 0, false, 5, 0,
+                ColonyMaturityStage.FOUNDING_EARLY, null);
+    }
+
+    private static void testColonyIdentityDirectRejection() {
+        assertThrows(IllegalArgumentException.class, FoundationUnitTestSuite::crossColonyAnt,
+                "direct mismatched colony identity");
+        assertEquals(1L, matrixAnt(2, 1, 5, 0, false).id().colonyValue(), "matching identity accepted");
+    }
+
+    private static void testColonyIdentityFoundingRejection() {
+        assertThrows(IllegalArgumentException.class,
+                () -> LifecycleRules.createFoundingQueen(new AntId(1, 1), new ColonyId(2),
+                        LasiusNigerProfile.INSTANCE, 10_000), "foreign founding queen identity");
+        var queen = LifecycleRules.createFoundingQueen(new AntId(2, 1), new ColonyId(2),
+                LasiusNigerProfile.INSTANCE, 10_000);
+        assertEquals(queen.colonyId().value(), queen.id().colonyValue(), "valid founding identity");
+    }
+
+    private static void testColonyIdentityBroodRejection() {
+        var queen = LifecycleRules.createFoundingQueen(new AntId(1, 1), new ColonyId(1),
+                LasiusNigerProfile.INSTANCE, 10_000);
+        assertThrows(IllegalArgumentException.class,
+                () -> LifecycleRules.layClaustralEgg(queen, new AntId(2, 2), Caste.WORKER,
+                        LasiusNigerProfile.INSTANCE), "foreign egg identity");
+        assertEquals(10_000L, queen.storedNutrientMicro(), "rejected spawn leaves reserve unchanged");
+        var spawn = LifecycleRules.layClaustralEgg(queen, new AntId(1, 2), Caste.WORKER, LasiusNigerProfile.INSTANCE);
+        assertEquals(1L, spawn.egg().id().colonyValue(), "valid egg identity");
+        assertEquals(10_000L, spawn.updatedQueen().storedNutrientMicro() + spawn.egg().storedNutrientMicro(),
+                "valid spawn conserves nutrients");
+    }
+
+    private static void testColonyIdentityRegistrationRejection() {
+        var account = new PopulationAccount();
+        var valid = matrixAnt(2, 1, 7, 0, false);
+        account.registerIndividual(valid);
+        assertThrows(IllegalArgumentException.class, () -> account.registerIndividual(crossColonyAnt()),
+                "mismatch cannot enter account");
+        assertEquals(1, account.totalLivingPopulation(), "population unchanged");
+        assertEquals(7L, account.totalStoredNutrientMicro(), "nutrients unchanged");
+    }
+
+    private static void testColonyIdentityFidelityIsolation() {
+        var account = new PopulationAccount();
+        var first = matrixAnt(2, 1, 7, 0, false);
+        var second = matrixAnt(2, 2, 11, 0, false);
+        account.registerIndividual(first);
+        account.registerIndividual(second);
+        var firstKey = account.demoteToCohort(first.id());
+        var secondKey = account.demoteToCohort(second.id());
+        assertTrue(!firstKey.equals(secondKey), "same local sequence remains scoped");
+        assertThrows(IllegalArgumentException.class, () -> account.promoteToIndividual(firstKey,
+                second.id(), second.colonyId(), second.originStage()), "cross-cohort identity rejected");
+        assertThrows(IllegalArgumentException.class, () -> account.promoteToIndividual(firstKey,
+                first.id(), second.colonyId(), first.originStage()), "cross-colony promotion rejected");
+        assertEquals(2, account.cohortPopulation(), "rejections retain both dormant ants");
+        assertEquals(18L, account.totalStoredNutrientMicro(), "rejections conserve resources");
+        assertEquals(first, account.promoteToIndividual(firstKey, first.id(), first.colonyId(), first.originStage()),
+                "first exact state restored");
+        assertEquals(second, account.promoteToIndividual(secondKey, second.id(), second.colonyId(), second.originStage()),
+                "second exact state restored");
     }
 
     // Four independent 5 x 8 boundary matrices (160 distinct named scenarios).

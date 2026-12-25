@@ -158,7 +158,7 @@ jobs:
             echo "=== Wrapper & Lockfile SHA256 ==="
             sha256sum gradle/wrapper/gradle-wrapper.jar gradle/wrapper/gradle-wrapper.properties gradle.lockfile
           } 2>&1 | tee build-evidence.log
-          grep -n "ANTWORK_V002_UNIT_TESTS_PASSED] total=180" build-evidence.log
+          grep -n "ANTWORK_V002_UNIT_TESTS_PASSED] total=185" build-evidence.log
       - name: Dedicated-server startup smoke probe
         shell: bash
         run: |
