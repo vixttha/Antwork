@@ -70,7 +70,7 @@ jobs:
                   assert any(e["source_sha"]=="8358867bcbc51e72f168d1bf198bc07d3a43116e" and e["kind"]=="test" for e in obj["evidence"])
                   assert any(e["source_sha"]=="2ca98d0dd8431c88f9d343dd3d280cf1cde03798" and e["kind"]=="audit" for e in obj["evidence"])
           changed=set(subprocess.check_output(["git","diff","--name-only","542f7b92d79d60e9ca0afe1bc553734d0cba9e39","HEAD"],text=True).splitlines())
-          assert changed==set(oldpaths)|{"antwork-reconciliation/RB-001-feature-map.json","antwork-reconciliation/README.md","antwork-reconciliation/MR-003-acceptance-matrix.json",".github/workflows/verify-antwork-catalog.yml","antwork-reconciliation/MIC-planning-matrix.json"},changed
+          assert changed==set(oldpaths)|{"antwork-reconciliation/RB-001-feature-map.json","antwork-reconciliation/README.md","antwork-reconciliation/MR-003-acceptance-matrix.json",".github/workflows/verify-antwork-catalog.yml","antwork-reconciliation/MIC-planning-matrix.json","antwork-reconciliation/MIC-implementation-witness-index.md"},changed
           matrix=json.loads(pathlib.Path("antwork-reconciliation/MR-003-acceptance-matrix.json").read_text())
           assert matrix["candidate_source"]=="7ceb54835933b8d922f43f7dd4f9cba1229992aa" and m["candidate_source"]==matrix["candidate_source"]
           expected=[(obj["id"],i+1,c) for obj in sorted(features,key=lambda x:x["id"]) for i,c in enumerate(obj["acceptance_criteria"])]
@@ -123,3 +123,23 @@ jobs:
           fi
           grep -F 'direct mismatched colony identity | expected IllegalArgumentException to be thrown' old.log
           echo 'MR001_ORIGINAL_DEFECT_REPRODUCED_AND_FIXED'
+      - name: Reconcile exact MIC witness index without asserting implementation closure
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin 8fff714facf4a61698ac0232d1f05551452ab9cb
+          git show 8fff714facf4a61698ac0232d1f05551452ab9cb:docs/evidence/v0.0.3-gate-witness-index.md > /tmp/mic-witness.md
+          cmp /tmp/mic-witness.md antwork-reconciliation/MIC-implementation-witness-index.md
+          git show 8fff714facf4a61698ac0232d1f05551452ab9cb:docs/architecture/mic-v0.0.3/MIC-planning-matrix.json > /tmp/mic-frozen.json
+          python3 - <<'PY'
+          import json,re,pathlib,collections
+          m=json.load(open('/tmp/mic-frozen.json'))
+          rows=re.findall(r'^\| (\d{3}) \| (Independent|Extension) \| ([WPU]|CI):',pathlib.Path('antwork-reconciliation/MIC-implementation-witness-index.md').read_text(),re.M)
+          expected={r['id']:'Independent' for r in m['existing']}
+          expected.update({r['id']:('Extension' if r['type']=='E' else 'Independent') for r in m['extension'] if r['type']!='A'})
+          assert len(rows)==len(expected)==102
+          assert {int(i):k for i,k,_ in rows}==expected
+          assert collections.Counter(k for _,k,_ in rows)=={'Independent':90,'Extension':12}
+          assert m['legacy_obligations']=={'total':590,'closed':0} and m['prior_catalog']==82
+          print('MIC_WITNESS_INDEX_RECONCILED 90 independent; 12 extensions; no closure',collections.Counter(s for _,_,s in rows))
+          PY
