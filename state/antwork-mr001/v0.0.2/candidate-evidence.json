@@ -1,0 +1,33 @@
+{
+  "candidate_only": true,
+  "source": "7ceb54835933b8d922f43f7dd4f9cba1229992aa",
+  "base": "d674f3129bea53fdb9970636bebb1adda434e13f",
+  "catalog_commit": "542f7b92d79d60e9ca0afe1bc553734d0cba9e39",
+  "pr": {
+    "number": 1,
+    "draft": true,
+    "state": "open",
+    "merged": false
+  },
+  "ci": [
+    {
+      "id": 51828766734,
+      "head_sha": "7ceb54835933b8d922f43f7dd4f9cba1229992aa",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/vixttha/Antwork/actions/runs/51828766734"
+    },
+    {
+      "id": 51828773548,
+      "head_sha": "7ceb54835933b8d922f43f7dd4f9cba1229992aa",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/vixttha/Antwork/actions/runs/51828773548"
+    }
+  ],
+  "linked_partial_features": 11,
+  "other_features_not_mapped": 9,
+  "scope": "Foundation primitives and extracted citations, not full implemented features, clinical calibration, release or obligation closure."
+}
