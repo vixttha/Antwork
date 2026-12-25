@@ -4,6 +4,7 @@ on:
     branches: [Lydite-Test-Vault]
     paths:
       - 'adopter/independent-qa-v003/MicMergeReviewProbe.java'
+      - 'adopter/independent-qa-v003/MicAdversarialProbe.java'
       - 'adopter/independent-qa-v003/qualified-candidate-results.json'
       - '.github/workflows/independent-mic-qa.yml'
 permissions:
@@ -31,7 +32,7 @@ jobs:
           test "$(git -C "$target" rev-parse HEAD)" = 7dae47d10b1057bc495452e080b1b07e1dde2a84
           mapfile -d '' files < <(find "$target/src/main/java/org/antwork/core" "$target/src/test/java/org/antwork/mic" -name '*.java' -print0)
           mkdir "$RUNNER_TEMP/classes"
-          javac --release 25 -d "$RUNNER_TEMP/classes" "${files[@]}" adopter/independent-qa-v003/MicMergeReviewProbe.java
+          javac --release 25 -d "$RUNNER_TEMP/classes" "${files[@]}" adopter/independent-qa-v003/MicMergeReviewProbe.java adopter/independent-qa-v003/MicAdversarialProbe.java
           java -cp "$RUNNER_TEMP/classes" org.antwork.mic.MicMergeReviewProbe | tee "$RUNNER_TEMP/qa-probes.log"
           if grep -F '| FAIL |' "$RUNNER_TEMP/qa-probes.log"; then
             echo "FAIL: MicMergeReviewProbe reported failures"
@@ -43,11 +44,19 @@ jobs:
           java -Dmic.receipt.out="$RUNNER_TEMP/lydite-witness-receipts.json" -cp "$RUNNER_TEMP/classes" org.antwork.mic.MicFixtureSuite | tee -a "$RUNNER_TEMP/qa-probes.log"
           grep -F '[ANTWORK_MIC_SIX_BOUNDARIES_PASSED] total=14' "$RUNNER_TEMP/qa-probes.log"
           grep -F '[ANTWORK_MIC_WITNESSES_PASSED] independent_exec=84 extensions_exec=12 total_exec=96' "$RUNNER_TEMP/qa-probes.log"
+          java -cp "$RUNNER_TEMP/classes" org.antwork.mic.MicAdversarialProbe | tee "$RUNNER_TEMP/adversarial-probes.log"
+          grep -F 'ADVERSARIAL_PROBES_EXECUTED=2' "$RUNNER_TEMP/adversarial-probes.log"
           test -z "$(git -C "$target" status --porcelain)"
       - uses: actions/upload-artifact@v4
         with:
           name: independent-mic-probes
           path: |
             ${{ runner.temp }}/qa-probes.log
+            ${{ runner.temp }}/adversarial-probes.log
             ${{ runner.temp }}/lydite-witness-receipts.json
           if-no-files-found: error
+      - name: Fail if new adversarial checks expose a defect
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -F '| FAIL |' "$RUNNER_TEMP/adversarial-probes.log"; then exit 1; fi
