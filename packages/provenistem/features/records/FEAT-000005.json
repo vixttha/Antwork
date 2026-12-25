@@ -4,15 +4,26 @@
   "title": "Colony task allocation",
   "summary": "AM-004: demand and exclusive reservations.",
   "kind": "capability",
-  "lifecycle_status": "proposed",
-  "implementation_status": "not_planned",
+  "lifecycle_status": "in_progress",
+  "implementation_status": "in_progress",
   "idea_ids": [],
   "acceptance_criteria": [
     "No task or resource is claimed twice."
   ],
   "testing": {
-    "status": "untested"
+    "status": "in_progress",
+    "refs": [
+      "https://github.com/vixttha/Antwork/actions/runs/51774766213"
+    ]
   },
-  "evidence": [],
+  "evidence": [
+    {
+      "kind": "test",
+      "claim": "Exclusive reservation and lease behavior tested; full task allocation not complete.",
+      "source_sha": "8358867bcbc51e72f168d1bf198bc07d3a43116e",
+      "source_path": "src/main/java/org/antwork/core/identity/ExclusiveReservationTable.java",
+      "receipt": "https://github.com/vixttha/Antwork/actions/runs/51774766213"
+    }
+  ],
   "release_membership": "NOT_ASSERTED"
 }

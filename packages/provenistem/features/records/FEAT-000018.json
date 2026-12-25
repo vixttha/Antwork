@@ -4,8 +4,8 @@
   "title": "Performance budgets and diagnostics",
   "summary": "Bounded pathfinding, scheduling, graceful degradation and decision traces.",
   "kind": "capability",
-  "lifecycle_status": "proposed",
-  "implementation_status": "not_planned",
+  "lifecycle_status": "in_progress",
+  "implementation_status": "in_progress",
   "idea_ids": [
     "IDEA-000012"
   ],
@@ -13,8 +13,19 @@
     "Overload degrades optional work without losing authoritative state."
   ],
   "testing": {
-    "status": "untested"
+    "status": "in_progress",
+    "refs": [
+      "https://github.com/vixttha/Antwork/actions/runs/51774766213"
+    ]
   },
-  "evidence": [],
+  "evidence": [
+    {
+      "kind": "test",
+      "claim": "Queue capacity and fail-stop critical scheduling tested; performance calibration and diagnostics remain open.",
+      "source_sha": "8358867bcbc51e72f168d1bf198bc07d3a43116e",
+      "source_path": "src/main/java/org/antwork/core/simulation/TickBudgetScheduler.java",
+      "receipt": "https://github.com/vixttha/Antwork/actions/runs/51774766213"
+    }
+  ],
   "release_membership": "NOT_ASSERTED"
 }

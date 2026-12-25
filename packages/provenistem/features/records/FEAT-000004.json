@@ -4,15 +4,26 @@
   "title": "Species profiles",
   "summary": "AM-003: shared engine with species-specific traits and castes.",
   "kind": "capability",
-  "lifecycle_status": "proposed",
-  "implementation_status": "not_planned",
+  "lifecycle_status": "in_progress",
+  "implementation_status": "in_progress",
   "idea_ids": [],
   "acceptance_criteria": [
     "Unsupported castes and behaviors are rejected."
   ],
   "testing": {
-    "status": "untested"
+    "status": "in_progress",
+    "refs": [
+      "https://github.com/vixttha/Antwork/actions/runs/51774766213"
+    ]
   },
-  "evidence": [],
+  "evidence": [
+    {
+      "kind": "test",
+      "claim": "Species 001 profile, caste and behavior validation tested; complete evidence calibration remains open.",
+      "source_sha": "8358867bcbc51e72f168d1bf198bc07d3a43116e",
+      "source_path": "src/main/java/org/antwork/core/species/LasiusNigerProfile.java",
+      "receipt": "https://github.com/vixttha/Antwork/actions/runs/51774766213"
+    }
+  ],
   "release_membership": "NOT_ASSERTED"
 }

@@ -4,8 +4,8 @@
   "title": "Species 001 starter colony",
   "summary": "AM-011 candidate black garden ant, with founding, foraging, brood and defense.",
   "kind": "capability",
-  "lifecycle_status": "proposed",
-  "implementation_status": "not_planned",
+  "lifecycle_status": "in_progress",
+  "implementation_status": "in_progress",
   "idea_ids": [
     "IDEA-000001",
     "IDEA-000002",
@@ -15,8 +15,19 @@
     "Starter colony completes its life cycle without unsupported soldier caste."
   ],
   "testing": {
-    "status": "untested"
+    "status": "in_progress",
+    "refs": [
+      "https://github.com/vixttha/Antwork/actions/runs/51774766213"
+    ]
   },
-  "evidence": [],
+  "evidence": [
+    {
+      "kind": "test",
+      "claim": "Mechanical starter colony lifecycle GameTest passed; actual gameplay, calibration and world integration remain open.",
+      "source_sha": "8358867bcbc51e72f168d1bf198bc07d3a43116e",
+      "source_path": "src/main/java/org/antwork/core/species/LasiusNigerProfile.java",
+      "receipt": "https://github.com/vixttha/Antwork/actions/runs/51774766213"
+    }
+  ],
   "release_membership": "NOT_ASSERTED"
 }

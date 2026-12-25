@@ -4,15 +4,26 @@
   "title": "Mechanical decision engine",
   "summary": "AM-MBA-001: gated utility selection, state machines, bounded planning and seeded randomness.",
   "kind": "capability",
-  "lifecycle_status": "proposed",
-  "implementation_status": "not_planned",
+  "lifecycle_status": "in_progress",
+  "implementation_status": "in_progress",
   "idea_ids": [],
   "acceptance_criteria": [
     "No runtime model calls; identical seeded inputs reproduce decisions."
   ],
   "testing": {
-    "status": "untested"
+    "status": "in_progress",
+    "refs": [
+      "https://github.com/vixttha/Antwork/actions/runs/51774766213"
+    ]
   },
-  "evidence": [],
+  "evidence": [
+    {
+      "kind": "test",
+      "claim": "Gated utility, deterministic tie breaking and bounded admission tested; state machines and bounded planning not complete.",
+      "source_sha": "8358867bcbc51e72f168d1bf198bc07d3a43116e",
+      "source_path": "src/main/java/org/antwork/core/decision/MechanicalDecisionEngine.java",
+      "receipt": "https://github.com/vixttha/Antwork/actions/runs/51774766213"
+    }
+  ],
   "release_membership": "NOT_ASSERTED"
 }
