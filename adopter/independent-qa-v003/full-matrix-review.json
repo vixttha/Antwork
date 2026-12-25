@@ -1,0 +1,1066 @@
+{
+  "schema_version": 1,
+  "source_commit": "c713aafa43a80502582674f696dca917578d1f65",
+  "builder_base": "8fff714facf4a61698ac0232d1f05551452ab9cb",
+  "ci_run": 51836722073,
+  "pr": 4,
+  "status": "FULL_MATRIX_REVIEWED_NOT_QUALIFIED",
+  "independent_count": 90,
+  "extension_count": 12,
+  "aliases": 18,
+  "rows": [
+    {
+      "id": "MIC-AC-001",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "behavior, cycle — transition budget and successful execution; no full transition sequence oracle",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-002",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "behavior — illegal and terminal rejection; protected digest absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-003",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "integrated — terminal and unload separately; death with live claim/request twice not exercised",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-004",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "behavior — stale planner; waiting state cleanup not fully exercised",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-005",
+      "type": "Independent",
+      "builder_index_class": "U",
+      "builder_evidence": "No direct forbidden biological mutation request oracle",
+      "independent_review": "MISSING_DIRECT_WITNESS",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-006",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "cycle — replay sequence digest; not canonical full FSM bytes",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-007",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "behavior — fifth transition rejected; continuation oracle missing",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-008",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "cycle — inspector isolation; illegal-edge reason not recorded",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-009",
+      "type": "Independent",
+      "builder_index_class": "W",
+      "builder_evidence": "behavior — failure short circuits sequence",
+      "independent_review": "DIRECT_FIXTURE_WITNESS",
+      "review_note": "Behavior cursor sequence failure stops before third leaf; direct test and successful fixture runner.",
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-010",
+      "type": "Independent",
+      "builder_index_class": "W",
+      "builder_evidence": "plannerAlternatives — selector visits failed first then succeeds and stops; goal is isolated in one cursor",
+      "independent_review": "PARTIAL_ORACLE",
+      "review_note": "Cursor selector stop/fallback directly exercised, but full selected-goal identity preservation not separately observed.",
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-011",
+      "type": "Independent",
+      "builder_index_class": "U",
+      "builder_evidence": "No false-condition mutation oracle",
+      "independent_review": "MISSING_DIRECT_WITNESS",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-012",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "behavior — RUNNING resumes same leaf; integrated once-only commit not paired with RUNNING",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-013",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "behavior, coordination — cancellation/lease separately, stale response integration absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-014",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "behavior — shared graph rejected; depth boundary not exercised",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-015",
+      "type": "Independent",
+      "builder_index_class": "U",
+      "builder_evidence": "64/65 and >32 visits not directly verified",
+      "independent_review": "MISSING_DIRECT_WITNESS",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-016",
+      "type": "Independent",
+      "builder_index_class": "U",
+      "builder_evidence": "Registry-order traversal not directly compared",
+      "independent_review": "MISSING_DIRECT_WITNESS",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-017",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "contracts — queen/dead/emergency gate; unsupported/nonadult/high-demand combinations absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [
+        "QA-MIC-PROBE-01"
+      ],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-018",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "contracts — max/zero/need score and baseline suite; all boundary combinations absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-019",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "contracts — reversed input order; precise ranked ties absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-020",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "plannerAlternatives — no eligible safe fallback yields no intent; empty/all-failed selector setup missing",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-021",
+      "type": "Independent",
+      "builder_index_class": "U",
+      "builder_evidence": "Explicit expressed-trait delta and capability test missing",
+      "independent_review": "MISSING_DIRECT_WITNESS",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-022",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "contracts — emergency veto; demand delta oracle absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-023",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "contracts — negative and duplicate; upper/null/diagnostic variants absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [
+        "QA-MIC-PROBE-03",
+        "QA-MIC-PROBE-05"
+      ],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-024",
+      "type": "Independent",
+      "builder_index_class": "U",
+      "builder_evidence": "Full trace-factor reconstruction not verified",
+      "independent_review": "MISSING_DIRECT_WITNESS",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-025",
+      "type": "Independent",
+      "builder_index_class": "W",
+      "builder_evidence": "plannerAlternatives — cost 6 beats 9, prerequisite chain, no effect API",
+      "independent_review": "DIRECT_FIXTURE_WITNESS",
+      "review_note": "Cost-6 prerequisite path beats cost-9; planner source only produces plan and actual fixture asserts selected path.",
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-026",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "plannerAlternatives — negative cost rejected; missing-prereq fixture not explicit",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-027",
+      "type": "Independent",
+      "builder_index_class": "W",
+      "builder_evidence": "plannerAlternatives — 8 steps success, 9 impossible",
+      "independent_review": "DIRECT_FIXTURE_WITNESS",
+      "review_note": "Eight accepted, nine impossible with explicit planner status.",
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-028",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "plannerAlternatives — slice 17 rejected; expanded/frontier saturation not exercised",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-029",
+      "type": "Independent",
+      "builder_index_class": "W",
+      "builder_evidence": "behavior, plannerAlternatives — impossible and deadline-20 exhaustion",
+      "independent_review": "PARTIAL_ORACLE",
+      "review_note": "Unreachable and exact deadline covered; deadline uses EXHAUSTED (not distinct deadline diagnostic), retain partial scope.",
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-030",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "behavior — stale revision; cached lease cleanup missing",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-031",
+      "type": "Independent",
+      "builder_index_class": "W",
+      "builder_evidence": "plannerAlternatives — integrated deadline, eligible WAIT_SAFE vs no eligible fallback",
+      "independent_review": "PARTIAL_ORACLE",
+      "review_note": "WAIT_SAFE vs none tested; explicit same-tick no-spin assertion remains a coverage note.",
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-032",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "plannerAlternatives — canonical reverse order and expansion count; equal-cost random order not explicit",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-033",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "coordination — base and threshold; crowd=8 not tested",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-034",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "coordination — 566/46 diffusion; blocked neighbor variant absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-035",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "coordination — cross-dimension zero; colony and negative chunk edge absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [
+        "QA-MIC-PROBE-04"
+      ],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-036",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "RouteNetwork and ScopedSignals caps exist; full saturation and loss oracle absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-037",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "coordination — 17 discoveries; 9 outcomes/129 colony entries absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-038",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "coordination, resilience — TTL, restore, route invalidation; corrupt fixture not tested",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [
+        "QA-MIC-PROBE-04"
+      ],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-039",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "coordination — +500 capped; failure floor and stale/cancel combined absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-040",
+      "type": "Independent",
+      "builder_index_class": "U",
+      "builder_evidence": "Two-scope memory feedback and independent demand oracle absent",
+      "independent_review": "MISSING_DIRECT_WITNESS",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-041",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "coordination — valid demand; invalid priorities/scope not individually executed",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-042",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "coordination, changing — two holders same scope; cross-colony contention missing",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-043",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "coordination — expiry 39/40 vs 139/140 equivalent; stale generation denied",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-044",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "coordination, resilience — old token denied, unload release; full death/cancel and saturation absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-045",
+      "type": "Independent",
+      "builder_index_class": "U",
+      "builder_evidence": "Protected inherited/expressed digest oracle absent",
+      "independent_review": "MISSING_DIRECT_WITNESS",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-046",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "contracts — queen denied; synthetic profile and soldier cases absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-047",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "foundation regression plus Snapshot identity check; forged demand witness missing",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [
+        "QA-MIC-PROBE-05"
+      ],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-048",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "integrated — fixture reporting and claim; protected digest comparison absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-049",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "scheduler — 256 ants for 32 ticks; 10k/64 scopes and exact nested charges absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [
+        "QA-MIC-PROBE-02",
+        "QA-MIC-PROBE-05"
+      ],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-050",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "resilience — critical cleanup drains; saturation and priority trace not fully tested",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-051",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "bounded queues and 64 trace cap; flood counters and critical digest absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-052",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "coordination — one request; cap 129/32 and timeout variants absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [
+        "QA-MIC-PROBE-01"
+      ],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-053",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "coordination — duplicate result; late/forged/cross-dimension variants absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [
+        "QA-MIC-PROBE-06"
+      ],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-054",
+      "type": "Independent",
+      "builder_index_class": "U",
+      "builder_evidence": "Coarse accounting protected digest and transition replay absent",
+      "independent_review": "MISSING_DIRECT_WITNESS",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-055",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "critical queue backpressure and fail-stop code; saturation and injected commit failures absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [
+        "QA-MIC-PROBE-02"
+      ],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-056",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "cycle — duplicate receipt denied; client/reentrancy adversarial tests absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [
+        "QA-MIC-PROBE-03",
+        "QA-MIC-PROBE-06"
+      ],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-057",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "cycle — same-seed replay; unrelated RNG domain variation absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-058",
+      "type": "Independent",
+      "builder_index_class": "CI",
+      "builder_evidence": "Exact 185 foundation and MIC tests, pending fresh CI",
+      "independent_review": "PARTIAL_CI_WITNESS",
+      "review_note": "185 baseline and existing suite + six regressions passed; complete new gate test set not yet implemented.",
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-059",
+      "type": "Independent",
+      "builder_index_class": "CI",
+      "builder_evidence": "Exact baseline GameTests pending fresh CI",
+      "independent_review": "DIRECT_CI_WITNESS",
+      "review_note": "Original baseline and MIC GameTests: all four required tests passed on exact repaired checkout; original baseline classes retained.",
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-060",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "integrated, changing — report/claim/emergency; full joined trace and stale result absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-061",
+      "type": "Independent",
+      "builder_index_class": "CI",
+      "builder_evidence": "Static LAW-001 scan and dedicated server probe pending fresh CI",
+      "independent_review": "PARTIAL_CI_WITNESS",
+      "review_note": "Static scan and dedicated server passed; full independent dependency/authority review remains part of final audit.",
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-062",
+      "type": "Independent",
+      "builder_index_class": "CI",
+      "builder_evidence": "Two isolated JAR builds pending fresh CI",
+      "independent_review": "DIRECT_CI_WITNESS",
+      "review_note": "Two clean builds produced matching SHA-256 16efb7af30000209f703c70081fe69a8a715dd171796f5f94abdd91e52a05a56.",
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-063",
+      "type": "Independent",
+      "builder_index_class": "U",
+      "builder_evidence": "Fresh five-tool native reconciliation not yet verified",
+      "independent_review": "MISSING_DIRECT_WITNESS",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-064",
+      "type": "Independent",
+      "builder_index_class": "CI",
+      "builder_evidence": "Frozen CSV/catalog blob/history comparison required on exact candidate",
+      "independent_review": "PARTIAL_CI_WITNESS",
+      "review_note": "All 590 legacy IDs/frozen bytes and historical matrix unchanged; verify explicit 90+12 executable receipts before clearance.",
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-065",
+      "type": "Extension",
+      "builder_index_class": "U",
+      "builder_evidence": "Threshold recruitment, above/below two workers not verified",
+      "independent_review": "MISSING_DIRECT_WITNESS",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-066",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "integrated — successful report deposits; duplicate, failed and headroom variants not paired",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-068",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "changing — revisions/blocked targets; explicit depleted resource and old trail decay absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-069",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "contracts — radius/provenance; disjoint simultaneous workers not tested",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-070",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "contracts — local 4/5; scoped-report and forbidden query variant absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-071",
+      "type": "Extension",
+      "builder_index_class": "P",
+      "builder_evidence": "contracts — expiry; future/revision mismatch variants absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-072",
+      "type": "Extension",
+      "builder_index_class": "P",
+      "builder_evidence": "resilience — matching route invalidation and independent edge preserved; movement commit oracle absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-074",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "integrated — unload releases; death and same-demand next worker paired test absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-076",
+      "type": "Extension",
+      "builder_index_class": "U",
+      "builder_evidence": "Demand remains with no resource, safe eligibility and expiry joined case absent",
+      "independent_review": "MISSING_DIRECT_WITNESS",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-077",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "changing — blocked route and alternatives progress; per-ant permitted epoch trace absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-080",
+      "type": "Extension",
+      "builder_index_class": "P",
+      "builder_evidence": "changing — receipts and custody counters; complete causal trace not exported",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-083",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "MechanicalBrain — commitment and 20-tick decision code; exact 119/120 oracle absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-084",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "MechanicalBrain — 500 hysteresis code; exact 5499/5500 oracle absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-085",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "MechanicalBrain — cooldown code; exact 139/140 oracle absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-086",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "RetryWindow — failure count and backoff; fresh observation requirement after third not enforced",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-087",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "resilience — 100/120/160 then 240; fresh eligibility after expiry not fully verified",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-088",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "resilience — attempts cap; outcome/step-specific key and recovery-once oracle incomplete",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-089",
+      "type": "Extension",
+      "builder_index_class": "P",
+      "builder_evidence": "changing — contention with alternatives; critical backlog-drained combined oracle absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-090",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "MechanicalBrain — progress timeout code; RUNNING control at 39/40 absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-095",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "scheduler — rotating ready cursor; every continuously ready ant within 256 ticks not asserted",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [
+        "QA-MIC-PROBE-02"
+      ],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-097",
+      "type": "Independent",
+      "builder_index_class": "U",
+      "builder_evidence": "Independent seeded expression setup and changed-seed oracle absent",
+      "independent_review": "MISSING_DIRECT_WITNESS",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-098",
+      "type": "Extension",
+      "builder_index_class": "P",
+      "builder_evidence": "Traits constructor enforces bounds; optional neutral and negative/upper tests absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-100",
+      "type": "Extension",
+      "builder_index_class": "P",
+      "builder_evidence": "contracts — nonworker/death; authority-driven adult transitions not exercised",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-101",
+      "type": "Extension",
+      "builder_index_class": "P",
+      "builder_evidence": "coordination — positive confidence; task-specific negative and stale variants missing",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-104",
+      "type": "Independent",
+      "builder_index_class": "U",
+      "builder_evidence": "Two-worker expressed affinity utility delta absent",
+      "independent_review": "MISSING_DIRECT_WITNESS",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-105",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "endurance, changing — 1200 ticks and digest; all caps/conservation not independently measured",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-106",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "endurance — 12000 wait-only ticks, lacks complete cap/conservation checks",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-107",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "changing — 72000 changing route obstruction/demand and digest; full caps/recovery counters absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-108",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "endurance — 576000 wait-only, complete invariant checks missing",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-109",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "endurance — 1728000 fixed 16-ant wait-only; timing/high-water missing",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-110",
+      "type": "Extension",
+      "builder_index_class": "P",
+      "builder_evidence": "changing — claim count, cleanup; memory/field high-water not recorded",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-111",
+      "type": "Extension",
+      "builder_index_class": "U",
+      "builder_evidence": "Protected population/custody/nutrition digest checkpoint oracle absent",
+      "independent_review": "MISSING_DIRECT_WITNESS",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-112",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "changing — final digest reproducible; periodic checkpoint hashes absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-113",
+      "type": "Extension",
+      "builder_index_class": "U",
+      "builder_evidence": "Invalid profile capability/trait/version witness absent",
+      "independent_review": "MISSING_DIRECT_WITNESS",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-114",
+      "type": "Independent",
+      "builder_index_class": "U",
+      "builder_evidence": "Two synthetic profiles sharing same execution engine witness absent",
+      "independent_review": "MISSING_DIRECT_WITNESS",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-116",
+      "type": "Independent",
+      "builder_index_class": "U",
+      "builder_evidence": "Profile switchover with stale intent witness absent",
+      "independent_review": "MISSING_DIRECT_WITNESS",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-117",
+      "type": "Independent",
+      "builder_index_class": "P",
+      "builder_evidence": "changing — four worker reports/claims/failures; four nonexclusive objectives and denominators absent",
+      "independent_review": "PARTIAL_OR_UNVERIFIED",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    },
+    {
+      "id": "MIC-AC-119",
+      "type": "Independent",
+      "builder_index_class": "U",
+      "builder_evidence": "Two fixed engineering configuration comparison missing",
+      "independent_review": "MISSING_DIRECT_WITNESS",
+      "review_note": null,
+      "additional_six_fix_witnesses": [],
+      "qualification": "NOT CLEARED; preserve frozen expected oracle and actual per-ID receipts"
+    }
+  ],
+  "ci_markers": {
+    "baseline": 185,
+    "mic_aggregate": 138,
+    "six_boundary_regressions": 6,
+    "required_gametests": 4,
+    "sha256": "16efb7af30000209f703c70081fe69a8a715dd171796f5f94abdd91e52a05a56"
+  },
+  "disposition": "HOLD; no implied closure."
+}
