@@ -17,6 +17,7 @@ import org.antwork.core.simulation.DeterministicRng;
         features = {"FEAT-000001", "FEAT-000018"}
 )
 public final class MechanicalDecisionEngine {
+    public static final int MAX_CANDIDATES = 256;
     public static final int MAX_JITTER_BP = 1_000;
 
     public <A, C> DecisionTrace<A> select(
@@ -33,6 +34,8 @@ public final class MechanicalDecisionEngine {
             throw new IllegalArgumentException("maxJitterBp must be in [0, 1000]: " + maxJitterBp);
         }
 
+        if (candidates.size() > MAX_CANDIDATES) throw new IllegalArgumentException("Candidate limit exceeded");
+        candidates = List.copyOf(candidates);
         List<DecisionTrace.CandidateEvaluation<A>> evaluations = new ArrayList<>(candidates.size());
         A bestAction = null;
         int bestScore = Integer.MIN_VALUE;

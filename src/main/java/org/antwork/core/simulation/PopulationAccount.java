@@ -22,8 +22,9 @@ import org.antwork.core.species.SpeciesId;
         features = {"FEAT-000016"}
 )
 public final class PopulationAccount {
-    public record CohortKey(SpeciesId speciesId, Caste caste, LifeStage stage) {
+    public record CohortKey(ColonyId colonyId, SpeciesId speciesId, Caste caste, LifeStage stage) {
         public CohortKey {
+            Objects.requireNonNull(colonyId, "colonyId");
             Objects.requireNonNull(speciesId, "speciesId");
             Objects.requireNonNull(caste, "caste");
             Objects.requireNonNull(stage, "stage");
@@ -45,20 +46,23 @@ public final class PopulationAccount {
     }
 
     private final Map<AntId, AntBiologicalState> individuals = new HashMap<>();
+    private final Map<AntId, AntBiologicalState> dormant = new HashMap<>();
     private final Map<CohortKey, CohortSummary> cohorts = new HashMap<>();
 
-    public void registerIndividual(AntBiologicalState ant) {
+    public synchronized void registerIndividual(AntBiologicalState ant) {
         Objects.requireNonNull(ant, "ant");
         if (ant.stage() == LifeStage.DEAD) {
             throw new IllegalArgumentException("DEAD ant cannot be registered in living PopulationAccount");
         }
-        if (individuals.containsKey(ant.id())) {
+        if (individuals.containsKey(ant.id()) || dormant.containsKey(ant.id())) {
             throw new IllegalArgumentException("Duplicate AntId in PopulationAccount: " + ant.id());
         }
+        Math.incrementExact(totalLivingPopulation());
+        Math.addExact(totalStoredNutrientMicro(), ant.storedNutrientMicro());
         individuals.put(ant.id(), ant);
     }
 
-    public CohortKey demoteToCohort(AntId antId) {
+    public synchronized CohortKey demoteToCohort(AntId antId) {
         Objects.requireNonNull(antId, "antId");
         AntBiologicalState ant = individuals.get(antId);
         if (ant == null) {
@@ -68,20 +72,21 @@ public final class PopulationAccount {
         int popBefore = totalLivingPopulation();
         long nutrientBefore = totalStoredNutrientMicro();
 
-        individuals.remove(antId);
-        CohortKey key = new CohortKey(ant.speciesId(), ant.caste(), ant.stage());
+        CohortKey key = new CohortKey(ant.colonyId(), ant.speciesId(), ant.caste(), ant.stage());
         CohortSummary existing = cohorts.get(key);
         CohortSummary updated = (existing == null)
                 ? new CohortSummary(1, ant.storedNutrientMicro())
                 : new CohortSummary(Math.addExact(existing.count(), 1),
                         Math.addExact(existing.totalStoredNutrientMicro(), ant.storedNutrientMicro()));
         cohorts.put(key, updated);
+        dormant.put(antId, ant);
+        individuals.remove(antId);
 
         verifyConservation(popBefore, nutrientBefore);
         return key;
     }
 
-    public AntBiologicalState promoteToIndividual(
+    public synchronized AntBiologicalState promoteToIndividual(
             CohortKey key,
             AntId antId,
             ColonyId colonyId,
@@ -102,39 +107,31 @@ public final class PopulationAccount {
         int popBefore = totalLivingPopulation();
         long nutrientBefore = totalStoredNutrientMicro();
 
-        long nutrientShare = existing.totalStoredNutrientMicro() / existing.count();
+        AntBiologicalState promoted = dormant.get(antId);
+        if (promoted == null || !promoted.colonyId().equals(colonyId)
+                || promoted.originStage() != originStage
+                || !key.equals(new CohortKey(promoted.colonyId(), promoted.speciesId(), promoted.caste(), promoted.stage()))) {
+            throw new IllegalArgumentException("Promotion does not match dormant ant identity");
+        }
         int remainingCount = existing.count() - 1;
-        long remainingNutrient = existing.totalStoredNutrientMicro() - nutrientShare;
+        long remainingNutrient = existing.totalStoredNutrientMicro() - promoted.storedNutrientMicro();
         if (remainingCount == 0) {
             cohorts.remove(key);
         } else {
             cohorts.put(key, new CohortSummary(remainingCount, remainingNutrient));
         }
-
-        AntBiologicalState promoted = new AntBiologicalState(
-                antId,
-                colonyId,
-                key.speciesId(),
-                key.caste(),
-                key.stage(),
-                0,
-                false,
-                nutrientShare,
-                0L,
-                originStage,
-                null
-        );
+        dormant.remove(antId);
         individuals.put(antId, promoted);
 
         verifyConservation(popBefore, nutrientBefore);
         return promoted;
     }
 
-    public int individualCount() {
+    public synchronized int individualCount() {
         return individuals.size();
     }
 
-    public int cohortPopulation() {
+    public synchronized int cohortPopulation() {
         int total = 0;
         for (CohortSummary summary : cohorts.values()) {
             total = Math.addExact(total, summary.count());
@@ -142,11 +139,11 @@ public final class PopulationAccount {
         return total;
     }
 
-    public int totalLivingPopulation() {
+    public synchronized int totalLivingPopulation() {
         return Math.addExact(individualCount(), cohortPopulation());
     }
 
-    public long totalStoredNutrientMicro() {
+    public synchronized long totalStoredNutrientMicro() {
         long total = 0L;
         for (AntBiologicalState ant : individuals.values()) {
             total = Math.addExact(total, ant.storedNutrientMicro());

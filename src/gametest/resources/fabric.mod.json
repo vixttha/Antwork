@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "antwork_gametest",
-  "version": "0.0.1",
-  "name": "AntWork v0.0.1 Foundation GameTests",
+  "version": "0.0.2",
+  "name": "AntWork v0.0.2 Foundation GameTests",
   "environment": "*",
   "entrypoints": {
     "fabric-gametest": [

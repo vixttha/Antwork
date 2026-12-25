@@ -25,6 +25,9 @@ public record AntBiologicalState(
     public AntBiologicalState {
         Objects.requireNonNull(id, "id");
         Objects.requireNonNull(colonyId, "colonyId");
+        if (id.colonyValue() != colonyId.value()) {
+            throw new IllegalArgumentException("Ant identity and colony mismatch");
+        }
         Objects.requireNonNull(speciesId, "speciesId");
         Objects.requireNonNull(caste, "caste");
         Objects.requireNonNull(stage, "stage");

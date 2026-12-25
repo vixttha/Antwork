@@ -1,4 +1,4 @@
-# AntWork — v0.0.1 Engineering Foundation (`v0.0.1-foundation`)
+# AntWork — v0.0.2 Foundation Hardening (release candidate)
 
 Bounded, mechanical engineering foundation for **AntWork** on **Minecraft `26.4.1` / Fabric Loader `0.20.1` / Fabric API `0.170.1+26.4.1` / Fabric Loom `1.19.7` / Gradle `9.8.0` / Temurin JDK `25`**.
 
@@ -10,7 +10,7 @@ Bounded, mechanical engineering foundation for **AntWork** on **Minecraft `26.4.
 | --- | --- | --- |
 | `WP-01` (`AM-022`) | `org.antwork.core.governance` | `LawId`, `ObligationTrace` runtime annotation, `FoundationManifest` |
 | `WP-02` (`AM-020`) | `build.gradle`, `gradlew`, `gradle.lockfile`, `org.antwork.fabric` | Locked Fabric `26.4.1` build, reproducible JAR, server lifecycle adapter |
-| `WP-03` (`AM-018`) | `src/test/**`, `src/gametest/**`, `.github/workflows/v0.0.1-foundation-ci.yml` | Pure-Java unit tests, Minecraft GameTests, security & `LAW-001` CI scan |
+| `WP-03` (`AM-018`) | `src/test/**`, `src/gametest/**`, `.github/workflows/v0.0.2-hardening-ci.yml` | Pure-Java unit tests, Minecraft GameTests, security & `LAW-001` CI scan |
 | `WP-04` (`AM-MBA-001`) | `org.antwork.core.decision` | Gated utility `MechanicalDecisionEngine`, bounded basis points, `DecisionTrace` |
 | `WP-05` (`FEAT-000002`) | `org.antwork.core.pheromone` | `SparsePheromoneField` with threshold gating (`SC-01`), crowding & saturation feedback (`SC-02`), decay pruning |
 | `WP-06` (`AM-010`) | `org.antwork.core.simulation` | `DeterministicRng` (SplitMix64), `TickBudgetScheduler`, `PopulationAccount` (`INDIVIDUAL <-> COHORT` conservation) |

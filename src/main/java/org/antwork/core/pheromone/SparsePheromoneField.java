@@ -64,7 +64,7 @@ public final class SparsePheromoneField {
             return 0;
         }
 
-        int crowdingAdjusted = (baseAmount * (crowdingSuppressionCap - localCrowdingCount)) / crowdingSuppressionCap;
+        long crowdingAdjusted = ((long) baseAmount * (crowdingSuppressionCap - localCrowdingCount)) / crowdingSuppressionCap;
         if (crowdingAdjusted <= 0) {
             return 0;
         }
@@ -76,7 +76,7 @@ public final class SparsePheromoneField {
             return 0;
         }
 
-        int effectiveAdd = Math.min(headroom, (crowdingAdjusted * headroom) / MAX_INTENSITY);
+        int effectiveAdd = (int) Math.min(headroom, (crowdingAdjusted * headroom) / MAX_INTENSITY);
         if (effectiveAdd <= 0) {
             return 0;
         }

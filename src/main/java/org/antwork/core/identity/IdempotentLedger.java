@@ -24,6 +24,8 @@ public final class IdempotentLedger {
     private final int maxRetainedTransactions;
     private final LinkedHashSet<TransactionId> appliedIds = new LinkedHashSet<>();
     private long currentRevision = 0L;
+    private boolean applying;
+    private boolean failed;
 
     public IdempotentLedger(int maxRetainedTransactions) {
         if (maxRetainedTransactions < 16) {
@@ -32,19 +34,30 @@ public final class IdempotentLedger {
         this.maxRetainedTransactions = maxRetainedTransactions;
     }
 
-    public Outcome apply(TransactionId txId, long expectedRevision, Runnable stateMutation) {
+    public synchronized Outcome apply(TransactionId txId, long expectedRevision, Runnable stateMutation) {
         Objects.requireNonNull(txId, "txId");
         Objects.requireNonNull(stateMutation, "stateMutation");
 
+        if (failed || applying) throw new IllegalStateException("Ledger unavailable: failed or reentrant mutation");
         if (appliedIds.contains(txId)) {
             return Outcome.DUPLICATE_REJECTED;
         }
-        if (expectedRevision != currentRevision) {
+        if (expectedRevision != currentRevision || txId.issuedRevision() != currentRevision) {
             return Outcome.STALE_REVISION_REJECTED;
         }
 
-        stateMutation.run();
-        currentRevision++;
+        long next = Math.incrementExact(currentRevision);
+        applying = true;
+        try {
+            stateMutation.run();
+        } catch (RuntimeException | Error failure) {
+            // Arbitrary callbacks cannot be rolled back. Stop rather than replay partially applied state.
+            failed = true;
+            throw failure;
+        } finally {
+            applying = false;
+        }
+        currentRevision = next;
         appliedIds.add(txId);
         if (appliedIds.size() > maxRetainedTransactions) {
             Iterator<TransactionId> it = appliedIds.iterator();
@@ -54,13 +67,15 @@ public final class IdempotentLedger {
         return Outcome.APPLIED;
     }
 
-    public long currentRevision() {
+    public synchronized long currentRevision() {
         return currentRevision;
     }
 
-    public int retainedTransactionCount() {
+    public synchronized int retainedTransactionCount() {
         return appliedIds.size();
     }
+
+    public synchronized boolean isFailed() { return failed; }
 
     public int maxRetainedTransactions() {
         return maxRetainedTransactions;

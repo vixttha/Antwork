@@ -33,7 +33,7 @@ public final class AntworkMod implements ModInitializer {
 
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
             RUNTIMES.put(server, new AntworkServerRuntime(DEFAULT_SPECIES_REGISTRY));
-            System.out.println("[ANTWORK_V001_SERVER_RUNTIME_READY] version="
+            System.out.println("[ANTWORK_V002_SERVER_RUNTIME_READY] version="
                     + FoundationManifest.FOUNDATION_VERSION
                     + " law=" + FoundationManifest.GOVERNING_LAW.code());
         });
@@ -47,7 +47,7 @@ public final class AntworkMod implements ModInitializer {
 
         ServerLifecycleEvents.SERVER_STOPPING.register(RUNTIMES::remove);
 
-        System.out.println("[ANTWORK_V001_FOUNDATION_INITIALIZED] mod="
+        System.out.println("[ANTWORK_V002_FOUNDATION_INITIALIZED] mod="
                 + FoundationManifest.MOD_ID
                 + " version=" + FoundationManifest.FOUNDATION_VERSION);
     }

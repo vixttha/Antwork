@@ -2,7 +2,7 @@ package org.antwork.core.governance;
 
 import java.util.List;
 
-/** Canonical identity and active work-package manifest for the bounded v0.0.1 foundation. */
+/** Canonical identity and active work-package manifest for the bounded v0.0.2 foundation. */
 @ObligationTrace(
         architecture = "AM-022",
         workPackage = "WP-01",
@@ -10,7 +10,7 @@ import java.util.List;
 )
 public final class FoundationManifest {
     public static final String MOD_ID = "antwork";
-    public static final String FOUNDATION_VERSION = "0.0.1";
+    public static final String FOUNDATION_VERSION = "0.0.2";
     public static final LawId GOVERNING_LAW = LawId.LAW_001_EVERYTHING_IS_MECHANICAL;
     public static final List<String> ACTIVE_WORK_PACKAGES = List.of(
             "WP-01", "WP-02", "WP-03", "WP-04", "WP-05",
