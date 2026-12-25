@@ -102,6 +102,30 @@ public final class MicFixtureSuite {
         check(nav.answer(s,req,FixtureNavigation.Result.SUCCESS)==FixtureNavigation.Result.SUCCESS,"nav");
         check(nav.answer(s,req,FixtureNavigation.Result.SUCCESS)==FixtureNavigation.Result.STALE,"duplicate nav");
     }
+    public static void integrated(){
+        var runtime=new HeadlessMicRuntime(SpeciesRegistry.withDefaults(),42);
+        var food=target("food",Kind.FOOD,1,1,1,100);var home=target("home",Kind.HOME,1,1,0,100);
+        int reports=0;Snapshot s=null;
+        for(int tick=0;tick<20;tick++){
+            s=snapshot(tick,1,1,false,LifeStage.ADULT,Caste.WORKER,List.of(food,home));
+            var result=runtime.tick(s,Map.of(Goal.FORAGE,10000));
+            if(result.receipt().filter(x->x.intent().action()==Action.REPORT_DISCOVERY&&x.result()==Result.SUCCESS).isPresent())reports++;
+        }
+        check(reports>0&&runtime.sample(new ScopedSignals.Cell(s.scope(),PheromoneChannel.FORAGING_TRAIL,food.pos()),19)>0,"verified report trail");
+        Snapshot dead=snapshot(20,1,1,false,LifeStage.DEAD,Caste.WORKER,List.of(food,home));
+        check(runtime.tick(dead,Map.of(Goal.FORAGE,10000)).receipt().isEmpty(),"integrated terminal");
+        var task=target("task",Kind.TASK,2,1,1,100);
+        var start=snapshot(0,1,2,false,LifeStage.ADULT,Caste.WORKER,List.of(task));
+        var demand=new ColonyWork.Demand(start.scope(),"task",new ColonyWork.TargetKey("fixture","overworld","task"),10000,1,100);
+        check(runtime.publishDemand(demand,0),"integrated demand");
+        boolean accepted=false;
+        for(int tick=0;tick<20;tick++){
+            var view=snapshot(tick,1,2,false,LifeStage.ADULT,Caste.WORKER,List.of(task));
+            var r=runtime.tick(view,Map.of(Goal.COLONY_WORK,10000));
+            if(r.receipt().filter(x->x.intent().action()==Action.CLAIM_TASK&&x.result()==Result.SUCCESS).isPresent()){accepted=true;break;}
+        }
+        check(accepted&&runtime.claims()==1,"integrated claim");runtime.unload(new AntId(1,2));check(runtime.claims()==0,"integrated unload release");
+    }
     public static long cycle(int ticks,boolean inspect){
         var brain=new MechanicalBrain(new AntId(1,1),SpeciesRegistry.withDefaults(),1234,inspect);
         long hash=0;int intents=0;
@@ -115,8 +139,39 @@ public final class MicFixtureSuite {
         }
         check(intents>0,"fixture progresses");check(brain.trace().size()<=64,"trace cap");return hash;
     }
+    public static void scheduler(){
+        var registry=SpeciesRegistry.withDefaults();var scheduler=new FixtureScheduler();var brains=new ArrayList<MechanicalBrain>();
+        for(int i=1;i<=256;i++)brains.add(new MechanicalBrain(new AntId(1,i),registry,1,false));
+        Set<AntId> seen=new HashSet<>();
+        for(int tick=0;tick<32;tick++){
+            for(int i=1;i<=256;i++){
+                var v=snapshot(tick,1,i,false,LifeStage.ADULT,Caste.WORKER,List.of());
+                scheduler.submit(new FixtureScheduler.Input(brains.get(i-1),v,List.of(candidate(v,Goal.MAINTAIN,null,5000))));
+            }
+            var r=scheduler.tick(tick);check(r.charged()<=3072&&r.decisions()<=24&&r.stale()==0,"scheduler admission");
+            for(var i:r.intents())seen.add(i.ant());
+        }
+        check(!seen.isEmpty(),"scheduled progress");
+    }
+    public static void endurance(){
+        // Fixed 16-agent, one-scope no-effect fixture. All time is logical tick time.
+        for(int ticks:new int[]{1200,12000,72000,576000,1728000}){
+            var registry=SpeciesRegistry.withDefaults();var a=new ArrayList<MechanicalBrain>();for(int i=1;i<=16;i++)a.add(new MechanicalBrain(new AntId(1,i),registry,123,false));
+            long accepted=0,digest=0;
+            for(int tick=0;tick<ticks;tick++)for(int j=0;j<16;j++){
+                var v=snapshot(tick,1,j+1,false,LifeStage.ADULT,Caste.WORKER,List.of());
+                var b=a.get(j);var intent=b.tick(v,List.of(candidate(v,Goal.MAINTAIN,null,5000)));
+                if(intent.isPresent()){
+                    var i=intent.get();if(b.accept(v,i,Result.SUCCESS).isEmpty()||b.accept(v,i,Result.SUCCESS).isPresent())throw new AssertionError("endurance receipt");
+                    accepted++;digest=31*digest+i.sequence()+j;
+                }
+            }
+            check(accepted>0,"endurance progress");System.out.println("[ANTWORK_MIC_ENDURANCE] ticks="+ticks+" ants=16 accepted="+accepted+" digest="+Long.toUnsignedString(digest));
+        }
+    }
     public static void main(String[] args){
-        contracts();behavior();coordination();check(cycle(1200,true)==cycle(1200,false),"diagnostic isolation");
+        if(args.length==1&&args[0].equals("endurance")){endurance();return;}
+        contracts();behavior();coordination();integrated();scheduler();check(cycle(1200,true)==cycle(1200,false),"diagnostic isolation");
         check(cycle(12000,false)==cycle(12000,false),"replay");
         check(cycle(72000,false)==cycle(72000,false),"long replay");
         System.out.println("[ANTWORK_MIC_FIXTURE_CHECKS_PASSED] total="+checks);

@@ -9,7 +9,7 @@ public final class FixtureScheduler {
         public Input{Objects.requireNonNull(brain);Objects.requireNonNull(snapshot);Objects.requireNonNull(candidates);
             if(candidates.size()>16)throw new IllegalArgumentException("candidates");candidates=List.copyOf(candidates);}
     }
-    public record TickResult(int charged,int decisions,int deferred,List<MechanicalBrain.Intent> intents) {
+    public record TickResult(int charged,int decisions,int deferred,int stale,List<MechanicalBrain.Intent> intents) {
         public TickResult{intents=List.copyOf(intents);}
     }
     private static final Comparator<AntId> ORDER=Comparator.comparingLong(AntId::colonyValue).thenComparingLong(AntId::sequence);
@@ -24,17 +24,18 @@ public final class FixtureScheduler {
     }
     public TickResult tick(long tick){
         if(tick<0)throw new IllegalArgumentException("tick");
-        int used=0,done=0;List<MechanicalBrain.Intent> intents=new ArrayList<>();
+        int used=0,done=0,stale=0;List<MechanicalBrain.Intent> intents=new ArrayList<>();
         // Charge a conservative fixed slice per admitted brain; 1024 left outside optional admission.
         while(used+128<=3072&&!pending.isEmpty()){
             var next=cursor==null?pending.firstEntry():pending.higherEntry(cursor);
             if(next==null)next=pending.firstEntry();
             Input i=next.getValue();cursor=next.getKey();pending.remove(cursor);
-            if(i.snapshot.tick()!=tick){ // do not execute old data; producer must supply fresh input
-                continue;
+            used+=128;
+            if(i.snapshot.tick()!=tick){ // explicitly report stale input; producer must supply fresh input
+                stale++;continue;
             }
-            used+=128;done++;i.brain.tick(i.snapshot,i.candidates).ifPresent(intents::add);
+            done++;i.brain.tick(i.snapshot,i.candidates).ifPresent(intents::add);
         }
-        return new TickResult(used,done,pending.size(),intents);
+        return new TickResult(used,done,pending.size(),stale,intents);
     }
 }

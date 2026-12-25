@@ -246,3 +246,5 @@ jobs:
           grep -F '[ANTWORK_V002_UNIT_TESTS_PASSED] total=185' /tmp/foundation.log
           java -cp /tmp/mic-classes org.antwork.mic.MicFixtureSuite | tee /tmp/mic.log
           grep -F '[ANTWORK_MIC_FIXTURE_CHECKS_PASSED]' /tmp/mic.log
+          java -Xmx768m -cp /tmp/mic-classes org.antwork.mic.MicFixtureSuite endurance | tee /tmp/endurance.log
+          for ticks in 1200 12000 72000 576000 1728000; do grep -F "[ANTWORK_MIC_ENDURANCE] ticks=$ticks ants=16" /tmp/endurance.log; done
