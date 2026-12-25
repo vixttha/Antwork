@@ -32,6 +32,7 @@ jobs:
           git init -q "$RUNNER_TEMP/preview"
           cd "$RUNNER_TEMP/preview"
           git config core.autocrlf false
+          git remote add origin https://github.com/vixttha/README-HQ.git
           git fetch -q --depth=1 https://github.com/vixttha/README-HQ.git 471938794058f70e931227cfb8acae3ac673327a
           test "$(git rev-parse FETCH_HEAD:distribution)" = 80eaf9a7473c66b708ae305164562d63747ea1b2
           git read-tree "80eaf9a7473c66b708ae305164562d63747ea1b2"
@@ -55,7 +56,8 @@ jobs:
           git add INSTALLATION-PREVIEW.json
           export GIT_AUTHOR_NAME="Antwork README HQ" GIT_AUTHOR_EMAIL="41898282+github-actions[bot]@users.noreply.github.com"
           export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
-          export GIT_AUTHOR_DATE="2026-12-25T18:39:48Z" GIT_COMMITTER_DATE="$GIT_AUTHOR_DATE"
+          export GIT_AUTHOR_DATE="2026-12-25T18:39:48Z"
+          export GIT_COMMITTER_DATE="$GIT_AUTHOR_DATE"
           tree=$(git write-tree)
           candidate=$(printf '%s\n' 'Install owner-authorized README HQ v0.0.7.9 preview (unpublished)' | git commit-tree "$tree")
           git update-ref refs/heads/readme-hq "$candidate"
@@ -121,6 +123,7 @@ jobs:
           git init -q "$RUNNER_TEMP/preview"
           cd "$RUNNER_TEMP/preview"
           git config core.autocrlf false
+          git remote add origin https://github.com/vixttha/README-HQ.git
           git fetch -q --depth=1 https://github.com/vixttha/README-HQ.git 471938794058f70e931227cfb8acae3ac673327a
           test "$(git rev-parse FETCH_HEAD:distribution)" = 80eaf9a7473c66b708ae305164562d63747ea1b2
           git read-tree "80eaf9a7473c66b708ae305164562d63747ea1b2"
@@ -144,7 +147,8 @@ jobs:
           git add INSTALLATION-PREVIEW.json
           export GIT_AUTHOR_NAME="Antwork README HQ" GIT_AUTHOR_EMAIL="41898282+github-actions[bot]@users.noreply.github.com"
           export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
-          export GIT_AUTHOR_DATE="2026-12-25T18:39:48Z" GIT_COMMITTER_DATE="$GIT_AUTHOR_DATE"
+          export GIT_AUTHOR_DATE="2026-12-25T18:39:48Z"
+          export GIT_COMMITTER_DATE="$GIT_AUTHOR_DATE"
           tree=$(git write-tree)
           candidate=$(printf '%s\n' 'Install owner-authorized README HQ v0.0.7.9 preview (unpublished)' | git commit-tree "$tree")
           git update-ref refs/heads/readme-hq "$candidate"
