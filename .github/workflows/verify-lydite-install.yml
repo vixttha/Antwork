@@ -1,0 +1,70 @@
+name: Verify Antwork Lydite installation
+on:
+  push:
+    branches: [Lydite-Test-Vault]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.event.repository.private == false && github.ref_name == 'Lydite-Test-Vault'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify exact package and native tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          m=json.loads(Path('installation.json').read_text())
+          assert m['source_commit']=='87d25d80d3154d295052412b64b29a0f0f152c27'
+          assert len(m['files'])==24
+          expected={f['path'] for f in m['files']}
+          tracked=set(subprocess.check_output(['git','ls-files'], text=True).splitlines())
+          assert tracked==expected|{'README.md','installation.json','.github/workflows/verify-lydite-install.yml'}
+          for f in m['files']:
+              assert subprocess.check_output(['git','hash-object',f['path']],text=True).strip()==f['blob'], f['path']
+              mode=subprocess.check_output(['git','ls-files','-s',f['path']],text=True).split()[0]
+              assert mode==f['mode']
+          print('24 upstream files verified against pinned source blobs and modes')
+          PY
+          python test-vault/validate_catalog.py
+          bad="$(mktemp)"
+          sed 's/| P0 |/| P9 |/' test-vault/cases.md > "$bad"
+          if python test-vault/validate_catalog.py --catalog "$bad"; then
+            echo 'Invalid catalog incorrectly accepted'; exit 1
+          fi
+          python tools/inventory.py
+          python tools/inventory.py --run java --evidence "$RUNNER_TEMP/java.json"
+          python tools/inventory.py --run bash --evidence "$RUNNER_TEMP/bash.json"
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          for lang,case in [('java','JAVA-001'),('bash','BASH-001')]:
+              r=json.loads((Path(os.environ['RUNNER_TEMP'])/(lang+'.json')).read_text())
+              assert r['checkout_sha']==os.environ['GITHUB_SHA']
+              assert [(c['case_id'],c['outcome']) for c in r['cases']]==[(case,'PASS')]
+          print('Lydite native Java and Bash examples verified on '+os.environ['GITHUB_SHA'])
+          PY
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lydite-install-receipts
+          path: |
+            ${{ runner.temp }}/java.json
+            ${{ runner.temp }}/bash.json
+          if-no-files-found: error
