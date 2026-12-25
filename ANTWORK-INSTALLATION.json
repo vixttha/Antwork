@@ -1,0 +1,12 @@
+{
+  "source_repository": "vixttha/Veraphify",
+  "source_commit": "2ec33af2ed07168793f8ccd3f341596ae9260d54",
+  "source_version": "v0.0.9.6 development candidate",
+  "target_branch": "Veraphify",
+  "preserved_main": "0a92c26b647db83bc7d9739eca50c62f67354451",
+  "excluded": [
+    ".github/workflows/engineering-laws.yml",
+    ".github/workflows/test-vault.yml"
+  ],
+  "runtime_verification": "not run"
+}
