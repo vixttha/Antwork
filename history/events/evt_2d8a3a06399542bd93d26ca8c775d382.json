@@ -1,0 +1,15 @@
+{
+  "after": {
+    "name": "A.R.C.H-canonical",
+    "presence": "present",
+    "tip": "ae859cf9ef76963b22ae53563afb0939b072c008"
+  },
+  "before": null,
+  "branch_id": "br_4a37bf50c265491ca7bdfe16b2f256d4",
+  "id": "evt_2d8a3a06399542bd93d26ca8c775d382",
+  "kind": "discovered",
+  "observation_id": "obs_9b580f0df1b44da19b254fccb1f65134",
+  "recorded_at": "2026-12-25T11:54:47.059352+00:00",
+  "repository_id": "repo_9f6597c2cc964b1fb0a1d43b3e849a4b",
+  "schema_version": 1
+}

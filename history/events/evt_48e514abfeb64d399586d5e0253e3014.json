@@ -1,0 +1,15 @@
+{
+  "after": {
+    "name": "arch-preserved/distribution-9e66bba",
+    "presence": "present",
+    "tip": "9e66bba87b17c284b44f2db30aa2d86e43bf8ac9"
+  },
+  "before": null,
+  "branch_id": "br_6ddc0c26690f48418251c455541b7cd9",
+  "id": "evt_48e514abfeb64d399586d5e0253e3014",
+  "kind": "discovered",
+  "observation_id": "obs_9b580f0df1b44da19b254fccb1f65134",
+  "recorded_at": "2026-12-25T11:54:47.059352+00:00",
+  "repository_id": "repo_9f6597c2cc964b1fb0a1d43b3e849a4b",
+  "schema_version": 1
+}

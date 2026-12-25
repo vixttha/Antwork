@@ -1,0 +1,15 @@
+{
+  "after": {
+    "name": "phase-0-closure",
+    "presence": "present",
+    "tip": "a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6"
+  },
+  "before": null,
+  "branch_id": "br_70deff398d9d47ecb35284dd72705aae",
+  "id": "evt_0790d7bbe882454f9db425e553eda327",
+  "kind": "discovered",
+  "observation_id": "obs_9b580f0df1b44da19b254fccb1f65134",
+  "recorded_at": "2026-12-25T11:54:47.059352+00:00",
+  "repository_id": "repo_9f6597c2cc964b1fb0a1d43b3e849a4b",
+  "schema_version": 1
+}

@@ -1,0 +1,22 @@
+{
+  "activity": "Unknown",
+  "completion": "Unknown",
+  "disposition": "Unknown",
+  "first_seen": "2026-12-25T11:54:47.059352+00:00",
+  "historical_role": "Unknown",
+  "id": "br_70deff398d9d47ecb35284dd72705aae",
+  "identity_state": "observed",
+  "integration": "Unknown",
+  "last_observation": "obs_9b580f0df1b44da19b254fccb1f65134",
+  "last_seen": "2026-12-25T11:54:47.059352+00:00",
+  "name": "phase-0-closure",
+  "possible_predecessors": [],
+  "presence": "present",
+  "previous_names": [],
+  "purpose": "Unknown",
+  "repository_id": "repo_9f6597c2cc964b1fb0a1d43b3e849a4b",
+  "restrictions": "Unknown",
+  "schema_version": 1,
+  "system_branch": false,
+  "tip": "a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6"
+}

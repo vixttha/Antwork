@@ -1,0 +1,82 @@
+{
+  "coverage": "complete",
+  "expected_head": "94320571ef6dc06978f4eb675dbd5b23448d90d9",
+  "id": "obs_9b580f0df1b44da19b254fccb1f65134",
+  "limitations": [],
+  "pages": 1,
+  "provenance": {
+    "activity": {
+      "A.R.C.H": {
+        "committed_at": "2026-12-25T11:27:14Z",
+        "tip": "94320571ef6dc06978f4eb675dbd5b23448d90d9"
+      },
+      "A.R.C.H-canonical": {
+        "committed_at": "2026-12-25T09:38:16Z",
+        "tip": "ae859cf9ef76963b22ae53563afb0939b072c008"
+      },
+      "Code-Stack": {
+        "committed_at": "2026-12-25T09:13:44Z",
+        "tip": "57b9603fd16f2ab11b65c1e4aeb78fe861cb575b"
+      },
+      "Provenistem": {
+        "committed_at": "2026-12-25T11:07:16Z",
+        "tip": "542f7b92d79d60e9ca0afe1bc553734d0cba9e39"
+      },
+      "Veraphify": {
+        "committed_at": "2026-12-25T11:28:54Z",
+        "tip": "540877f95e84b5daefe0a8bb2ec91d65a5da9dcd"
+      },
+      "arch-observation/2026-12-25": {
+        "committed_at": "2026-12-25T11:54:24Z",
+        "tip": "f9c786f3371b2d03e20e66c3dae8a745451c4888"
+      },
+      "arch-preserved/distribution-9e66bba": {
+        "committed_at": "2026-12-25T07:44:06Z",
+        "tip": "9e66bba87b17c284b44f2db30aa2d86e43bf8ac9"
+      },
+      "main": {
+        "committed_at": "2026-12-25T05:19:36Z",
+        "tip": "0a92c26b647db83bc7d9739eca50c62f67354451"
+      },
+      "phase-0-closure": {
+        "committed_at": "2026-12-25T11:30:50Z",
+        "tip": "a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6"
+      },
+      "v0.0.1-foundation": {
+        "committed_at": "2026-12-25T09:59:11Z",
+        "tip": "d674f3129bea53fdb9970636bebb1adda434e13f"
+      },
+      "v0.0.2-foundation-hardening": {
+        "committed_at": "2026-12-25T11:03:09Z",
+        "tip": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+      }
+    },
+    "completed_at": "2026-12-25T11:54:47.039642+00:00",
+    "metadata": {
+      "activity": "complete",
+      "integration": "not_requested",
+      "release": "not_requested"
+    },
+    "permission_scope": "authorized_visible",
+    "reference": "GitHub REST visible repository branches; authority: Owner-authorized one-time Antwork manual observation, 2026-12-25; verified owner-triggered GitHub Actions run 51780997812/1; actor: vixttha; request digest: bda7e5fec4e7791d82561dbfcb696d05caa671272db0736c94de36bfcfa66cf9",
+    "scope": "visible_repository_heads",
+    "started_at": "2026-12-25T11:54:41.098565+00:00"
+  },
+  "recorded_at": "2026-12-25T11:54:47.059352+00:00",
+  "refs": {
+    "A.R.C.H": "94320571ef6dc06978f4eb675dbd5b23448d90d9",
+    "A.R.C.H-canonical": "ae859cf9ef76963b22ae53563afb0939b072c008",
+    "Code-Stack": "57b9603fd16f2ab11b65c1e4aeb78fe861cb575b",
+    "Provenistem": "542f7b92d79d60e9ca0afe1bc553734d0cba9e39",
+    "Veraphify": "540877f95e84b5daefe0a8bb2ec91d65a5da9dcd",
+    "arch-observation/2026-12-25": "f9c786f3371b2d03e20e66c3dae8a745451c4888",
+    "arch-preserved/distribution-9e66bba": "9e66bba87b17c284b44f2db30aa2d86e43bf8ac9",
+    "main": "0a92c26b647db83bc7d9739eca50c62f67354451",
+    "phase-0-closure": "a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6",
+    "v0.0.1-foundation": "d674f3129bea53fdb9970636bebb1adda434e13f",
+    "v0.0.2-foundation-hardening": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+  },
+  "repository_id": "repo_9f6597c2cc964b1fb0a1d43b3e849a4b",
+  "schema_version": 1,
+  "source": "github:rest"
+}
