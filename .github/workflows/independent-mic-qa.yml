@@ -24,13 +24,13 @@ jobs:
           set -euo pipefail
           target="$RUNNER_TEMP/candidate"
           git clone --no-checkout https://github.com/vixttha/Antwork.git "$target"
-          git -C "$target" checkout --detach 5f69b78137b3831bdca918c8f0f34d1a4f39b39e
-          test "$(git -C "$target" rev-parse HEAD)" = 5f69b78137b3831bdca918c8f0f34d1a4f39b39e
+          git -C "$target" checkout --detach 70f457dfbb1cc978999d9de729fb655cb5c1bfde
+          test "$(git -C "$target" rev-parse HEAD)" = 70f457dfbb1cc978999d9de729fb655cb5c1bfde
           mapfile -d '' files < <(find "$target/src/main/java/org/antwork/core" -name '*.java' -print0)
           mkdir "$RUNNER_TEMP/classes"
           javac --release 25 -d "$RUNNER_TEMP/classes" "${files[@]}" "$target/src/test/java/org/antwork/mic/MicFixtureSuite.java" adopter/independent-qa-v003/MicIndependentProbe.java
           java -cp "$RUNNER_TEMP/classes" org.antwork.mic.MicIndependentProbe | tee "$RUNNER_TEMP/qa-probes.log"
-          grep -F 'QA_PROBES_EXECUTED=4' "$RUNNER_TEMP/qa-probes.log"
+          grep -F 'QA_PROBES_EXECUTED=6' "$RUNNER_TEMP/qa-probes.log"
           test -z "$(git -C "$target" status --porcelain)"
       - uses: actions/upload-artifact@v4
         with:

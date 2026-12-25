@@ -49,8 +49,35 @@ public final class MicIndependentProbe {
         try{value=f.sample(cell,-1);admitted=value>0;}catch(IllegalArgumentException expected){}
         report("QA-MIC-PROBE-04",admitted,"sample from negative tick after deposit at tick10="+value);
     }
+    static void invalidAgentAdmission(){
+        var runtime=new HeadlessMicRuntime(SpeciesRegistry.withDefaults(),123);
+        int rejected=0;
+        for(long seq=1;seq<=256;seq++){
+            var s=snapshot(0,1,seq,false,LifeStage.ADULT,Caste.WORKER,List.of());
+            try{runtime.tick(s,Map.of(Goal.MAINTAIN,-1));}catch(IllegalArgumentException e){rejected++;}
+        }
+        boolean legitimateBlocked=false;
+        var valid=snapshot(0,1,257,false,LifeStage.ADULT,Caste.WORKER,List.of());
+        try{runtime.tick(valid,Map.of(Goal.MAINTAIN,5000));}catch(IllegalStateException e){legitimateBlocked=e.getMessage().contains("capacity");}
+        report("QA-MIC-PROBE-05",rejected==256&&legitimateBlocked,"rejected invalid inputs="+rejected+"; valid 257th blocked by admission cap="+legitimateBlocked);
+    }
+    static void futureReceiptPoisonsClock(){
+        var brain=new MechanicalBrain(new AntId(1,1),SpeciesRegistry.withDefaults(),123,false);
+        MechanicalBrain.Intent pending=null; long t=0;
+        for(;t<10&&pending==null;t++){
+            var s=snapshot(t,1,1,false,LifeStage.ADULT,Caste.WORKER,List.of());
+            pending=brain.tick(s,List.of(candidate(s,Goal.MAINTAIN,null,5000))).orElse(null);
+        }
+        if(pending==null)throw new AssertionError("fixture never staged intent");
+        var future=snapshot(t+5,1,1,false,LifeStage.ADULT,Caste.WORKER,List.of());
+        boolean accepted=brain.accept(future,pending,Result.SUCCESS).isPresent();
+        boolean nextRejected=false;
+        var due=snapshot(t,1,1,false,LifeStage.ADULT,Caste.WORKER,List.of());
+        try{brain.tick(due,List.of(candidate(due,Goal.MAINTAIN,null,5000)));}catch(IllegalArgumentException|IllegalStateException ex){nextRejected=true;}
+        report("QA-MIC-PROBE-06",accepted&&nextRejected,"future asynchronous result accepted="+accepted+"; next chronological tick rejected="+nextRejected);
+    }
     public static void main(String[] args){
-        deadNavigation();futureAdmission();invalidConsumesTick();negativeClockSignal();
-        System.out.println("QA_PROBES_EXECUTED=4; OBSERVED="+observed+"; NOT_REPRODUCED="+notReproduced+"; NOT_A_QUALIFICATION_PASS");
+        deadNavigation();futureAdmission();invalidConsumesTick();negativeClockSignal();invalidAgentAdmission();futureReceiptPoisonsClock();
+        System.out.println("QA_PROBES_EXECUTED=6; OBSERVED="+observed+"; NOT_REPRODUCED="+notReproduced+"; NOT_A_QUALIFICATION_PASS");
     }
 }
