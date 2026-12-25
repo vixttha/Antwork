@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "product": "README HQ",
+  "development_revision": "v0.0.7.9",
+  "intended_release": "v0.0.7",
+  "status": "OWNER_AUTHORIZED_UNPUBLISHED_PREVIEW",
+  "source_repository": "vixttha/README-HQ",
+  "source_commit": "471938794058f70e931227cfb8acae3ac673327a",
+  "source_distribution_tree": "80eaf9a7473c66b708ae305164562d63747ea1b2",
+  "target_repository": "vixttha/Antwork",
+  "target_branch": "readme-hq",
+  "target_candidate_at_approval": "85e2d5dce3beb1fb4d7c481895e2d20e22d55c26",
+  "owner_authorization": "2026-12-25 13:39 ET: exact development preview in Antwork public branch, no README HQ release",
+  "scope": "34 package files unchanged, plus this adopter-owned receipt; no change to source notices, no official publication, no homepage update or broader redistribution permission."
+}
