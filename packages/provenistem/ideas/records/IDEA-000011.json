@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "IDEA-000011",
   "title": "Species evidence dossier",
-  "summary": "Verify taxonomy, founding, diet, morphology and ecology against reliable references.",
+  "summary": "Verify taxonomy, founding, diet, morphology and ecology against reliable references. Eight evidence categories have been researched in the Species 001 dossier; calibration, applicability and owner freeze remain open.",
   "kind": "research",
   "origin": {
     "created_by": "joint",
@@ -24,6 +24,26 @@
   "risks": [
     "Incomplete or conflicting sources"
   ],
-  "related_ideas": [],
-  "evidence": []
+  "related_ideas": [
+    "IDEA-000001",
+    "IDEA-000002",
+    "IDEA-000010",
+    "IDEA-000012"
+  ],
+  "evidence": [
+    {
+      "relation": "context",
+      "claim": "Retained idea context for FEAT-000004, FEAT-000019; architecture trace does not itself adopt this idea or verify implementation.",
+      "repository": "vixttha/Antwork",
+      "commit": "a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6",
+      "path": "docs/architecture/RB-001-ratification.md"
+    },
+    {
+      "relation": "context",
+      "claim": "Species 001 dossier covers eight research categories; scientific calibration and owner freeze pending.",
+      "repository": "vixttha/Antwork",
+      "commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e",
+      "path": "docs/evidence/species-001-lasius-niger.md"
+    }
+  ]
 }

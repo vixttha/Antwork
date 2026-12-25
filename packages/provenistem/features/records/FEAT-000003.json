@@ -6,14 +6,26 @@
   "kind": "capability",
   "lifecycle_status": "in_progress",
   "implementation_status": "in_progress",
-  "idea_ids": [],
+  "idea_ids": [
+    "IDEA-000011"
+  ],
   "acceptance_criteria": [
-    "Transitions conserve individuals and respect developmental gates."
+    "Transitions conserve individuals and respect developmental gates.",
+    "Age, development, injury, hydration and starvation must not silently substitute for one another; validate identity, species and stage before transitions.",
+    "RB-B01: Use stable organism identity and explicit lifecycle stage; reject impossible state transitions. Acceptance witness: Lifecycle transition table and invalid input tests.",
+    "RB-B02: Model egg, larva, pupa and adult development where supported by the species; no fabricated universal timing. Acceptance witness: Species-specific stage sequence and timing provenance.",
+    "RB-B03: Keep biological age, developmental progress and simulation clock distinct. Acceptance witness: Pause, elapsed time and reload tests.",
+    "RB-B04: Derive caste eligibility from supported biological and species rules; reject unsupported caste creation. Acceptance witness: Allowed/forbidden caste transition tests.",
+    "RB-B05: Account for food and nutrient transfers without negative balances, duplication or overflow. Acceptance witness: Conservation, boundary and interrupted transfer tests.",
+    "RB-B07: Represent temperature exposure and responses using bounded arithmetic and calibrated species parameters. Acceptance witness: Temperature threshold/overflow tests and evidence review.",
+    "RB-B15: Preserve ownership boundaries: genetics supplies inherited inputs, ecology supplies environmental inputs, biological state resolves injury/death. Acceptance witness: Cross-boundary authority and no-double-application tests."
   ],
   "testing": {
     "status": "in_progress",
     "refs": [
-      "https://github.com/vixttha/Antwork/actions/runs/51774766213"
+      "https://github.com/vixttha/Antwork/actions/runs/51774766213",
+      "https://github.com/vixttha/Antwork/actions/runs/51775365137",
+      "https://github.com/vixttha/Antwork/actions/runs/51781691513"
     ]
   },
   "evidence": [
@@ -23,6 +35,20 @@
       "source_sha": "8358867bcbc51e72f168d1bf198bc07d3a43116e",
       "source_path": "src/main/java/org/antwork/core/biology/LifecycleRules.java",
       "receipt": "https://github.com/vixttha/Antwork/actions/runs/51774766213"
+    },
+    {
+      "kind": "audit",
+      "claim": "Architecture trace is design/partial evidence, not completion. RB-B01 PARTIAL; RB-B02 PARTIAL; RB-B03 PARTIAL; RB-B04 PARTIAL; RB-B05 PARTIAL; RB-B07 PARTIAL; RB-B15 PARTIAL All legacy obligations remain open.",
+      "source_sha": "a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6",
+      "source_path": "docs/evidence/RB-001-v0.0.2-reconciliation.md",
+      "receipt": "https://github.com/vixttha/Antwork/blob/a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6/docs/evidence/RB-001-v0.0.2-reconciliation.md"
+    },
+    {
+      "kind": "audit",
+      "claim": "Veraphify exact candidate source and archive hashes verified; feature:feat-000003 cites existing foundation primitives. Citation coverage is not full feature implementation or test completion.",
+      "source_sha": "2ca98d0dd8431c88f9d343dd3d280cf1cde03798",
+      "source_path": "state/antwork/v0.0.2/lookups.json",
+      "receipt": "https://github.com/vixttha/Antwork/actions/runs/51781691513"
     }
   ],
   "release_membership": "NOT_ASSERTED"

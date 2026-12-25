@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "IDEA-000009",
   "title": "Colony warfare influence",
-  "summary": "Explore indirect player influence over natural conflicts.",
+  "summary": "Explore indirect player influence over natural conflicts. Natural and player-influenced warfare is indirect and server-configurable; no duplicate casualties or resource gains.",
   "kind": "feature",
   "origin": {
     "created_by": "joint",
@@ -24,6 +24,17 @@
   "risks": [
     "Griefing and runaway conflict"
   ],
-  "related_ideas": [],
-  "evidence": []
+  "related_ideas": [
+    "IDEA-000007",
+    "IDEA-000012"
+  ],
+  "evidence": [
+    {
+      "relation": "context",
+      "claim": "Retained idea context for FEAT-000015; architecture trace does not itself adopt this idea or verify implementation.",
+      "repository": "vixttha/Antwork",
+      "commit": "a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6",
+      "path": "docs/architecture/RB-001-ratification.md"
+    }
+  ]
 }

@@ -1,0 +1,71 @@
+name: Verify Antwork Provenistem reconciliation
+on:
+  push:
+    branches: [Provenistem]
+    paths: ['packages/provenistem/ideas/records/**','packages/provenistem/features/records/**','antwork-reconciliation/RB-001-feature-map.json','.github/workflows/verify-antwork-catalog.yml']
+permissions:
+  contents: read
+jobs:
+  catalog:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate native catalog, exact evidence and requirement coverage
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = "vixttha/Antwork"
+          test "$GITHUB_REF" = "refs/heads/Provenistem"
+          test "$GITHUB_ACTOR" = vixttha
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git fetch --no-tags --depth=1 origin 542f7b92d79d60e9ca0afe1bc553734d0cba9e39 8358867bcbc51e72f168d1bf198bc07d3a43116e a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6 e382e5cd4bc6c5d2c777543afad5c37731fd4963 2ca98d0dd8431c88f9d343dd3d280cf1cde03798 81bd29e9a76ff0a94abe9b8e5e1b28fb01fb99bd
+          python3 packages/provenistem/tools/library.py build --root packages/provenistem
+          python3 packages/provenistem/tools/library.py check --root packages/provenistem
+          git diff --exit-code -- packages/provenistem/ideas/INDEX.md packages/provenistem/features/INDEX.md
+          python3 - <<'PY'
+          import json,pathlib,subprocess,re, collections,os,urllib.request
+          root=pathlib.Path("packages/provenistem")
+          paths=sorted([*root.glob("ideas/records/IDEA-*.json"),*root.glob("features/records/FEAT-*.json")])
+          oldpaths=subprocess.check_output(["git","ls-tree","-r","--name-only","542f7b92d79d60e9ca0afe1bc553734d0cba9e39"],text=True).splitlines()
+          oldpaths=sorted(p for p in oldpaths if re.search(r"/records/(?:IDEA|FEAT)-[0-9]{6}\.json$",p))
+          assert [p.as_posix() for p in paths]==oldpaths
+          rows={}
+          for p in paths:
+              obj=json.loads(p.read_text()); old=json.loads(subprocess.check_output(["git","show","542f7b92d79d60e9ca0afe1bc553734d0cba9e39:"+p.as_posix()],text=True))
+              assert obj["id"]==old["id"] and obj["lifecycle_status"]==old["lifecycle_status"] and obj["implementation_status"]==old["implementation_status"]
+              assert obj["id"] not in rows; rows[obj["id"]]=obj
+              for e in obj["evidence"]:
+                  sha=e.get("source_sha",e.get("commit")); source_path=e.get("source_path",e.get("path"))
+                  subprocess.run(["git","cat-file","-e",sha+":"+source_path],check=True)
+              if obj["id"].startswith("FEAT-"):
+                  assert obj["release_membership"]=="NOT_ASSERTED"
+                  assert set(old["acceptance_criteria"])<=set(obj["acceptance_criteria"])
+          assert len(rows)==32 and sum(i.startswith("IDEA-") for i in rows)==12 and sum(i.startswith("FEAT-") for i in rows)==20
+          for obj in rows.values():
+              for i in obj.get("idea_ids",[])+obj.get("related_ideas",[]):
+                  assert i in rows and i!=obj["id"]
+          features=[r for i,r in rows.items() if i.startswith("FEAT-")]
+          assert collections.Counter(r["implementation_status"] for r in features)=={"in_progress":11,"not_planned":9}
+          m=json.loads(pathlib.Path("antwork-reconciliation/RB-001-feature-map.json").read_text())
+          assert m["legacy_obligations"]=={"total":590,"closed":0}
+          expected=set(re.findall(r"^\| (RB-[MBT][0-9]{2}) \|",subprocess.check_output(["git","show","a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6:"+m["trace_path"]],text=True),re.M))
+          mapped=m["rb001_primary_feature_mapping"]
+          assert len(expected)==len(mapped)==42 and {r["requirement_id"] for r in mapped}==expected
+          assert collections.Counter(r["architecture_trace_status"] for r in mapped)=={"PARTIAL":30,"NOT-IMPLEMENTED":11,"SCOPE-PASS":1}
+          for row in mapped:
+              assert row["obligation_closed"] is False and row["feature_id"] in rows
+              assert any(x.startswith(row["requirement_id"]+":") for x in rows[row["feature_id"]]["acceptance_criteria"])
+          for obj in features:
+              if obj["implementation_status"]=="in_progress":
+                  assert any(e["source_sha"]=="8358867bcbc51e72f168d1bf198bc07d3a43116e" and e["kind"]=="test" for e in obj["evidence"])
+                  assert any(e["source_sha"]=="2ca98d0dd8431c88f9d343dd3d280cf1cde03798" and e["kind"]=="audit" for e in obj["evidence"])
+          changed=set(subprocess.check_output(["git","diff","--name-only","542f7b92d79d60e9ca0afe1bc553734d0cba9e39","HEAD"],text=True).splitlines())
+          assert changed==set(oldpaths)|{"antwork-reconciliation/RB-001-feature-map.json","antwork-reconciliation/README.md",".github/workflows/verify-antwork-catalog.yml"},changed
+          print("PROVENISTEM_ANTWORK_VERIFIED 12 ideas; 20 features; 42 mapped RB requirements; 590 legacy open; exact record status preserved")
+          PY

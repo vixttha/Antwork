@@ -14,11 +14,20 @@
     "IDEA-000007"
   ],
   "acceptance_criteria": [
-    "No incompatible major traits stack."
+    "No incompatible major traits stack.",
+    "Natural, Extended and Fantasy presets remain distinct; at most one major specialization per lineage, with explicit trade-offs, curated minor inheritance and recombination. Rare wild discovery does not grant production; material generation requires an approved material and bounded recipe."
   ],
   "testing": {
     "status": "untested"
   },
-  "evidence": [],
+  "evidence": [
+    {
+      "kind": "audit",
+      "claim": "Architecture trace is design/partial evidence, not completion. Related owner design and deferred work; no implementation evidence asserted. All legacy obligations remain open.",
+      "source_sha": "a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6",
+      "source_path": "docs/evidence/RB-001-v0.0.2-reconciliation.md",
+      "receipt": "https://github.com/vixttha/Antwork/blob/a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6/docs/evidence/RB-001-v0.0.2-reconciliation.md"
+    }
+  ],
   "release_membership": "NOT_ASSERTED"
 }

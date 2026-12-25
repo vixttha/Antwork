@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "IDEA-000006",
   "title": "Mixed-lineage chambers",
-  "summary": "Explore constrained coexistence and inheritance rules.",
+  "summary": "Explore constrained coexistence and inheritance rules. Mixed chambers preserve lineage and individual custody; minor inheritance and curated major combinations require explicit eligibility.",
   "kind": "feature",
   "origin": {
     "created_by": "joint",
@@ -24,6 +24,18 @@
   "risks": [
     "Compatibility and identity complexity"
   ],
-  "related_ideas": [],
-  "evidence": []
+  "related_ideas": [
+    "IDEA-000003",
+    "IDEA-000005",
+    "IDEA-000008"
+  ],
+  "evidence": [
+    {
+      "relation": "context",
+      "claim": "Retained idea context for FEAT-000008, FEAT-000009; architecture trace does not itself adopt this idea or verify implementation.",
+      "repository": "vixttha/Antwork",
+      "commit": "a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6",
+      "path": "docs/architecture/RB-001-ratification.md"
+    }
+  ]
 }

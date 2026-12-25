@@ -8,12 +8,23 @@
   "implementation_status": "in_progress",
   "idea_ids": [],
   "acceptance_criteria": [
-    "No runtime model calls; identical seeded inputs reproduce decisions."
+    "No runtime model calls; identical seeded inputs reproduce decisions.",
+    "An ant has one authoritative eligible action at a time; gates, deterministic tie-breaking, bounded planning and profile-dependent behavior do not authorize external inference.",
+    "RB-M01: Use conventional deterministic mechanics under LAW-001; no model or external inference dependency. Acceptance witness: Dependency/source audit and offline gameplay run.",
+    "RB-M02: Represent individual behavior with explicit finite states and legal transitions. Acceptance witness: Illegal transitions rejected; state transitions tested.",
+    "RB-M03: Compose eligible actions with bounded behavior trees; avoid unbounded recursion. Acceptance witness: Traversal quota and termination tests.",
+    "RB-M04: Use one mechanical utility selector with hard eligibility gates, bounded scores and explicit tie-breaking. Acceptance witness: Ineligible action never wins; repeatable selections.",
+    "RB-M06: Use bounded on-demand mechanical planning; cap planning work and fallback predictably. Acceptance witness: Exhaustion, failure and fallback tests.",
+    "RB-M08: Bound individual and colony memory; preserve defined adaptation and expiry semantics. Acceptance witness: Memory capacity, expiry and reload tests.",
+    "RB-M11: Use explicit seeded random event streams and stable ordering; scope deterministic guarantees to specified inputs and scheduler. Acceptance witness: Identical replay and stream isolation tests.",
+    "RB-M14: Supply bounded developer decision traces and shared engine interfaces parameterized by species profiles. Acceptance witness: Trace cap, no gameplay authority in inspector, and cross-profile contract tests."
   ],
   "testing": {
     "status": "in_progress",
     "refs": [
-      "https://github.com/vixttha/Antwork/actions/runs/51774766213"
+      "https://github.com/vixttha/Antwork/actions/runs/51774766213",
+      "https://github.com/vixttha/Antwork/actions/runs/51775365137",
+      "https://github.com/vixttha/Antwork/actions/runs/51781691513"
     ]
   },
   "evidence": [
@@ -23,6 +34,20 @@
       "source_sha": "8358867bcbc51e72f168d1bf198bc07d3a43116e",
       "source_path": "src/main/java/org/antwork/core/decision/MechanicalDecisionEngine.java",
       "receipt": "https://github.com/vixttha/Antwork/actions/runs/51774766213"
+    },
+    {
+      "kind": "audit",
+      "claim": "Architecture trace is design/partial evidence, not completion. RB-M01 PARTIAL; RB-M02 NOT-IMPLEMENTED; RB-M03 NOT-IMPLEMENTED; RB-M04 SCOPE-PASS; RB-M06 NOT-IMPLEMENTED; RB-M08 NOT-IMPLEMENTED; RB-M11 PARTIAL; RB-M14 PARTIAL All legacy obligations remain open.",
+      "source_sha": "a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6",
+      "source_path": "docs/evidence/RB-001-v0.0.2-reconciliation.md",
+      "receipt": "https://github.com/vixttha/Antwork/blob/a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6/docs/evidence/RB-001-v0.0.2-reconciliation.md"
+    },
+    {
+      "kind": "audit",
+      "claim": "Veraphify exact candidate source and archive hashes verified; feature:feat-000001 cites existing foundation primitives. Citation coverage is not full feature implementation or test completion.",
+      "source_sha": "2ca98d0dd8431c88f9d343dd3d280cf1cde03798",
+      "source_path": "state/antwork/v0.0.2/lookups.json",
+      "receipt": "https://github.com/vixttha/Antwork/actions/runs/51781691513"
     }
   ],
   "release_membership": "NOT_ASSERTED"

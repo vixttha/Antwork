@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "IDEA-000007",
   "title": "Ancestral colony stewardship",
-  "summary": "Explore player-maintained ancestral colonies.",
+  "summary": "Explore player-maintained ancestral colonies. Preserve ancestral colony identity and player stewardship; no free lineage mutation or resource generation.",
   "kind": "feature",
   "origin": {
     "created_by": "joint",
@@ -24,6 +24,18 @@
   "risks": [
     "Maintenance burden"
   ],
-  "related_ideas": [],
-  "evidence": []
+  "related_ideas": [
+    "IDEA-000004",
+    "IDEA-000008",
+    "IDEA-000010"
+  ],
+  "evidence": [
+    {
+      "relation": "context",
+      "claim": "Retained idea context for FEAT-000020, FEAT-000011; architecture trace does not itself adopt this idea or verify implementation.",
+      "repository": "vixttha/Antwork",
+      "commit": "a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6",
+      "path": "docs/architecture/RB-001-ratification.md"
+    }
+  ]
 }

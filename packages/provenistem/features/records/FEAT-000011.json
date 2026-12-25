@@ -6,13 +6,24 @@
   "kind": "capability",
   "lifecycle_status": "proposed",
   "implementation_status": "not_planned",
-  "idea_ids": [],
+  "idea_ids": [
+    "IDEA-000007"
+  ],
   "acceptance_criteria": [
-    "Loyalty cannot bypass ownership or biological gates."
+    "Loyalty cannot bypass ownership or biological gates.",
+    "Individual loyalty is separate from colony affiliation; ownership, deployment restrictions and biological states remain authoritative. A companion retains identity, bounded experience and permanent-death rules."
   ],
   "testing": {
     "status": "untested"
   },
-  "evidence": [],
+  "evidence": [
+    {
+      "kind": "audit",
+      "claim": "Architecture trace is design/partial evidence, not completion. Related owner design and deferred work; no implementation evidence asserted. All legacy obligations remain open.",
+      "source_sha": "a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6",
+      "source_path": "docs/evidence/RB-001-v0.0.2-reconciliation.md",
+      "receipt": "https://github.com/vixttha/Antwork/blob/a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6/docs/evidence/RB-001-v0.0.2-reconciliation.md"
+    }
+  ],
   "release_membership": "NOT_ASSERTED"
 }

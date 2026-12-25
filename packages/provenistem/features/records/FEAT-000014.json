@@ -8,12 +8,17 @@
   "implementation_status": "in_progress",
   "idea_ids": [],
   "acceptance_criteria": [
-    "Dead ants cannot be resurrected by reload or transfer."
+    "Dead ants cannot be resurrected by reload or transfer.",
+    "Emergency rescue is a bounded pre-death intervention only. Death is terminal; a failed persistence or migration operation cannot resurrect or duplicate an individual.",
+    "RB-B09: Keep injury and healing authoritative in the biological state; avoid double application via combat or vanilla events. Acceptance witness: Repeated event and injury/healing integration tests.",
+    "RB-B10: Represent irreversible death and defined causes; no duplicate terminal outcome or silent resurrection. Acceptance witness: Repeated death event, reload and terminal-state tests."
   ],
   "testing": {
     "status": "in_progress",
     "refs": [
-      "https://github.com/vixttha/Antwork/actions/runs/51774766213"
+      "https://github.com/vixttha/Antwork/actions/runs/51774766213",
+      "https://github.com/vixttha/Antwork/actions/runs/51775365137",
+      "https://github.com/vixttha/Antwork/actions/runs/51781691513"
     ]
   },
   "evidence": [
@@ -23,6 +28,20 @@
       "source_sha": "8358867bcbc51e72f168d1bf198bc07d3a43116e",
       "source_path": "src/main/java/org/antwork/core/biology/LifecycleRules.java",
       "receipt": "https://github.com/vixttha/Antwork/actions/runs/51774766213"
+    },
+    {
+      "kind": "audit",
+      "claim": "Architecture trace is design/partial evidence, not completion. RB-B09 NOT-IMPLEMENTED; RB-B10 PARTIAL All legacy obligations remain open.",
+      "source_sha": "a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6",
+      "source_path": "docs/evidence/RB-001-v0.0.2-reconciliation.md",
+      "receipt": "https://github.com/vixttha/Antwork/blob/a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6/docs/evidence/RB-001-v0.0.2-reconciliation.md"
+    },
+    {
+      "kind": "audit",
+      "claim": "Veraphify exact candidate source and archive hashes verified; feature:feat-000014 cites existing foundation primitives. Citation coverage is not full feature implementation or test completion.",
+      "source_sha": "2ca98d0dd8431c88f9d343dd3d280cf1cde03798",
+      "source_path": "state/antwork/v0.0.2/lookups.json",
+      "receipt": "https://github.com/vixttha/Antwork/actions/runs/51781691513"
     }
   ],
   "release_membership": "NOT_ASSERTED"

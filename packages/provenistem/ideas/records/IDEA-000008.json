@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "IDEA-000008",
   "title": "Advanced portable reproduction",
-  "summary": "Explore tightly limited reproduction in upgraded habitats.",
+  "summary": "Explore tightly limited reproduction in upgraded habitats. Advanced portable habitat reproduction and production are bounded; persistent loss and recovery preserve custody.",
   "kind": "feature",
   "origin": {
     "created_by": "joint",
@@ -24,6 +24,17 @@
   "risks": [
     "Duplication and resource exploits"
   ],
-  "related_ideas": [],
-  "evidence": []
+  "related_ideas": [
+    "IDEA-000006",
+    "IDEA-000007"
+  ],
+  "evidence": [
+    {
+      "relation": "context",
+      "claim": "Retained idea context for FEAT-000012, FEAT-000009; architecture trace does not itself adopt this idea or verify implementation.",
+      "repository": "vixttha/Antwork",
+      "commit": "a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6",
+      "path": "docs/architecture/RB-001-ratification.md"
+    }
+  ]
 }

@@ -6,14 +6,20 @@
   "kind": "capability",
   "lifecycle_status": "in_progress",
   "implementation_status": "in_progress",
-  "idea_ids": [],
+  "idea_ids": [
+    "IDEA-000007"
+  ],
   "acceptance_criteria": [
-    "Identity survives save/load without duplication."
+    "Identity survives save/load without duplication.",
+    "Reject an AntId whose colonyValue disagrees with ColonyId.value; demonstrate cross-colony identity rejection, membership continuity and nonduplication on reload; actual colony progression and queen succession remain open.",
+    "RB-B12: Track colony maturity separately from individual age and stage. Acceptance witness: Colony maturity transitions and cohort tests."
   ],
   "testing": {
     "status": "in_progress",
     "refs": [
-      "https://github.com/vixttha/Antwork/actions/runs/51774766213"
+      "https://github.com/vixttha/Antwork/actions/runs/51774766213",
+      "https://github.com/vixttha/Antwork/actions/runs/51775365137",
+      "https://github.com/vixttha/Antwork/actions/runs/51781691513"
     ]
   },
   "evidence": [
@@ -23,6 +29,27 @@
       "source_sha": "8358867bcbc51e72f168d1bf198bc07d3a43116e",
       "source_path": "src/main/java/org/antwork/core/simulation/PopulationAccount.java",
       "receipt": "https://github.com/vixttha/Antwork/actions/runs/51774766213"
+    },
+    {
+      "kind": "audit",
+      "claim": "Architecture trace is design/partial evidence, not completion. RB-B12 PARTIAL All legacy obligations remain open.",
+      "source_sha": "a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6",
+      "source_path": "docs/evidence/RB-001-v0.0.2-reconciliation.md",
+      "receipt": "https://github.com/vixttha/Antwork/blob/a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6/docs/evidence/RB-001-v0.0.2-reconciliation.md"
+    },
+    {
+      "kind": "audit",
+      "claim": "Veraphify exact candidate source and archive hashes verified; feature:feat-000006 cites existing foundation primitives. Citation coverage is not full feature implementation or test completion.",
+      "source_sha": "2ca98d0dd8431c88f9d343dd3d280cf1cde03798",
+      "source_path": "state/antwork/v0.0.2/lookups.json",
+      "receipt": "https://github.com/vixttha/Antwork/actions/runs/51781691513"
+    },
+    {
+      "kind": "audit",
+      "claim": "Independent source review: AntBiologicalState requires non-null IDs but does not compare id.colonyValue() with colonyId.value(); acceptance remains open.",
+      "source_sha": "8358867bcbc51e72f168d1bf198bc07d3a43116e",
+      "source_path": "src/main/java/org/antwork/core/biology/AntBiologicalState.java",
+      "receipt": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/java/org/antwork/core/biology/AntBiologicalState.java"
     }
   ],
   "release_membership": "NOT_ASSERTED"

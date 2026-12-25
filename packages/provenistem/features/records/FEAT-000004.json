@@ -6,14 +6,31 @@
   "kind": "capability",
   "lifecycle_status": "in_progress",
   "implementation_status": "in_progress",
-  "idea_ids": [],
+  "idea_ids": [
+    "IDEA-000001",
+    "IDEA-000002",
+    "IDEA-000011"
+  ],
   "acceptance_criteria": [
-    "Unsupported castes and behaviors are rejected."
+    "Unsupported castes and behaviors are rejected.",
+    "Species 001 is a provisional implementation profile until evidence/calibration and owner acceptance are recorded; no recolor or automatic spawn eligibility.",
+    "RB-B16: Require documented units, ranges, provenance, uncertainty and validation before declaring species biology calibrated. Acceptance witness: Parameter schema tests and dossier-to-parameter audit.",
+    "RB-T01: Use stable namespaced species identity separate from display name and taxonomy labels. Acceptance witness: Duplicate ID rejection and rename/save compatibility tests.",
+    "RB-T02: Record scientific name, taxonomic identity, evidence references and uncertainty explicitly. Acceptance witness: Taxonomy/schema audit.",
+    "RB-T03: Make species declaration explicit and registry validation fail closed on missing or invalid required fields. Acceptance witness: Duplicate/invalid/unknown profile tests.",
+    "RB-T04: Declare caste and reproductive/founding-mode eligibility per species. Acceptance witness: Unsupported caste and founding-mode rejection tests.",
+    "RB-T05: Declare development and lifecycle parameters with biological applicability and evidence status. Acceptance witness: Missing/provisional/calibrated distinction tested.",
+    "RB-T06: Describe environmental tolerance and ecological behavior using units and source-bound ranges rather than global defaults. Acceptance witness: Missing data and out-of-range validation tests.",
+    "RB-T07: Represent geographical and habitat evidence separately from Minecraft biome spawn configuration. Acceptance witness: No automatic spawn authorization from real-world range alone.",
+    "RB-T08: Declare behavioral and companion/combat eligibility without bypassing RB-M, RB-B or higher-level owner/server policies. Acceptance witness: Ineligible action and species policy tests.",
+    "RB-T12: Add new species through schema, scientific review and mechanical integration tests; no hardcoded exceptional brain authority. Acceptance witness: Second-profile contract fixture and quality gate review."
   ],
   "testing": {
     "status": "in_progress",
     "refs": [
-      "https://github.com/vixttha/Antwork/actions/runs/51774766213"
+      "https://github.com/vixttha/Antwork/actions/runs/51774766213",
+      "https://github.com/vixttha/Antwork/actions/runs/51775365137",
+      "https://github.com/vixttha/Antwork/actions/runs/51781691513"
     ]
   },
   "evidence": [
@@ -23,6 +40,20 @@
       "source_sha": "8358867bcbc51e72f168d1bf198bc07d3a43116e",
       "source_path": "src/main/java/org/antwork/core/species/LasiusNigerProfile.java",
       "receipt": "https://github.com/vixttha/Antwork/actions/runs/51774766213"
+    },
+    {
+      "kind": "audit",
+      "claim": "Architecture trace is design/partial evidence, not completion. RB-B16 PARTIAL; RB-T01 PARTIAL; RB-T02 PARTIAL; RB-T03 PARTIAL; RB-T04 PARTIAL; RB-T05 PARTIAL; RB-T06 PARTIAL; RB-T07 PARTIAL; RB-T08 PARTIAL; RB-T12 PARTIAL All legacy obligations remain open.",
+      "source_sha": "a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6",
+      "source_path": "docs/evidence/RB-001-v0.0.2-reconciliation.md",
+      "receipt": "https://github.com/vixttha/Antwork/blob/a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6/docs/evidence/RB-001-v0.0.2-reconciliation.md"
+    },
+    {
+      "kind": "audit",
+      "claim": "Veraphify exact candidate source and archive hashes verified; feature:feat-000004 cites existing foundation primitives. Citation coverage is not full feature implementation or test completion.",
+      "source_sha": "2ca98d0dd8431c88f9d343dd3d280cf1cde03798",
+      "source_path": "state/antwork/v0.0.2/lookups.json",
+      "receipt": "https://github.com/vixttha/Antwork/actions/runs/51781691513"
     }
   ],
   "release_membership": "NOT_ASSERTED"

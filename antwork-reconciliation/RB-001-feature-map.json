@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "project": "vixttha/Antwork",
+  "catalog_previous_head": "542f7b92d79d60e9ca0afe1bc553734d0cba9e39",
+  "candidate_source": "8358867bcbc51e72f168d1bf198bc07d3a43116e",
+  "ratification_commit": "e382e5cd4bc6c5d2c777543afad5c37731fd4963",
+  "reconciliation_commit": "a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6",
+  "ratification_path": "docs/architecture/RB-001-ratification.md",
+  "trace_path": "docs/evidence/RB-001-v0.0.2-reconciliation.md",
+  "legacy_obligations": {
+    "total": 590,
+    "closed": 0
+  },
+  "records": {
+    "ideas": 12,
+    "features": 20,
+    "partial_features": 11,
+    "proposed_features": 9
+  },
+  "rb001_primary_feature_mapping": [
+    {
+      "requirement_id": "RB-M01",
+      "feature_id": "FEAT-000001",
+      "requirement": "Use conventional deterministic mechanics under LAW-001; no model or external inference dependency.",
+      "witness": "Dependency/source audit and offline gameplay run.",
+      "architecture_trace_status": "PARTIAL",
+      "remaining_gap": "WP-01/04: full transitive dependency audit and offline gameplay witness; no AI runtime found in scanned Java.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-M02",
+      "feature_id": "FEAT-000001",
+      "requirement": "Represent individual behavior with explicit finite states and legal transitions.",
+      "witness": "Illegal transitions rejected; state transitions tested.",
+      "architecture_trace_status": "NOT-IMPLEMENTED",
+      "remaining_gap": "WP-04: explicit behavior transition table and illegal transitions.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-M03",
+      "feature_id": "FEAT-000001",
+      "requirement": "Compose eligible actions with bounded behavior trees; avoid unbounded recursion.",
+      "witness": "Traversal quota and termination tests.",
+      "architecture_trace_status": "NOT-IMPLEMENTED",
+      "remaining_gap": "WP-04: bounded traversal, depth/fanout and termination.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-M04",
+      "feature_id": "FEAT-000001",
+      "requirement": "Use one mechanical utility selector with hard eligibility gates, bounded scores and explicit tie-breaking.",
+      "witness": "Ineligible action never wins; repeatable selections.",
+      "architecture_trace_status": "SCOPE-PASS",
+      "remaining_gap": "WP-04: preserve the one selector when individual behavior integration lands.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-M05",
+      "feature_id": "FEAT-000002",
+      "requirement": "Combine local communication with authoritative colony demand without bypassing eligibility.",
+      "witness": "Competing demand and local signal scenarios.",
+      "architecture_trace_status": "NOT-IMPLEMENTED",
+      "remaining_gap": "WP-04/05/07/11: authoritative demand and arbitration, conflicting demand scenarios.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-M06",
+      "feature_id": "FEAT-000001",
+      "requirement": "Use bounded on-demand mechanical planning; cap planning work and fallback predictably.",
+      "witness": "Exhaustion, failure and fallback tests.",
+      "architecture_trace_status": "NOT-IMPLEMENTED",
+      "remaining_gap": "WP-04: quotas, exhaustion and fallback.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-M07",
+      "feature_id": "FEAT-000002",
+      "requirement": "Represent pheromones sparsely with bounded field and route-network storage, diffusion/decay and numerical safety.",
+      "witness": "Limit, saturation, decay and chunk-boundary tests.",
+      "architecture_trace_status": "PARTIAL",
+      "remaining_gap": "WP-05: route network, diffusion, colony/chunk isolation and persistence tests.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-M08",
+      "feature_id": "FEAT-000001",
+      "requirement": "Bound individual and colony memory; preserve defined adaptation and expiry semantics.",
+      "witness": "Memory capacity, expiry and reload tests.",
+      "architecture_trace_status": "NOT-IMPLEMENTED",
+      "remaining_gap": "WP-04/11: capacity, expiry, reload and adaptation rules.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-M09",
+      "feature_id": "FEAT-000007",
+      "requirement": "Separate inherited behavioral traits from developmental expression and transient state.",
+      "witness": "Deterministic inheritance and expression tests; no invented species baseline.",
+      "architecture_trace_status": "NOT-IMPLEMENTED",
+      "remaining_gap": "WP-12: genotype vs phenotype and transient state, seeded inheritance tests.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-M10",
+      "feature_id": "FEAT-000016",
+      "requirement": "Adapt simulation fidelity across individual, cohort, colony and regional tiers without duplicating identities or losing accounted state.",
+      "witness": "Conservation and repeated round-trip tests across supported tiers.",
+      "architecture_trace_status": "PARTIAL",
+      "remaining_gap": "WP-06: colony/regional transitions, actual compression, persistence and budgets.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-M11",
+      "feature_id": "FEAT-000001",
+      "requirement": "Use explicit seeded random event streams and stable ordering; scope deterministic guarantees to specified inputs and scheduler.",
+      "witness": "Identical replay and stream isolation tests.",
+      "architecture_trace_status": "PARTIAL",
+      "remaining_gap": "WP-06: explicit independent domain stream and full scheduler/replay ordering witness.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-M12",
+      "feature_id": "FEAT-000005",
+      "requirement": "Represent colony demand via task signals and exclusive reservations; release or reconcile abandoned work.",
+      "witness": "Contention, cancellation and failure tests.",
+      "architecture_trace_status": "PARTIAL",
+      "remaining_gap": "WP-07/11: task demand lifecycle, cancellation cleanup and failure reconciliation.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-M13",
+      "feature_id": "FEAT-000018",
+      "requirement": "Apply bounded tick budgets and graceful degradation while distinguishing critical from optional work; fail-stop is not durable rollback.",
+      "witness": "Workload ceilings, saturation, failure and recovery-contract tests.",
+      "architecture_trace_status": "PARTIAL",
+      "remaining_gap": "WP-06/22: task runtime ceiling, backpressure, durable restart/recovery; fail-stop is not rollback.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-M14",
+      "feature_id": "FEAT-000001",
+      "requirement": "Supply bounded developer decision traces and shared engine interfaces parameterized by species profiles.",
+      "witness": "Trace cap, no gameplay authority in inspector, and cross-profile contract tests.",
+      "architecture_trace_status": "PARTIAL",
+      "remaining_gap": "WP-04/09/23: profile-bound engine adapter and bounded developer inspector across profiles.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-B01",
+      "feature_id": "FEAT-000003",
+      "requirement": "Use stable organism identity and explicit lifecycle stage; reject impossible state transitions.",
+      "witness": "Lifecycle transition table and invalid input tests.",
+      "architecture_trace_status": "PARTIAL",
+      "remaining_gap": "WP-08/07: authoritative organism lifecycle and full invalid-state transition coverage.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-B02",
+      "feature_id": "FEAT-000003",
+      "requirement": "Model egg, larva, pupa and adult development where supported by the species; no fabricated universal timing.",
+      "witness": "Species-specific stage sequence and timing provenance.",
+      "architecture_trace_status": "PARTIAL",
+      "remaining_gap": "WP-08/10: calibrated stage durations and evidence-bound timing.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-B03",
+      "feature_id": "FEAT-000003",
+      "requirement": "Keep biological age, developmental progress and simulation clock distinct.",
+      "witness": "Pause, elapsed time and reload tests.",
+      "architecture_trace_status": "PARTIAL",
+      "remaining_gap": "WP-08/22: pause, elapsed time, reload and clock integration.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-B04",
+      "feature_id": "FEAT-000003",
+      "requirement": "Derive caste eligibility from supported biological and species rules; reject unsupported caste creation.",
+      "witness": "Allowed/forbidden caste transition tests.",
+      "architecture_trace_status": "PARTIAL",
+      "remaining_gap": "WP-08/09: caste development and eligibility across supported profiles.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-B05",
+      "feature_id": "FEAT-000003",
+      "requirement": "Account for food and nutrient transfers without negative balances, duplication or overflow.",
+      "witness": "Conservation, boundary and interrupted transfer tests.",
+      "architecture_trace_status": "PARTIAL",
+      "remaining_gap": "WP-08/07: global transfer ledger and interrupted transfer tests.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-B06",
+      "feature_id": "FEAT-000010",
+      "requirement": "Represent hunger and nutrition separately from damage; apply bounded species-appropriate consequences.",
+      "witness": "Starvation and recovery scenarios with documented units.",
+      "architecture_trace_status": "NOT-IMPLEMENTED",
+      "remaining_gap": "WP-08/14: hunger, metabolic depletion and consequences.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-B07",
+      "feature_id": "FEAT-000003",
+      "requirement": "Represent temperature exposure and responses using bounded arithmetic and calibrated species parameters.",
+      "witness": "Temperature threshold/overflow tests and evidence review.",
+      "architecture_trace_status": "PARTIAL",
+      "remaining_gap": "WP-08/10: scientific calibration, upper/lower tolerance and exposure response.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-B08",
+      "feature_id": "FEAT-000010",
+      "requirement": "Represent hydration/humidity and environmental exposure as distinct, evidence-labeled inputs where in scope.",
+      "witness": "Dry/wet scenarios and documented unsupported cases.",
+      "architecture_trace_status": "NOT-IMPLEMENTED",
+      "remaining_gap": "WP-08/14: distinct water and humidity inputs, dry/wet tests.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-B09",
+      "feature_id": "FEAT-000014",
+      "requirement": "Keep injury and healing authoritative in the biological state; avoid double application via combat or vanilla events.",
+      "witness": "Repeated event and injury/healing integration tests.",
+      "architecture_trace_status": "NOT-IMPLEMENTED",
+      "remaining_gap": "WP-08/17: authoritative injury, healing and double-application prevention.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-B10",
+      "feature_id": "FEAT-000014",
+      "requirement": "Represent irreversible death and defined causes; no duplicate terminal outcome or silent resurrection.",
+      "witness": "Repeated death event, reload and terminal-state tests.",
+      "architecture_trace_status": "PARTIAL",
+      "remaining_gap": "WP-08/22: terminal outcome conservation across persisted reload.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-B11",
+      "feature_id": "FEAT-000019",
+      "requirement": "Apply reproduction only to eligible organisms and conditions, with bounded accounting of offspring.",
+      "witness": "Eligibility and no-duplication tests.",
+      "architecture_trace_status": "PARTIAL",
+      "remaining_gap": "WP-08/11/07: global offspring identity and transactional reproduction gates.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-B12",
+      "feature_id": "FEAT-000006",
+      "requirement": "Track colony maturity separately from individual age and stage.",
+      "witness": "Colony maturity transitions and cohort tests.",
+      "architecture_trace_status": "PARTIAL",
+      "remaining_gap": "WP-08/11: actual colony progression and maturity transitions, not merely origin field.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-B13",
+      "feature_id": "FEAT-000019",
+      "requirement": "Model lifespan and mortality experimentally until species evidence and rates are calibrated.",
+      "witness": "Source-linked parameter review and sensitivity tests.",
+      "architecture_trace_status": "PARTIAL",
+      "remaining_gap": "WP-08/10: experimental mortality dynamics, parameter provenance and sensitivity.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-B14",
+      "feature_id": "FEAT-000016",
+      "requirement": "Preserve biological state across fidelity changes, save/load and migration; define failure behavior.",
+      "witness": "Round-trip, corrupt-data and interrupted-write acceptance tests.",
+      "architecture_trace_status": "PARTIAL",
+      "remaining_gap": "WP-06/22: save/load, migration, corrupt data, interrupted writes.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-B15",
+      "feature_id": "FEAT-000003",
+      "requirement": "Preserve ownership boundaries: genetics supplies inherited inputs, ecology supplies environmental inputs, biological state resolves injury/death.",
+      "witness": "Cross-boundary authority and no-double-application tests.",
+      "architecture_trace_status": "PARTIAL",
+      "remaining_gap": "WP-08/12/14/17: genetics/ecology/combat integration and competing authority negative tests.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-B16",
+      "feature_id": "FEAT-000004",
+      "requirement": "Require documented units, ranges, provenance, uncertainty and validation before declaring species biology calibrated.",
+      "witness": "Parameter schema tests and dossier-to-parameter audit.",
+      "architecture_trace_status": "PARTIAL",
+      "remaining_gap": "WP-08/10: validated source-linked parameter schema and uncertainty audit.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-T01",
+      "feature_id": "FEAT-000004",
+      "requirement": "Use stable namespaced species identity separate from display name and taxonomy labels.",
+      "witness": "Duplicate ID rejection and rename/save compatibility tests.",
+      "architecture_trace_status": "PARTIAL",
+      "remaining_gap": "WP-09/22: direct duplicate ID/rename/save compatibility tests.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-T02",
+      "feature_id": "FEAT-000004",
+      "requirement": "Record scientific name, taxonomic identity, evidence references and uncertainty explicitly.",
+      "witness": "Taxonomy/schema audit.",
+      "architecture_trace_status": "PARTIAL",
+      "remaining_gap": "WP-09/10: structured taxonomic evidence references and uncertainty fields.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-T03",
+      "feature_id": "FEAT-000004",
+      "requirement": "Make species declaration explicit and registry validation fail closed on missing or invalid required fields.",
+      "witness": "Duplicate/invalid/unknown profile tests.",
+      "architecture_trace_status": "PARTIAL",
+      "remaining_gap": "WP-09: required-field/range validation, explicit invalid/duplicate/unknown profile witnesses.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-T04",
+      "feature_id": "FEAT-000004",
+      "requirement": "Declare caste and reproductive/founding-mode eligibility per species.",
+      "witness": "Unsupported caste and founding-mode rejection tests.",
+      "architecture_trace_status": "PARTIAL",
+      "remaining_gap": "WP-09/08: reject incompatible founding mode when creating colony, eligibility fixture.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-T05",
+      "feature_id": "FEAT-000004",
+      "requirement": "Declare development and lifecycle parameters with biological applicability and evidence status.",
+      "witness": "Missing/provisional/calibrated distinction tested.",
+      "architecture_trace_status": "PARTIAL",
+      "remaining_gap": "WP-09/10: distinguish missing/provisional/calibrated per parameter, full stage timing.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-T06",
+      "feature_id": "FEAT-000004",
+      "requirement": "Describe environmental tolerance and ecological behavior using units and source-bound ranges rather than global defaults.",
+      "witness": "Missing data and out-of-range validation tests.",
+      "architecture_trace_status": "PARTIAL",
+      "remaining_gap": "WP-09/10: environmental tolerance ranges, units, missing/range rejection and ecological evidence.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-T07",
+      "feature_id": "FEAT-000004",
+      "requirement": "Represent geographical and habitat evidence separately from Minecraft biome spawn configuration.",
+      "witness": "No automatic spawn authorization from real-world range alone.",
+      "architecture_trace_status": "PARTIAL",
+      "remaining_gap": "WP-09/10/20: separate habitat evidence and explicit biome spawn policy, integration test.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-T08",
+      "feature_id": "FEAT-000004",
+      "requirement": "Declare behavioral and companion/combat eligibility without bypassing RB-M, RB-B or higher-level owner/server policies.",
+      "witness": "Ineligible action and species policy tests.",
+      "architecture_trace_status": "PARTIAL",
+      "remaining_gap": "WP-09/15/17/23: integrate profile gates and server policies; no combat/companion capability asserted.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-T09",
+      "feature_id": "FEAT-000007",
+      "requirement": "Keep profile capabilities separate from individual or lineage genetic modifications; apply approved preset constraints.",
+      "witness": "Profile/lineage mutation isolation tests.",
+      "architecture_trace_status": "NOT-IMPLEMENTED",
+      "remaining_gap": "WP-09/12: isolated profile and lineage modification under preset constraints.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-T10",
+      "feature_id": "FEAT-000017",
+      "requirement": "Support compatible profile evolution with schema versioning and stable identity; reject unsupported downgrade/migration safely.",
+      "witness": "Versioned save compatibility tests.",
+      "architecture_trace_status": "NOT-IMPLEMENTED",
+      "remaining_gap": "WP-09/22: schema/versioned persistence compatibility and safe rejection.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-T11",
+      "feature_id": "FEAT-000019",
+      "requirement": "Preserve provenance and calibration status for Species 001 evidence, including the eight dossier categories.",
+      "witness": "Reproducible dossier references and no unsupported certainty.",
+      "architecture_trace_status": "PARTIAL",
+      "remaining_gap": "WP-10: all eight dossier categories mapped to parameter or explicit unsupported status, audit references.",
+      "obligation_closed": false
+    },
+    {
+      "requirement_id": "RB-T12",
+      "feature_id": "FEAT-000004",
+      "requirement": "Add new species through schema, scientific review and mechanical integration tests; no hardcoded exceptional brain authority.",
+      "witness": "Second-profile contract fixture and quality gate review.",
+      "architecture_trace_status": "PARTIAL",
+      "remaining_gap": "WP-09/10: second-profile fixture, schema quality gate and shared engine integration.",
+      "obligation_closed": false
+    }
+  ],
+  "limitations": "42 adopted requirements are mapped, not closed. No full original requirement equivalence, calibration, gameplay completion or release asserted. No engine change."
+}

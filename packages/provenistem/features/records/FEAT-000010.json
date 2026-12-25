@@ -6,13 +6,26 @@
   "kind": "capability",
   "lifecycle_status": "proposed",
   "implementation_status": "not_planned",
-  "idea_ids": [],
+  "idea_ids": [
+    "IDEA-000011"
+  ],
   "acceptance_criteria": [
-    "Starvation and environmental hazards remain meaningful."
+    "Starvation and environmental hazards remain meaningful.",
+    "Food, water, temperature, humidity, predation and resource availability are distinct calibrated inputs. No free food or survival advantage from fidelity degradation.",
+    "RB-B06: Represent hunger and nutrition separately from damage; apply bounded species-appropriate consequences. Acceptance witness: Starvation and recovery scenarios with documented units.",
+    "RB-B08: Represent hydration/humidity and environmental exposure as distinct, evidence-labeled inputs where in scope. Acceptance witness: Dry/wet scenarios and documented unsupported cases."
   ],
   "testing": {
     "status": "untested"
   },
-  "evidence": [],
+  "evidence": [
+    {
+      "kind": "audit",
+      "claim": "Architecture trace is design/partial evidence, not completion. RB-B06 NOT-IMPLEMENTED; RB-B08 NOT-IMPLEMENTED All legacy obligations remain open.",
+      "source_sha": "a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6",
+      "source_path": "docs/evidence/RB-001-v0.0.2-reconciliation.md",
+      "receipt": "https://github.com/vixttha/Antwork/blob/a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6/docs/evidence/RB-001-v0.0.2-reconciliation.md"
+    }
+  ],
   "release_membership": "NOT_ASSERTED"
 }

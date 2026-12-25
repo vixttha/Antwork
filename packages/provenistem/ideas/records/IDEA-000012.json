@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "IDEA-000012",
   "title": "Performance calibration",
-  "summary": "Benchmark fidelity transitions and budgets on representative hardware.",
+  "summary": "Benchmark fidelity transitions and budgets on representative hardware. The candidate verifies bounded primitives, not large-scale performance. Benchmark actual population, tick, memory and fidelity behavior before declaring calibration.",
   "kind": "research",
   "origin": {
     "created_by": "joint",
@@ -24,6 +24,17 @@
   "risks": [
     "Unverified performance thresholds"
   ],
-  "related_ideas": [],
-  "evidence": []
+  "related_ideas": [
+    "IDEA-000009",
+    "IDEA-000011"
+  ],
+  "evidence": [
+    {
+      "relation": "context",
+      "claim": "Retained idea context for FEAT-000016, FEAT-000018; architecture trace does not itself adopt this idea or verify implementation.",
+      "repository": "vixttha/Antwork",
+      "commit": "a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6",
+      "path": "docs/architecture/RB-001-ratification.md"
+    }
+  ]
 }

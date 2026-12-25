@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "IDEA-000001",
   "title": "Black garden ant as Species 001",
-  "summary": "Evaluate Lasius niger as the starter species; candidate only pending evidence and approval.",
+  "summary": "Evaluate Lasius niger as the starter species; candidate only pending evidence and approval. The current v0.0.2 code contains provisional Lasius niger Species 001 primitives; final species calibration and gameplay acceptance remain unverified.",
   "kind": "feature",
   "origin": {
     "created_by": "joint",
@@ -24,6 +24,24 @@
   "risks": [
     "Limited visual caste variety"
   ],
-  "related_ideas": [],
-  "evidence": []
+  "related_ideas": [
+    "IDEA-000002",
+    "IDEA-000011"
+  ],
+  "evidence": [
+    {
+      "relation": "context",
+      "claim": "Retained idea context for FEAT-000019, FEAT-000004; architecture trace does not itself adopt this idea or verify implementation.",
+      "repository": "vixttha/Antwork",
+      "commit": "a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6",
+      "path": "docs/architecture/RB-001-ratification.md"
+    },
+    {
+      "relation": "context",
+      "claim": "Species 001 dossier covers eight research categories; scientific calibration and owner freeze pending.",
+      "repository": "vixttha/Antwork",
+      "commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e",
+      "path": "docs/evidence/species-001-lasius-niger.md"
+    }
+  ]
 }

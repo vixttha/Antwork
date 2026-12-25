@@ -8,12 +8,16 @@
   "implementation_status": "in_progress",
   "idea_ids": [],
   "acceptance_criteria": [
-    "Stale results and duplicate events cannot mutate state twice."
+    "Stale results and duplicate events cannot mutate state twice.",
+    "Server authority and revision-bound replay guard cannot be bypassed by clients, retries, failed tasks or stale events; durable recovery, authorization, and safe migrations must be demonstrated independently.",
+    "RB-T10: Support compatible profile evolution with schema versioning and stable identity; reject unsupported downgrade/migration safely. Acceptance witness: Versioned save compatibility tests."
   ],
   "testing": {
     "status": "in_progress",
     "refs": [
-      "https://github.com/vixttha/Antwork/actions/runs/51774766213"
+      "https://github.com/vixttha/Antwork/actions/runs/51774766213",
+      "https://github.com/vixttha/Antwork/actions/runs/51775365137",
+      "https://github.com/vixttha/Antwork/actions/runs/51781691513"
     ]
   },
   "evidence": [
@@ -23,6 +27,27 @@
       "source_sha": "8358867bcbc51e72f168d1bf198bc07d3a43116e",
       "source_path": "src/main/java/org/antwork/core/identity/IdempotentLedger.java",
       "receipt": "https://github.com/vixttha/Antwork/actions/runs/51774766213"
+    },
+    {
+      "kind": "audit",
+      "claim": "Architecture trace is design/partial evidence, not completion. RB-T10 NOT-IMPLEMENTED All legacy obligations remain open.",
+      "source_sha": "a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6",
+      "source_path": "docs/evidence/RB-001-v0.0.2-reconciliation.md",
+      "receipt": "https://github.com/vixttha/Antwork/blob/a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6/docs/evidence/RB-001-v0.0.2-reconciliation.md"
+    },
+    {
+      "kind": "audit",
+      "claim": "Veraphify exact candidate source and archive hashes verified; feature:feat-000017 cites existing foundation primitives. Citation coverage is not full feature implementation or test completion.",
+      "source_sha": "2ca98d0dd8431c88f9d343dd3d280cf1cde03798",
+      "source_path": "state/antwork/v0.0.2/lookups.json",
+      "receipt": "https://github.com/vixttha/Antwork/actions/runs/51781691513"
+    },
+    {
+      "kind": "audit",
+      "claim": "Code Stack native static review and owner-approved Java/Shell/Batch keep, Kotlin defer. No runtime or performance claim from this receipt.",
+      "source_sha": "81bd29e9a76ff0a94abe9b8e5e1b28fb01fb99bd",
+      "source_path": "state/code-stack.json",
+      "receipt": "https://github.com/vixttha/Antwork/actions/runs/51782532656"
     }
   ],
   "release_membership": "NOT_ASSERTED"

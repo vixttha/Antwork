@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "IDEA-000005",
   "title": "Approved material specialization",
-  "summary": "Explore curated material generation with costs and trade-offs.",
+  "summary": "Explore curated material generation with costs and trade-offs. Production must use owner-approved materials, explicit costs, specialization trade-offs and no closed-world production.",
   "kind": "feature",
   "origin": {
     "created_by": "joint",
@@ -24,6 +24,18 @@
   "risks": [
     "Resource inflation"
   ],
-  "related_ideas": [],
-  "evidence": []
+  "related_ideas": [
+    "IDEA-000003",
+    "IDEA-000004",
+    "IDEA-000006"
+  ],
+  "evidence": [
+    {
+      "relation": "context",
+      "claim": "Retained idea context for FEAT-000008; architecture trace does not itself adopt this idea or verify implementation.",
+      "repository": "vixttha/Antwork",
+      "commit": "a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6",
+      "path": "docs/architecture/RB-001-ratification.md"
+    }
+  ]
 }

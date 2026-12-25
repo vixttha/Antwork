@@ -12,11 +12,20 @@
     "IDEA-000010"
   ],
   "acceptance_criteria": [
-    "Progression does not bypass ecology or genetics."
+    "Progression does not bypass ecology or genetics.",
+    "Discovery, encyclopedia and stewardship do not bypass biology or ecology; gated progression is indirect and preserves individual species development, lineage restrictions and original release scope."
   ],
   "testing": {
     "status": "untested"
   },
-  "evidence": [],
+  "evidence": [
+    {
+      "kind": "audit",
+      "claim": "Architecture trace is design/partial evidence, not completion. Related owner design and deferred work; no implementation evidence asserted. All legacy obligations remain open.",
+      "source_sha": "a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6",
+      "source_path": "docs/evidence/RB-001-v0.0.2-reconciliation.md",
+      "receipt": "https://github.com/vixttha/Antwork/blob/a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6/docs/evidence/RB-001-v0.0.2-reconciliation.md"
+    }
+  ],
   "release_membership": "NOT_ASSERTED"
 }
