@@ -224,6 +224,7 @@ public final class MicFixtureSuite {
         contracts();behavior();coordination();integrated();scheduler();resilience();check(cycle(1200,true)==cycle(1200,false),"diagnostic isolation");
         check(cycle(12000,false)==cycle(12000,false),"replay");
         check(cycle(72000,false)==cycle(72000,false),"long replay");
+        MicBoundaryRegressionSuite.run();
         System.out.println("[ANTWORK_MIC_FIXTURE_CHECKS_PASSED] total="+checks);
     }
 }
