@@ -1,0 +1,71 @@
+name: Verify Antwork README draft v0.0.1
+on:
+  push:
+    branches: [readme-hq]
+    paths: ['workspace/v0.0.1/**', '.github/workflows/verify-readme-draft.yml']
+permissions:
+  contents: read
+jobs:
+  reader:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12'
+      - name: Verify draft and package integrity
+        run: |
+          set -euo pipefail
+          git diff --name-only 93056277fece957b142f4865aa530d3e3d64f3b9 HEAD | while IFS= read -r p; do
+            case "$p" in workspace/v0.0.1/*|.github/workflows/verify-readme-draft.yml) ;; *) echo "Unexpected package change: $p"; exit 1;; esac
+          done
+          python -m pip install --require-hashes -r tools/requirements.txt
+          python tools/check_readme_hq.py --repo . --ref "$GITHUB_SHA" --subproject workspace/v0.0.1 --profile reference --receipt "$RUNNER_TEMP/draft-navigation.json"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          e=json.loads(Path('workspace/v0.0.1/EVIDENCE.json').read_text())
+          assert e['status']=='draft' and e['acceptance'] is None and e['publication'] is None
+          assert e['target_commit']=='0185b0a5ffdc81a410880f8aa3fdaeb8a584c62d'
+          assert e['integrated_ci']['commit']==e['target_commit']
+          assert e['integrated_ci']['unit_scenarios']==185
+          print('Draft status, target and CI pin verified; no publication.')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: readme-draft-navigation
+          path: ${{ runner.temp }}/draft-navigation.json
+          if-no-files-found: error
+  first-action:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Reproduce the documented first action on the pinned product
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          git clone --no-checkout https://github.com/vixttha/Antwork.git Antwork-foundation
+          cd Antwork-foundation
+          git checkout --detach 0185b0a5ffdc81a410880f8aa3fdaeb8a584c62d
+          test "$(git rev-parse HEAD)" = 0185b0a5ffdc81a410880f8aa3fdaeb8a584c62d
+          ./gradlew --no-daemon --console=plain unitTest | tee "$RUNNER_TEMP/first-action.log"
+          grep -F '[ANTWORK_V002_UNIT_TESTS_PASSED] total=185' "$RUNNER_TEMP/first-action.log"
+          grep -F 'BUILD SUCCESSFUL' "$RUNNER_TEMP/first-action.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: readme-first-action
+          path: ${{ runner.temp }}/first-action.log
+          if-no-files-found: error

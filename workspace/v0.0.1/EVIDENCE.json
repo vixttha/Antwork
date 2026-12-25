@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "documentation_version": "v0.0.1",
+  "status": "draft",
+  "target_repository": "vixttha/Antwork",
+  "target_ref": "v0.0.1-foundation",
+  "target_commit": "0185b0a5ffdc81a410880f8aa3fdaeb8a584c62d",
+  "product_version": "v0.0.2",
+  "main_at_draft": "0a92c26b647db83bc7d9739eca50c62f67354451",
+  "source_links": [
+    "https://github.com/vixttha/Antwork/blob/0185b0a5ffdc81a410880f8aa3fdaeb8a584c62d/gradle.properties",
+    "https://github.com/vixttha/Antwork/blob/0185b0a5ffdc81a410880f8aa3fdaeb8a584c62d/build.gradle",
+    "https://github.com/vixttha/Antwork/blob/0185b0a5ffdc81a410880f8aa3fdaeb8a584c62d/src/main/resources/fabric.mod.json",
+    "https://github.com/vixttha/Antwork/blob/0185b0a5ffdc81a410880f8aa3fdaeb8a584c62d/docs/evidence/v0.0.2-release-candidate.md",
+    "https://github.com/vixttha/Antwork/blob/0185b0a5ffdc81a410880f8aa3fdaeb8a584c62d/docs/architecture/INDEX.md"
+  ],
+  "integrated_ci": {
+    "run": 51830640480,
+    "commit": "0185b0a5ffdc81a410880f8aa3fdaeb8a584c62d",
+    "result": "success",
+    "unit_scenarios": 185,
+    "jar_sha256": "33347c0cde340fd4c6598ccb415b73bcc44dadf38932f695d937f26d2ce9e6ea",
+    "os": "Ubuntu public runner"
+  },
+  "technique_library": {
+    "commit": "792c4647fe7746206acf68627e82adaff1af7013",
+    "selected": [
+      [
+        "project-purpose-statement",
+        "Describe Minecraft ant colony simulation in one sentence"
+      ],
+      [
+        "distinguish-source-from-the-shipped-product",
+        "Do not imply gameplay release"
+      ],
+      [
+        "copyable-quickstart",
+        "Pin checkout and execute real unit task"
+      ],
+      [
+        "prerequisite-or-installation-check",
+        "JDK, Git, network, included wrapper"
+      ],
+      [
+        "expected-output-contract",
+        "185 scenario marker and build success"
+      ],
+      [
+        "known-limitations-and-workarounds",
+        "Explicit nonplayable foundation and platform limits"
+      ],
+      [
+        "role-based-entry-points",
+        "Separate project-local tools from gameplay"
+      ],
+      [
+        "roadmap-pointer",
+        "Distinguish planned discovery and stewardship"
+      ]
+    ]
+  },
+  "design_scope": "Approved direction from owner conversation: existing living anthill, gradual stewardship and observation, no direct commands. No UI decision or implementation claim.",
+  "acceptance": null,
+  "publication": null,
+  "limits": [
+    "Windows command syntactically supported by tracked Gradle wrapper, not freshly tested.",
+    "No visual asset or logo approved; none invented.",
+    "No license chosen for product.",
+    "Fresh-agent/user walkthrough not yet verified.",
+    "Candidate branch scope only; no homepage update."
+  ]
+}
