@@ -1,0 +1,108 @@
+name: One-time Antwork A.R.C.H. observation
+on:
+  push:
+    branches: ['arch-observation/2026-12-25']
+    paths: ['.github/workflows/antwork-arch-observe.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  observe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Generate and verify native observation in isolated Git
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, pathlib, subprocess, sys, json, hashlib, base64, tempfile
+          repo = "vixttha/Antwork"
+          provider = 1510973597
+          expected = "94320571ef6dc06978f4eb675dbd5b23448d90d9"
+          main = "0a92c26b647db83bc7d9739eca50c62f67354451"
+          source_revision = "9e66bba87b17c284b44f2db30aa2d86e43bf8ac9"
+          branch = "arch-observation/2026-12-25"
+          package_blobs = {"AGENTS.md":"ec9869471b30df882a687a2a9870ed42bee2ea9a","LICENSE":"90abd0e6c64a135f42451762337a397bf27f4862","README.md":"32811fd709eb4249f56475beffa1d7760f1593f0","schemas/v1/branch-record.schema.json":"956b392b3c42a06e3a904ae800a2da5938bcb6d5","schemas/v1/event.schema.json":"8798bd0a32a3c3c3ff6e6e17bfaf3727a312c72f","schemas/v1/observation.schema.json":"28c290c6d85c6c337ca86d24b2f1e3a834fa6d0f","schemas/v1/operation.schema.json":"cf1ad6862d9898532ccfcd16a1eaa7d24a73b46a","schemas/v1/policy.schema.json":"8112baf8a6212bd4d98bb998b1aa1916a63bec83","schemas/v1/report.schema.json":"1fd4665f459398931804f3e13c856441f1d3f510","schemas/v1/repository.schema.json":"bbf705691ffd89061c917273ef6c2bbdecb14c7c","schemas/v1/work-scope.schema.json":"e067985b687a4a2965e23787d08d5e248feb35d3","schemas/v1/workspace-membership.schema.json":"304d0fbc9802fc98eaea81f1582ab712857706f7","tools/README.md":"c84faed15a1890eaa0682fabf4d142a145cfc8d5","tools/arch_core.py":"730d14ce91476db8c1849848facba951c7da631a","tools/arch_storage.py":"f67a0be4ac6724333ec130e8ce692a63ea040e61"}
+          grant = "Owner-authorized one-time Antwork manual observation, 2026-12-25"
+          expires = "2026-12-25T12:30:00Z"
+          assert os.environ["GITHUB_REPOSITORY"] == repo
+          assert os.environ["GITHUB_ACTOR"] == "vixttha"
+          assert os.environ["GITHUB_REF"] == "refs/heads/" + branch
+          assert os.environ["GITHUB_EVENT_NAME"] == "push"
+          assert os.environ["GITHUB_RUN_ATTEMPT"] == "1"
+          temp = pathlib.Path(tempfile.mkdtemp(prefix="arch-obs-"))
+          bare = temp / "repo.git"
+          subprocess.run(["git", "clone", "--bare", "--no-tags", "https://github.com/" + repo + ".git", str(bare)], check=True)
+          def git(*args):
+              return subprocess.check_output(["git", "--git-dir="+str(bare), *args])
+          assert git("rev-parse", "refs/heads/A.R.C.H").decode().strip() == expected
+          assert git("rev-parse", "refs/heads/main").decode().strip() == main
+          assert git("rev-parse", "refs/heads/"+branch).decode().strip() == os.environ["GITHUB_SHA"]
+          package = {}
+          for p,h in package_blobs.items():
+              blob=git("show",expected+":"+p)
+              assert hashlib.sha1(b"blob "+str(len(blob)).encode()+b"\0"+blob).hexdigest()==h
+              dst=temp/"pkg"/p
+              dst.parent.mkdir(parents=True,exist_ok=True)
+              dst.write_bytes(blob)
+              package[p]=blob.decode("utf-8")
+          sys.path.insert(0,str(temp/"pkg"/"tools"))
+          import arch_core as core
+          import arch_storage as arch
+          assert set(package)==core.PACKAGE_PATHS
+          assert core.instant(core.now()) < core.instant(expires)
+          store=arch.BareGitStore(bare)
+          before=arch.inventory_heads(store)
+          assert before["default_branch"]=="main"
+          client=arch.GitHubReadClient(repo,provider,token=os.environ["GH_TOKEN"])
+          identity=client.identity()
+          assert identity["private"] is False and identity["owner"]["id"]==237333433
+          snapshot=client.collect_observation(expected_head=expected,include_activity=True)
+          assert snapshot["coverage"]=="complete" and snapshot["refs"]==before["refs"]
+          assert snapshot["refs"]["main"]==main
+          state=arch.load_tree(store.tree(expected))
+          at=core.now()
+          pre=arch.verify_consumer(store,provider_id=provider,repository=repo,expected_head=expected,expected_inventory=before,source_revision=source_revision,package=package,blobs=package_blobs,as_of=at)
+          assert pre["status"]=="verified" and pre["observation_required"] is True
+          expected_payload=core.library_digest({"snapshot":snapshot,"inventory":before,"policy":state["config/policy.json"]})
+          # Bind the explicit, time-limited owner grant to the exact independently read
+          # observation request; GitHub authenticates owner-triggered workflow context.
+          calls=[]
+          def approve(request):
+              allowed=(not calls and request["operation"]=="manual_observation" and request["required_role"]=="Operator" and request["repository"]==repo and request["provider_id"]==provider and request["repository_id"]==state["manifest.json"]["id"] and request["actor"]=="vixttha" and request["authorization"]==grant and request["expected_head"]==expected and request["expected_tip"]==expected and request["recorded_at"]==at and request["payload_digest"]==expected_payload and core.instant(core.now())<core.instant(expires))
+              calls.append(allowed)
+              return {"request":request,"allowed":allowed,"reference":grant,"expires_at":expires,"revoked":False}
+          verifier=arch.workflow_authority_verifier(client,workflow_path=".github/workflows/antwork-arch-observe.yml",head_sha=os.environ["GITHUB_SHA"],head_branch=branch,run_id=int(os.environ["GITHUB_RUN_ID"]),run_attempt=1,event="push",actor="vixttha",operations={"manual_observation"},approve=approve)
+          result=arch.refresh_observation(store,expected_head=expected,provider_id=provider,repository=repo,snapshot=snapshot,recorded_at=at,authorization=grant,actor="vixttha",verifier=verifier)
+          assert calls==[True] and result["status"]=="verified"
+          candidate=result["candidate"]
+          after=arch.inventory_heads(store)
+          assert after=={"default_branch":"main","refs":{**before["refs"],"A.R.C.H":candidate}}
+          post=arch.verify_consumer(store,provider_id=provider,repository=repo,expected_head=candidate,expected_inventory=after,source_revision=source_revision,package=package,blobs=package_blobs,as_of=core.now())
+          assert post["status"]=="verified" and post["observation_required"] is False
+          old=store.tree(expected); new=store.tree(candidate)
+          assert set(old)<=set(new) and all(old[p]==new[p] for p in core.PACKAGE_PATHS)
+          changed={p:t for p,t in new.items() if old.get(p)!=t}
+          assert all(p.startswith(("views/","branches/records/","observations/runs/","history/events/")) for p in changed)
+          tree=git("rev-parse",candidate+"^{tree}").decode().strip()
+          assert git("rev-parse",candidate+"^").decode().strip()==expected
+          # Publish no remote refs from this read-only workflow. Export only verified public metadata.
+          out=pathlib.Path(os.environ["RUNNER_TEMP"])/"arch-observation"
+          out.mkdir()
+          receipt={"expected_head":expected,"native_candidate":candidate,"tree":tree,"inventory":before,"result":result,"post":post,"changed_paths":sorted(changed)}
+          (out/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
+          (out/"delta.json").write_text(json.dumps(changed,ensure_ascii=True)+"\n")
+          print("ARCH_RECEIPT "+base64.b64encode(json.dumps(receipt,separators=(",",":")).encode()).decode())
+          for p,t in sorted(changed.items()):
+              print("ARCH_FILE "+base64.b64encode(p.encode()).decode()+" "+base64.b64encode(t.encode()).decode())
+          print("ARCH_NATIVE_OBSERVATION_VERIFIED "+candidate+" "+tree+" "+str(len(snapshot["refs"])))
+          
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: antwork-arch-observation
+          path: ${{ runner.temp }}/arch-observation
+          if-no-files-found: error
