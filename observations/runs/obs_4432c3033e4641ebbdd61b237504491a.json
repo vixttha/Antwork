@@ -1,0 +1,107 @@
+{
+  "coverage": "complete",
+  "expected_head": "93f8eb81d6e9a79057d10b0eb525cf229083d895",
+  "id": "obs_4432c3033e4641ebbdd61b237504491a",
+  "limitations": [],
+  "pages": 1,
+  "provenance": {
+    "activity": {
+      "A.R.C.H": {
+        "committed_at": "2026-12-25T19:29:55Z",
+        "tip": "93f8eb81d6e9a79057d10b0eb525cf229083d895"
+      },
+      "A.R.C.H-canonical": {
+        "committed_at": "2026-12-25T09:38:16Z",
+        "tip": "ae859cf9ef76963b22ae53563afb0939b072c008"
+      },
+      "Code-Stack": {
+        "committed_at": "2026-12-25T22:21:09Z",
+        "tip": "02629f963d5972a3ccee2ea01541395611c4a1ea"
+      },
+      "Lydite-Test-Vault": {
+        "committed_at": "2026-12-25T22:21:07Z",
+        "tip": "33b3cc55714023cf3d658a538b31cd7827ca03bb"
+      },
+      "Provenistem": {
+        "committed_at": "2026-12-25T22:21:10Z",
+        "tip": "ec0c5e51684308723c3e86a8087fa5c8460a3d19"
+      },
+      "Veraphify": {
+        "committed_at": "2026-12-25T22:23:50Z",
+        "tip": "91569a02bbed3edfd1c5d1002d5d73c4ab8f1483"
+      },
+      "arch-observation/2026-12-25": {
+        "committed_at": "2026-12-25T22:24:22Z",
+        "tip": "8b3dba283e855f4889f5262ac9f7e59d07b5d987"
+      },
+      "arch-preserved/distribution-9e66bba": {
+        "committed_at": "2026-12-25T07:44:06Z",
+        "tip": "9e66bba87b17c284b44f2db30aa2d86e43bf8ac9"
+      },
+      "fix/v0.0.3-mic-six-contract-gaps": {
+        "committed_at": "2026-12-25T19:30:01Z",
+        "tip": "c713aafa43a80502582674f696dca917578d1f65"
+      },
+      "main": {
+        "committed_at": "2026-12-25T05:19:36Z",
+        "tip": "0a92c26b647db83bc7d9739eca50c62f67354451"
+      },
+      "phase-0-closure": {
+        "committed_at": "2026-12-25T11:30:50Z",
+        "tip": "a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6"
+      },
+      "readme-hq": {
+        "committed_at": "2026-12-25T19:06:14Z",
+        "tip": "630794d7e6593e7641f92b141a8e4f9e7f51e22c"
+      },
+      "readme-hq-install/2026-12-25": {
+        "committed_at": "2026-12-25T18:41:28Z",
+        "tip": "38b8c9ea13e4414cc73044e5594bf44781305267"
+      },
+      "v0.0.1-foundation": {
+        "committed_at": "2026-12-25T18:39:34Z",
+        "tip": "0185b0a5ffdc81a410880f8aa3fdaeb8a584c62d"
+      },
+      "v0.0.2-foundation-hardening": {
+        "committed_at": "2026-12-25T18:24:12Z",
+        "tip": "7ceb54835933b8d922f43f7dd4f9cba1229992aa"
+      },
+      "v0.0.3-mechanical-intelligence-core": {
+        "committed_at": "2026-12-25T22:15:20Z",
+        "tip": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+      }
+    },
+    "completed_at": "2026-12-25T22:24:36.899486+00:00",
+    "metadata": {
+      "activity": "complete",
+      "integration": "not_requested",
+      "release": "not_requested"
+    },
+    "permission_scope": "authorized_visible",
+    "reference": "GitHub REST visible repository branches; authority: Owner-requested MIC native reconciliation for v0.0.3 candidate 7dae47d after 5-branch refresh, 2026-12-25; verified owner-triggered GitHub Actions run 51857061955/1; actor: vixttha; request digest: 1fe79d99239c7f309325578b2fd58c00dc2fa58ae0b0eab255d7054c4d6424dd",
+    "scope": "visible_repository_heads",
+    "started_at": "2026-12-25T22:24:30.205896+00:00"
+  },
+  "recorded_at": "2026-12-25T22:24:36.926984+00:00",
+  "refs": {
+    "A.R.C.H": "93f8eb81d6e9a79057d10b0eb525cf229083d895",
+    "A.R.C.H-canonical": "ae859cf9ef76963b22ae53563afb0939b072c008",
+    "Code-Stack": "02629f963d5972a3ccee2ea01541395611c4a1ea",
+    "Lydite-Test-Vault": "33b3cc55714023cf3d658a538b31cd7827ca03bb",
+    "Provenistem": "ec0c5e51684308723c3e86a8087fa5c8460a3d19",
+    "Veraphify": "91569a02bbed3edfd1c5d1002d5d73c4ab8f1483",
+    "arch-observation/2026-12-25": "8b3dba283e855f4889f5262ac9f7e59d07b5d987",
+    "arch-preserved/distribution-9e66bba": "9e66bba87b17c284b44f2db30aa2d86e43bf8ac9",
+    "fix/v0.0.3-mic-six-contract-gaps": "c713aafa43a80502582674f696dca917578d1f65",
+    "main": "0a92c26b647db83bc7d9739eca50c62f67354451",
+    "phase-0-closure": "a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6",
+    "readme-hq": "630794d7e6593e7641f92b141a8e4f9e7f51e22c",
+    "readme-hq-install/2026-12-25": "38b8c9ea13e4414cc73044e5594bf44781305267",
+    "v0.0.1-foundation": "0185b0a5ffdc81a410880f8aa3fdaeb8a584c62d",
+    "v0.0.2-foundation-hardening": "7ceb54835933b8d922f43f7dd4f9cba1229992aa",
+    "v0.0.3-mechanical-intelligence-core": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+  },
+  "repository_id": "repo_9f6597c2cc964b1fb0a1d43b3e849a4b",
+  "schema_version": 1,
+  "source": "github:rest"
+}

@@ -7,8 +7,8 @@
   "id": "br_ca616fbd8d8e452186e626eef40104f6",
   "identity_state": "observed",
   "integration": "Unknown",
-  "last_observation": "obs_ad3c598418ac49d9a62805e0f0b313fc",
-  "last_seen": "2026-12-25T19:29:04.384252+00:00",
+  "last_observation": "obs_4432c3033e4641ebbdd61b237504491a",
+  "last_seen": "2026-12-25T22:24:36.926984+00:00",
   "name": "fix/v0.0.3-mic-six-contract-gaps",
   "possible_predecessors": [],
   "presence": "present",
@@ -18,5 +18,5 @@
   "restrictions": "Unknown",
   "schema_version": 1,
   "system_branch": false,
-  "tip": "921a3fd63bd7d1046c2105c3819ce3742ed05a64"
+  "tip": "c713aafa43a80502582674f696dca917578d1f65"
 }

@@ -1,0 +1,19 @@
+{
+  "after": {
+    "name": "v0.0.3-mechanical-intelligence-core",
+    "presence": "present",
+    "tip": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+  },
+  "before": {
+    "name": "v0.0.3-mechanical-intelligence-core",
+    "presence": "present",
+    "tip": "8fff714facf4a61698ac0232d1f05551452ab9cb"
+  },
+  "branch_id": "br_816c7dd6f5a140a7b523f494c81c88d5",
+  "id": "evt_1bf6bcc28247400db3b9560cd11f4419",
+  "kind": "tip_changed",
+  "observation_id": "obs_4432c3033e4641ebbdd61b237504491a",
+  "recorded_at": "2026-12-25T22:24:36.926984+00:00",
+  "repository_id": "repo_9f6597c2cc964b1fb0a1d43b3e849a4b",
+  "schema_version": 1
+}
