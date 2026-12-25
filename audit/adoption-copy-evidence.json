@@ -1,0 +1,165 @@
+{
+  "title": "Provenistem self-contained adoption copy",
+  "features": [
+    {
+      "id": "adoption-copy-integrity",
+      "label": "Self-contained basic and optional adoption profiles",
+      "documented_in": [
+        {
+          "path": "packages/provenistem/README.md",
+          "anchor": "## Quick use (GitHub website only)"
+        },
+        {
+          "path": "packages/provenistem/docs/ADOPTION.md",
+          "anchor": "## Zero-install copy"
+        },
+        {
+          "path": "packages/provenistem/docs/ADOPTION.md",
+          "anchor": "## Optional validation"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "packages/provenistem/tools/adopter.py",
+          "anchor": "PACKAGE_TOPLEVEL = (\"README.md\", \"LICENSE\", \"LIBRARY-AGENT-GUIDE.md\","
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "packages/provenistem/tools/adopter.py",
+          "anchor": "def candidates(source, profile=\"auto\"):"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "packages/provenistem/tests/test_adopter_profiles.py",
+          "anchor": "def test_documented_basic_copy_has_all_relative_links(self):"
+        },
+        {
+          "path": "packages/provenistem/tests/test_adopter_profiles.py",
+          "anchor": "def test_planned_copy_contains_complete_portable_package(self):"
+        },
+        {
+          "path": "audit/verify_adoption_copy.py",
+          "anchor": "def verify_copied_installation(source):"
+        },
+        {
+          "path": "packages/provenistem/tests/test_modularity_contract.py",
+          "anchor": "def test_no_authority_files_in_standalone_root(self):"
+        }
+      ]
+    },
+    {
+      "id": "adoption-destination-ancestor",
+      "label": "Reject blocked new adoption destinations before file actions",
+      "documented_in": [
+        {
+          "path": "packages/provenistem/docs/ADOPTION.md",
+          "anchor": "### Blocked destination ancestors"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "packages/provenistem/tools/adopter.py",
+          "anchor": "destination_info = library.inspect_managed_path(destination, kind=\"directory\","
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "packages/provenistem/tools/adopter.py",
+          "anchor": "def plan(source, destination, profile=\"auto\"):"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "packages/provenistem/tests/test_adopter_profiles.py",
+          "anchor": "def test_new_destination_below_file_is_blocked(self):"
+        },
+        {
+          "path": "packages/provenistem/tests/test_adopter_profiles.py",
+          "anchor": "def test_new_destination_below_missing_directories_is_available(self):"
+        },
+        {
+          "path": "packages/provenistem/tests/test_adopter_profiles.py",
+          "anchor": "def test_no_clobber_plan_on_existing_host(self):"
+        }
+      ]
+    },
+    {
+      "id": "adoption-source-completeness",
+      "label": "Reject incomplete selected portable source profiles",
+      "documented_in": [
+        {
+          "path": "packages/provenistem/docs/ADOPTION.md",
+          "anchor": "### Complete source profiles"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "packages/provenistem/tools/adopter.py",
+          "anchor": "PACKAGE_BASIC_FILES = ("
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "packages/provenistem/tools/adopter.py",
+          "anchor": "def candidates(source, profile=\"auto\"):"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "packages/provenistem/tests/test_adopter_profiles.py",
+          "anchor": "def test_incomplete_source_basic_inventory_is_blocked(self):"
+        },
+        {
+          "path": "packages/provenistem/tests/test_adopter_profiles.py",
+          "anchor": "def test_incomplete_source_optional_inventory_is_blocked(self):"
+        },
+        {
+          "path": "packages/provenistem/tests/test_adopter_profiles.py",
+          "anchor": "def test_source_profiles_preserve_complete_copy_sets(self):"
+        },
+        {
+          "path": "packages/provenistem/tests/test_adopter_profiles.py",
+          "anchor": "def test_auto_profile_rejects_present_incomplete_groups(self):"
+        }
+      ]
+    },
+    {
+      "id": "adoption-legal-notice-integrity",
+      "label": "Revision-bound legal notices and read-only upgrade planning",
+      "documented_in": [
+        {
+          "path": "packages/provenistem/docs/ADOPTION.md",
+          "anchor": "## Prospective licensing and adoption"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "packages/provenistem/tools/license_guard.py",
+          "anchor": "def verify_notices(source, expected):"
+        },
+        {
+          "path": "packages/provenistem/tools/adopter.py",
+          "anchor": "verify_notices(source, LICENSE_DIGESTS)"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "packages/provenistem/tests/test_adopter_profiles.py",
+          "anchor": "def test_legal_notice_tampering_blocks_all_profiles(self):"
+        },
+        {
+          "path": "packages/provenistem/tests/test_adopter_profiles.py",
+          "anchor": "def test_legal_upgrade_plan_preserves_host_notices_and_records(self):"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "packages/provenistem/tools/adopter.py",
+          "anchor": "verify_notices(source, LICENSE_DIGESTS)"
+        }
+      ]
+    }
+  ]
+}

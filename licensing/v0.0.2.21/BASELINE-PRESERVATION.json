@@ -1,0 +1,1073 @@
+{
+  "schema": "provenistem/licensing-baseline/v1",
+  "spec": "PROV-LIC-021 Revision 1",
+  "baseline": "5a34c56647466a446c5eda7efed8a97fecf262c3",
+  "tree": "c9580b012e6774b49e599cf3c6c5f2e0cb3debb3",
+  "historical_mit": "4b57d194e8f79351dd41a548e7c0a574c97ecb94",
+  "historical_archive": {
+    "schema": "provenistem/ci-lifecycle/v1",
+    "historical_commit": "ce5f2d77c3f553d702718e27de82cd9e3ea3a178",
+    "historical_tree": "b3631b8cade61a802d0c0d8c9180b141e5a07c11",
+    "historical_directory": {
+      "path": "licensing/v0.0.2.7",
+      "tree": "cc6f098144ccc4b6d9bc4279c9b0170656202f94"
+    },
+    "protected_files": {
+      "LICENSE": {
+        "blob": "2fca5f35039b9b1eb3c3d193219411a9cf0765f1",
+        "sha256": "c12fd1b8185dd55dc131bce9529719650d928b3b2d92016d721ff8258e083c93"
+      },
+      "packages/provenistem/LICENSE": {
+        "blob": "2fca5f35039b9b1eb3c3d193219411a9cf0765f1",
+        "sha256": "c12fd1b8185dd55dc131bce9529719650d928b3b2d92016d721ff8258e083c93"
+      },
+      "packages/provenistem/PROVENISTEM-LICENSE.md": {
+        "blob": "90abd0e6c64a135f42451762337a397bf27f4862",
+        "sha256": "9eb48619fbc193ab7bb327b090cfcc703000265b83e670f81f231d0b1c43c56e"
+      },
+      "packages/provenistem/PROVENISTEM-NOTICE.md": {
+        "blob": "81bee270f043dcf473f02eba27b85eccdd6bf836",
+        "sha256": "65fb104fc08c63534e4366ceadca61fe79aa7b9ba3ecfc787ba8b4ffb4013255"
+      },
+      "packages/provenistem/tools/license_guard.py": {
+        "blob": "7aff9c547bc2a8c529346a5ada90b538ba9480cb",
+        "sha256": "50b0d06b0ec8e6e92e85e6d9ed256d9ffdd599b3fdf8ab2962585ad7fa4b80bf"
+      }
+    },
+    "authority": "technical integrity only; no licensing, integration, distribution or release authority"
+  },
+  "previous_policy_blob": "0d2480aae6e56e6b33ba07038ad8a4cec5bde728",
+  "protected_refs": [
+    {
+      "ref": "Provenistem",
+      "commit": "bcd9ff44a8ad3cbf05e77d3dea39f673bcbdb148"
+    },
+    {
+      "ref": "Veraphify",
+      "commit": "88d8a2616f5ca78ad72f2915ad295e8b44540303"
+    },
+    {
+      "ref": "Version-Issues-Hub",
+      "commit": "962aa2260c97adebfe9d8a5921390ff89779c29a"
+    },
+    {
+      "ref": "audit/current-main-integrity",
+      "commit": "f9a4cf0971f9cbb195ece5075ce88a4a8da818b3"
+    },
+    {
+      "ref": "audit/prov-rel-016-corrected-example",
+      "commit": "fe8d48d3377ba78ee9db08955644194c44213243"
+    },
+    {
+      "ref": "audit/unicode-decimal-combined-preview",
+      "commit": "a59b01de129dd7409e8731c84269c8ba778223f5"
+    },
+    {
+      "ref": "audit/v0.0.2.1",
+      "commit": "b61d36f45732b58b534661204c8eaa886c583460"
+    },
+    {
+      "ref": "audit/v0.0.2.7-rights-provenance",
+      "commit": "7e8f2450f70de2176cb73168aa087add8da78383"
+    },
+    {
+      "ref": "audit/v0.0.2.8-explicit-dispatch",
+      "commit": "a1ebb27accbdd3576f181a0e0aeb3a36bdca080d"
+    },
+    {
+      "ref": "audit/v0.0.2.8-historical-replay-proof",
+      "commit": "c8d635d92e447d0e8ebb64e4b6f8683343be1763"
+    },
+    {
+      "ref": "audit/v0.0.2.8-legacy-red",
+      "commit": "833d8c07fd2bc278efd59a654400bab8a7e19df2"
+    },
+    {
+      "ref": "audit/v0.0.2.8-review-regression-proof",
+      "commit": "5dd1dfe5977643f13552814991e94125df774c5d"
+    },
+    {
+      "ref": "audit/v0.0.2.9-navigation-preservation",
+      "commit": "598313843a7912871a4f89d634920652b31edcc1"
+    },
+    {
+      "ref": "audit/veraphify-adopter-census",
+      "commit": "a9ec26a5affd3204eb83f4122edbf95f95f01b4a"
+    },
+    {
+      "ref": "docs/branch-template-rollout",
+      "commit": "8d8650e7123aded1abc43c8340510ccda9b5e32b"
+    },
+    {
+      "ref": "main",
+      "commit": "5a34c56647466a446c5eda7efed8a97fecf262c3"
+    },
+    {
+      "ref": "readme-hq",
+      "commit": "86eefcf9dc0637af7e6c290823e800f933ef0de3"
+    },
+    {
+      "ref": "retired/fix/adoption-ancestor-2",
+      "commit": "deab03a80928659210b54f9ba1b822a8f2fc7e44"
+    },
+    {
+      "ref": "retired/fix/adoption-documentation-14",
+      "commit": "3304c74064f70141f969ad78223463caaf905700"
+    },
+    {
+      "ref": "retired/fix/duplicate-json-keys-4",
+      "commit": "36ad5ac0aa72a4a69f87cd5753ab3c5e3c92209a"
+    },
+    {
+      "ref": "retired/fix/exact-json-decimal-identity",
+      "commit": "a041d9941a6004bde0c3188f1ac531f70a87c95c"
+    },
+    {
+      "ref": "retired/fix/index-write-integrity-3",
+      "commit": "11dd754575e08a8973f46c4992376cf42725a560"
+    },
+    {
+      "ref": "retired/fix/unicode-index-integrity-11",
+      "commit": "55477247b0db29587e9d115f0392336aa59773f6"
+    },
+    {
+      "ref": "retired/fix/5-decision-reconciliation",
+      "commit": "387567e5fbabbba6cc3e44540193eefe427e34a6"
+    },
+    {
+      "ref": "retired/fix/20-catalog-reconciliation",
+      "commit": "4b5eef21e5b33e5c31f1794dbb9bdeb8fb1c4836"
+    },
+    {
+      "ref": "retired/fix/22-veraphify-reconciliation",
+      "commit": "1f0b0d15283d3a471c29cad890ff058bb9e6e0c0"
+    },
+    {
+      "ref": "retired/fix/23-intermediate-paths",
+      "commit": "ac5bd4c7cb8e0b821a52b9e8c1990ea2a24360e9"
+    },
+    {
+      "ref": "retired/fix/24-source-inventory",
+      "commit": "3046f6eca9f840e904da670173bb1ad6e5a9289a"
+    },
+    {
+      "ref": "retired/fix/25-index-read-errors",
+      "commit": "b95fdc259ba2916864c30b1cb09f9cfc522a2cf9"
+    },
+    {
+      "ref": "retired/policy/capability-discovery-v1",
+      "commit": "ad952a9e4bcb6b00d66377935a252d1c8109f6f9"
+    },
+    {
+      "ref": "retired/policy/six-engineering-laws",
+      "commit": "999bef65eb335c588843291718667222b318dac1"
+    },
+    {
+      "ref": "retired/review/v0.0.2.7-licensing",
+      "commit": "88e93c54f80f2314ba46cae275c7072b9ab8c0e3"
+    },
+    {
+      "ref": "retired/review/v0.0.2.8-ci-lifecycle",
+      "commit": "aa23c265de5e820a6b290bdb5a2ba67908ed13fc"
+    },
+    {
+      "ref": "retired/review/v0.0.2.9-clickable-navigation",
+      "commit": "2623b6b7c8ca526d857eeaa5d334fc9e9a0f1356"
+    },
+    {
+      "ref": "retired/review/v0.0.2.10-reverse-relationships",
+      "commit": "4e78851676c247ad33082392030a0f47b69f4be5"
+    },
+    {
+      "ref": "retired/review/v0.0.2.11-contextual-dossiers",
+      "commit": "3c08b22b06865f8389be8d6d0952a9bc57227eeb"
+    },
+    {
+      "ref": "retired/review/v0.0.2.12-intelligent-prioritization",
+      "commit": "0fa600acd0fcb258f3f767a90248bf7771b69859"
+    },
+    {
+      "ref": "retired/review/v0.0.2.13-conversation-capture",
+      "commit": "a8b346a9319de16f3a8b421aa74be2a9842ecf5f"
+    },
+    {
+      "ref": "retired/review/v0.0.2.14-advanced-search",
+      "commit": "108f15c1ff08034509f4b89063122b88c7a5daf2"
+    },
+    {
+      "ref": "retired/review/v0.0.2.15-catalog-comparison",
+      "commit": "927b7e012e7e197bb4b683dd46730e95b75748ad"
+    },
+    {
+      "ref": "review/v0.0.2.16-historical-intelligence",
+      "commit": "f4fa1c51207f54991e63300c67eb5057ff473bd9"
+    },
+    {
+      "ref": "review/v0.0.2.16-readme-publication",
+      "commit": "620155d8ff61c26d5d124047a84d60a68647d66e"
+    },
+    {
+      "ref": "review/v0.0.2.17-feature-traceability",
+      "commit": "7c88f646b82f694760b21473abd3cad4ae5e3453"
+    },
+    {
+      "ref": "review/v0.0.2.18-record-pages",
+      "commit": "a60d19e1e66472272c2b0da67e59ed4934dd3772"
+    },
+    {
+      "ref": "review/v0.0.2.19-category-navigation",
+      "commit": "6beaa374fe7d10368694ff7ecfdf514bf3390378"
+    },
+    {
+      "ref": "review/v0.0.2.20-offline-project-map",
+      "commit": "dd27cf53bb79b644fa52b484e98d378bb7dc51d3"
+    },
+    {
+      "ref": "review/veraphify-coverage-reconciliation",
+      "commit": "88d8a2616f5ca78ad72f2915ad295e8b44540303"
+    },
+    {
+      "ref": "review/veraphify-forward-graphs",
+      "commit": "6408e550c656807a3ef601c9e0a658bb5b0987e1"
+    },
+    {
+      "ref": "review/veraphify-production-sync",
+      "commit": "21590309b1fa68e0b1f201ef08513b2ec18729a6"
+    },
+    {
+      "ref": "v0.0.1",
+      "commit": "5a689fbe3d6a6b26d77709889e28e1e02de363fc"
+    },
+    {
+      "ref": "v0.0.2",
+      "commit": "e36fcd6d12633395e9b573228c0797ade9e775b0"
+    },
+    {
+      "ref": "v0.0.2.1",
+      "commit": "0bacde8bcc8311fd3c08be371b4e76e524f35cd7"
+    },
+    {
+      "ref": "v0.0.2.2",
+      "commit": "bc7c0287ea62a72e6c5cc654fca61d1ac0c0de34"
+    },
+    {
+      "ref": "v0.0.2.3",
+      "commit": "5e1a60b99dc64b8618dff1de3acb25a89490fc7d"
+    },
+    {
+      "ref": "v0.0.2.4",
+      "commit": "9f321b6142d77112f3f32b9d0d31e748a47a1915"
+    },
+    {
+      "ref": "v0.0.2.6",
+      "commit": "4b57d194e8f79351dd41a548e7c0a574c97ecb94"
+    },
+    {
+      "ref": "v0.0.2.7",
+      "commit": "ce5f2d77c3f553d702718e27de82cd9e3ea3a178"
+    },
+    {
+      "ref": "v0.0.2.8",
+      "commit": "299b0035083246a6d6bd9f3bad866383b0f8285f"
+    },
+    {
+      "ref": "v0.0.2.9",
+      "commit": "1bd7d947e3aa0ebdf5860ead9b986b49914bb7d4"
+    },
+    {
+      "ref": "v0.0.2.10",
+      "commit": "465ec8272b08d1231ce04a371adbca57ee8ac08c"
+    },
+    {
+      "ref": "v0.0.2.11",
+      "commit": "21816cfcdc013dfc0e6f389effd66ae3f8a49e7d"
+    },
+    {
+      "ref": "v0.0.2.12",
+      "commit": "c3c5409d7543afecf932835446eb329633b13ab8"
+    },
+    {
+      "ref": "v0.0.2.13",
+      "commit": "2a899e5906f5996939439768b97a1bee558e6568"
+    },
+    {
+      "ref": "v0.0.2.14",
+      "commit": "ca642eb48acedb509556a0b2274a250d871ecd14"
+    },
+    {
+      "ref": "v0.0.2.15",
+      "commit": "a7b46c2889551ce8558526ecbed7e13d43c97f04"
+    },
+    {
+      "ref": "v0.0.2.16",
+      "commit": "7f16b16415fcc3620106c18eaac1b3e47211569b"
+    },
+    {
+      "ref": "v0.0.2.17",
+      "commit": "92d5add8a141110afe0ff89ba8523667b184b549"
+    },
+    {
+      "ref": "v0.0.2.18",
+      "commit": "df25599b9aa6c836f87eb5eda1ffe399b4875230"
+    },
+    {
+      "ref": "v0.0.2.19",
+      "commit": "ea787f0fd8f763fd8a2feb2181bbee363802c74a"
+    },
+    {
+      "ref": "v0.0.2.20",
+      "commit": "5a34c56647466a446c5eda7efed8a97fecf262c3"
+    },
+    {
+      "ref": "verify/prov-rel-016-option-b",
+      "commit": "dc454a23a56924963b1c217d75888aa53d4014e5"
+    }
+  ],
+  "previous_release": {
+    "tag": "v0.0.2.16",
+    "id": 463616075,
+    "commit": "1d61ae65da663ed9958ea400549aefecd1b19c3e"
+  },
+  "envelope": [
+    "LICENSE",
+    "README.md",
+    "packages/provenistem/LICENSE",
+    "packages/provenistem/PROVENISTEM-NOTICE.md",
+    "packages/provenistem/README.md",
+    "packages/provenistem/docs/ADOPTION.md",
+    "packages/provenistem/tools/adopter.py",
+    "packages/provenistem/tests/test_adopter_profiles.py",
+    "audit/ci-lifecycle-policy.json",
+    "audit/verify_current_licensing.py",
+    "audit/verify_legacy_upgrade.py",
+    "audit/test_ci_lifecycle.py",
+    "audit/CI-LIFECYCLE.md",
+    "examples/check_adoption.py",
+    "examples/README.md",
+    "docs/ADOPTION.md",
+    "MIT-LICENSE.md",
+    "PROVENISTEM-NOTICE.md",
+    "packages/provenistem/MIT-LICENSE.md",
+    "licensing/v0.0.2.21/RIGHTS-INVENTORY.md",
+    "licensing/v0.0.2.21/RIGHTS-SCHEDULE.json",
+    "licensing/v0.0.2.21/INSTALLATION-PERMISSION-REVIEW.md",
+    "licensing/v0.0.2.21/BASELINE-PRESERVATION.json"
+  ],
+  "baseline_files": [
+    {
+      "path": ".gitattributes",
+      "blob": "6313b56c57848efce05faa7aa7e901ccfc2886ea",
+      "mode": "100644",
+      "provenance": "MIT_BASELINE_EXACT",
+      "rights": "R02"
+    },
+    {
+      "path": ".github/workflows/adoption-copy-evidence.yml",
+      "blob": "145f0aadb28362abe01247426babc9f2372b687c",
+      "mode": "100644",
+      "provenance": "MIT_BASELINE_EXACT",
+      "rights": "R02"
+    },
+    {
+      "path": ".github/workflows/decimal-repair-evidence.yml",
+      "blob": "2125e656094733a1ab15e72783b7e42a79ee021e",
+      "mode": "100644",
+      "provenance": "MIT_BASELINE_EXACT",
+      "rights": "R02"
+    },
+    {
+      "path": ".github/workflows/engineering-laws.yml",
+      "blob": "004f0a930ed77f98fee1b0c5403ee739ecee1b5c",
+      "mode": "100644",
+      "provenance": "MIT_BASELINE_EXACT",
+      "rights": "R02"
+    },
+    {
+      "path": ".github/workflows/licensing-candidate-review.yml",
+      "blob": "04d26e2be54a2e8fccf29e28a5dc9741559bf8ee",
+      "mode": "100644",
+      "provenance": "LATER_ADDED_OR_MODIFIED",
+      "rights": "R02/R09 preserve prior grants; no new restriction"
+    },
+    {
+      "path": ".github/workflows/unicode-index-evidence.yml",
+      "blob": "20ea34973da9d2062d6950bc4b72d6950eeccea0",
+      "mode": "100644",
+      "provenance": "MIT_BASELINE_EXACT",
+      "rights": "R02"
+    },
+    {
+      "path": ".github/workflows/validate.yml",
+      "blob": "641233f12a212bbb9fef129edff595d1967f9517",
+      "mode": "100644",
+      "provenance": "LATER_ADDED_OR_MODIFIED",
+      "rights": "R02/R09 preserve prior grants; no new restriction"
+    },
+    {
+      "path": "ENGINEERING-LAWS.md",
+      "blob": "4905f8ba729afe95128aa718a5e998ff34fdafa7",
+      "mode": "100644",
+      "provenance": "MIT_BASELINE_EXACT",
+      "rights": "R07 / preserved prior rights"
+    },
+    {
+      "path": "LICENSE",
+      "blob": "2fca5f35039b9b1eb3c3d193219411a9cf0765f1",
+      "mode": "100644",
+      "provenance": "MIT_BASELINE_EXACT",
+      "rights": "R02"
+    },
+    {
+      "path": "README.md",
+      "blob": "e22987a0a61c97067756e15f59b9295ed2b1cb38",
+      "mode": "100644",
+      "provenance": "LATER_ADDED_OR_MODIFIED",
+      "rights": "R02/R09 preserve prior grants; no new restriction"
+    },
+    {
+      "path": "audit/CI-LIFECYCLE.md",
+      "blob": "ffb956a5e721c3a978abaee23f1fed643a3b5f7c",
+      "mode": "100644",
+      "provenance": "LATER_ADDED_OR_MODIFIED",
+      "rights": "R02/R09 preserve prior grants; no new restriction"
+    },
+    {
+      "path": "audit/adoption-copy-evidence.json",
+      "blob": "ca372de4c5d16e52f7c3cf9914b1e7065c191ae9",
+      "mode": "100644",
+      "provenance": "V007_EXACT",
+      "rights": "R02/R09 preserve prior grants; no new restriction"
+    },
+    {
+      "path": "audit/ci-lifecycle-policy.json",
+      "blob": "0d2480aae6e56e6b33ba07038ad8a4cec5bde728",
+      "mode": "100644",
+      "provenance": "LATER_ADDED_OR_MODIFIED",
+      "rights": "R02/R09 preserve prior grants; no new restriction"
+    },
+    {
+      "path": "audit/decimal-identity-evidence.json",
+      "blob": "ff435902d3d0b5ca2dd80b78e191d2712aa1023c",
+      "mode": "100644",
+      "provenance": "MIT_BASELINE_EXACT",
+      "rights": "R02"
+    },
+    {
+      "path": "audit/test_ci_lifecycle.py",
+      "blob": "b783eccc3ff8b0f2fa4c88a6dd16a5f702742a65",
+      "mode": "100644",
+      "provenance": "LATER_ADDED_OR_MODIFIED",
+      "rights": "R02/R09 preserve prior grants; no new restriction"
+    },
+    {
+      "path": "audit/unicode-index-evidence.json",
+      "blob": "40b326218d388de3bf7eba12c8b67844c31e41d2",
+      "mode": "100644",
+      "provenance": "MIT_BASELINE_EXACT",
+      "rights": "R02"
+    },
+    {
+      "path": "audit/verify_adoption_copy.py",
+      "blob": "8395f042230692518b09c0ccb08ac65e4e559d9d",
+      "mode": "100644",
+      "provenance": "MIT_BASELINE_EXACT",
+      "rights": "R02"
+    },
+    {
+      "path": "audit/verify_current_licensing.py",
+      "blob": "b4e18da1214bf2a94ff999b70881f3b6c52fff6c",
+      "mode": "100644",
+      "provenance": "LATER_ADDED_OR_MODIFIED",
+      "rights": "R02/R09 preserve prior grants; no new restriction"
+    },
+    {
+      "path": "audit/verify_legacy_upgrade.py",
+      "blob": "59b757ecd1eedab7ada23f3be07026057b9d3825",
+      "mode": "100644",
+      "provenance": "LATER_ADDED_OR_MODIFIED",
+      "rights": "R02/R09 preserve prior grants; no new restriction"
+    },
+    {
+      "path": "docs/ADOPTION.md",
+      "blob": "7b7db70327bef94f886e3172dff810919026ccb0",
+      "mode": "100644",
+      "provenance": "LATER_ADDED_OR_MODIFIED",
+      "rights": "R02/R09 preserve prior grants; no new restriction"
+    },
+    {
+      "path": "docs/AGENT-INTEGRATION.md",
+      "blob": "ee2ecabf1ba1b0cfc4cd1e7578ca706f3af28a9a",
+      "mode": "100644",
+      "provenance": "LATER_ADDED_OR_MODIFIED",
+      "rights": "R02/R09 preserve prior grants; no new restriction"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "blob": "4b1feb7b1235e9a27f2a46adafd245306a110536",
+      "mode": "100644",
+      "provenance": "LATER_ADDED_OR_MODIFIED",
+      "rights": "R02/R09 preserve prior grants; no new restriction"
+    },
+    {
+      "path": "docs/CAPABILITIES.md",
+      "blob": "6762ffe3ed914a533de243622c8e8972c192c6c4",
+      "mode": "100644",
+      "provenance": "LATER_ADDED_OR_MODIFIED",
+      "rights": "R02/R09 preserve prior grants; no new restriction"
+    },
+    {
+      "path": "docs/DEVELOPMENT.md",
+      "blob": "3a82fd1ca40bc6202040bcea063192239531c338",
+      "mode": "100644",
+      "provenance": "LATER_ADDED_OR_MODIFIED",
+      "rights": "R02/R09 preserve prior grants; no new restriction"
+    },
+    {
+      "path": "docs/ENGINEERING-ASSURANCE.md",
+      "blob": "f4cfe6c25c7d0de37e0463694de775ff5c9bdd04",
+      "mode": "100644",
+      "provenance": "LATER_ADDED_OR_MODIFIED",
+      "rights": "R02/R09 preserve prior grants; no new restriction"
+    },
+    {
+      "path": "docs/GETTING-STARTED.md",
+      "blob": "286c9129dea7c972512105e39c0c9f605a738941",
+      "mode": "100644",
+      "provenance": "LATER_ADDED_OR_MODIFIED",
+      "rights": "R02/R09 preserve prior grants; no new restriction"
+    },
+    {
+      "path": "docs/README.md",
+      "blob": "94a85ee24f3e21b23cca96068975084430e5a22f",
+      "mode": "100644",
+      "provenance": "LATER_ADDED_OR_MODIFIED",
+      "rights": "R02/R09 preserve prior grants; no new restriction"
+    },
+    {
+      "path": "docs/TECHNICAL-REFERENCE.md",
+      "blob": "11ca09cabf3a5acd8e3f75798515a05643464c4f",
+      "mode": "100644",
+      "provenance": "LATER_ADDED_OR_MODIFIED",
+      "rights": "R02/R09 preserve prior grants; no new restriction"
+    },
+    {
+      "path": "docs/VERSION-HISTORY.md",
+      "blob": "d50c6a7eeaccb6dc2a0fcc58a624f8d85154d82b",
+      "mode": "100644",
+      "provenance": "LATER_ADDED_OR_MODIFIED",
+      "rights": "R02/R09 preserve prior grants; no new restriction"
+    },
+    {
+      "path": "examples/README.md",
+      "blob": "ed6bad2bab9a5818591c7096a7338911b8175097",
+      "mode": "100644",
+      "provenance": "LATER_ADDED_OR_MODIFIED",
+      "rights": "R02/R09 preserve prior grants; no new restriction"
+    },
+    {
+      "path": "examples/check_adoption.py",
+      "blob": "b74fb73f070c0ae7ddabb3426874744a1004e4e5",
+      "mode": "100644",
+      "provenance": "LATER_ADDED_OR_MODIFIED",
+      "rights": "R02/R09 preserve prior grants; no new restriction"
+    },
+    {
+      "path": "examples/check_walkthrough.py",
+      "blob": "4c85586dbc23dd64edb0de1d7e73dd1c54528eb2",
+      "mode": "100644",
+      "provenance": "LATER_ADDED_OR_MODIFIED",
+      "rights": "R02/R09 preserve prior grants; no new restriction"
+    },
+    {
+      "path": "examples/fixtures/feature.json",
+      "blob": "9e77b81132a5ce31c52fb14d41264c72a31969a4",
+      "mode": "100644",
+      "provenance": "LATER_ADDED_OR_MODIFIED",
+      "rights": "R02/R09 preserve prior grants; no new restriction"
+    },
+    {
+      "path": "examples/fixtures/idea.json",
+      "blob": "603a94b19c8a9e788c3a765d725a95022ee71ac4",
+      "mode": "100644",
+      "provenance": "LATER_ADDED_OR_MODIFIED",
+      "rights": "R02/R09 preserve prior grants; no new restriction"
+    },
+    {
+      "path": "licensing/v0.0.2.7/PROVENISTEM-LICENSE.md",
+      "blob": "90abd0e6c64a135f42451762337a397bf27f4862",
+      "mode": "100644",
+      "provenance": "V007_EXACT",
+      "rights": "R05"
+    },
+    {
+      "path": "licensing/v0.0.2.7/PROVENISTEM-NOTICE.md",
+      "blob": "533f0f14518f2449546d34539d4ade9e6d5716d7",
+      "mode": "100644",
+      "provenance": "V007_EXACT",
+      "rights": "R08"
+    },
+    {
+      "path": "licensing/v0.0.2.7/README.md",
+      "blob": "15ca4185e34e4e7da686933d97704edcdfdf12bf",
+      "mode": "100644",
+      "provenance": "V007_EXACT",
+      "rights": "R08"
+    },
+    {
+      "path": "licensing/v0.0.2.7/baseline-pins.json",
+      "blob": "940507a86631ab8e69290fce3d9d1179bcee0894",
+      "mode": "100644",
+      "provenance": "V007_EXACT",
+      "rights": "R08"
+    },
+    {
+      "path": "licensing/v0.0.2.7/operative-scope.json",
+      "blob": "52c715287def8080a9009911f518d84be9108263",
+      "mode": "100644",
+      "provenance": "V007_EXACT",
+      "rights": "R08"
+    },
+    {
+      "path": "licensing/v0.0.2.7/scope.json",
+      "blob": "b974ae27c8310a79a25650629e91f60757b3cc58",
+      "mode": "100644",
+      "provenance": "V007_EXACT",
+      "rights": "R08"
+    },
+    {
+      "path": "licensing/v0.0.2.7/verify_operative.py",
+      "blob": "8088ca947fd0ceecc9b76198bd27b4926becf68d",
+      "mode": "100644",
+      "provenance": "V007_EXACT",
+      "rights": "R08"
+    },
+    {
+      "path": "licensing/v0.0.2.7/verify_review.py",
+      "blob": "6d41fa5ded90acf364d876d6931dfd0ef2b0bc2f",
+      "mode": "100644",
+      "provenance": "V007_EXACT",
+      "rights": "R08"
+    },
+    {
+      "path": "packages/provenistem/LIBRARY-AGENT-GUIDE.md",
+      "blob": "8cf0f4f7009ff0816405eb2f96c3635a8806959b",
+      "mode": "100644",
+      "provenance": "LATER_ADDED_OR_MODIFIED",
+      "rights": "R02/R09 preserve prior grants; no new restriction"
+    },
+    {
+      "path": "packages/provenistem/LICENSE",
+      "blob": "2fca5f35039b9b1eb3c3d193219411a9cf0765f1",
+      "mode": "100644",
+      "provenance": "MIT_BASELINE_EXACT",
+      "rights": "R02"
+    },
+    {
+      "path": "packages/provenistem/PROVENISTEM-LICENSE.md",
+      "blob": "90abd0e6c64a135f42451762337a397bf27f4862",
+      "mode": "100644",
+      "provenance": "V007_EXACT",
+      "rights": "R05"
+    },
+    {
+      "path": "packages/provenistem/PROVENISTEM-NOTICE.md",
+      "blob": "81bee270f043dcf473f02eba27b85eccdd6bf836",
+      "mode": "100644",
+      "provenance": "V007_EXACT",
+      "rights": "R08 / existing notice"
+    },
+    {
+      "path": "packages/provenistem/README.md",
+      "blob": "36dfe757318e35f9d1da8a0bf6f683177642ebf9",
+      "mode": "100644",
+      "provenance": "LATER_ADDED_OR_MODIFIED",
+      "rights": "R02/R09 preserve prior grants; no new restriction"
+    },
+    {
+      "path": "packages/provenistem/docs/ADOPTION.md",
+      "blob": "56ff23ee77f5e3d9cb5aa7fe56e072d082b9af64",
+      "mode": "100644",
+      "provenance": "LATER_ADDED_OR_MODIFIED",
+      "rights": "R02/R09 preserve prior grants; no new restriction"
+    },
+    {
+      "path": "packages/provenistem/docs/ISOLATION.md",
+      "blob": "6152cc8e1e9591c5ba65cab198502988f9edaddc",
+      "mode": "100644",
+      "provenance": "MIT_BASELINE_EXACT",
+      "rights": "R02"
+    },
+    {
+      "path": "packages/provenistem/docs/LIFECYCLE.md",
+      "blob": "e3a35fe1f43fe6167892cc341813d6e1c7aba7bc",
+      "mode": "100644",
+      "provenance": "MIT_BASELINE_EXACT",
+      "rights": "R02"
+    },
+    {
+      "path": "packages/provenistem/docs/ONE-WAY-BOUNDARY.md",
+      "blob": "463911417c25411877ff7646da49a2c09bfa086e",
+      "mode": "100644",
+      "provenance": "MIT_BASELINE_EXACT",
+      "rights": "R02"
+    },
+    {
+      "path": "packages/provenistem/docs/PORTABILITY-AND-MODULE-CONTRACT.json",
+      "blob": "535a1b3308ecebe3b441de7eb5c40769ddcae24f",
+      "mode": "100644",
+      "provenance": "MIT_BASELINE_EXACT",
+      "rights": "R02"
+    },
+    {
+      "path": "packages/provenistem/docs/PORTABILITY-AND-MODULE-CONTRACT.md",
+      "blob": "15d2f3bb4881ac33f667cdbdb2e82b262f31a564",
+      "mode": "100644",
+      "provenance": "MIT_BASELINE_EXACT",
+      "rights": "R07 / preserved prior rights"
+    },
+    {
+      "path": "packages/provenistem/docs/PRODUCT-SCOPE-LOCK.md",
+      "blob": "c56489a9474e31f097ca5adfcac9cf53059a9d38",
+      "mode": "100644",
+      "provenance": "MIT_BASELINE_EXACT",
+      "rights": "R02"
+    },
+    {
+      "path": "packages/provenistem/docs/PROVENANCE.md",
+      "blob": "3a29419d40dc0203bc249da3156bf2b87f524c3f",
+      "mode": "100644",
+      "provenance": "MIT_BASELINE_EXACT",
+      "rights": "R02"
+    },
+    {
+      "path": "packages/provenistem/features/INDEX.md",
+      "blob": "44d5387969b7c73996d2eb92b63bcbf8a1e5a80d",
+      "mode": "100644",
+      "provenance": "MIT_BASELINE_EXACT",
+      "rights": "R02"
+    },
+    {
+      "path": "packages/provenistem/features/README.md",
+      "blob": "8d755b25537f5e4bb3f5343398cfe280359aacc1",
+      "mode": "100644",
+      "provenance": "MIT_BASELINE_EXACT",
+      "rights": "R02"
+    },
+    {
+      "path": "packages/provenistem/features/records/.gitkeep",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "provenance": "MIT_BASELINE_EXACT",
+      "rights": "R02"
+    },
+    {
+      "path": "packages/provenistem/features/schema/v1/feature.schema.json",
+      "blob": "7c296670856fe1f90787bb7e86093098fd8e635a",
+      "mode": "100644",
+      "provenance": "MIT_BASELINE_EXACT",
+      "rights": "R02"
+    },
+    {
+      "path": "packages/provenistem/ideas/INDEX.md",
+      "blob": "7a03ca82e3f3e263a120e70466b468962cd1c162",
+      "mode": "100644",
+      "provenance": "MIT_BASELINE_EXACT",
+      "rights": "R02"
+    },
+    {
+      "path": "packages/provenistem/ideas/README.md",
+      "blob": "a95e1a3e4c5b5a94fdc7d2d9465baeafdadf7e77",
+      "mode": "100644",
+      "provenance": "MIT_BASELINE_EXACT",
+      "rights": "R02"
+    },
+    {
+      "path": "packages/provenistem/ideas/records/.gitkeep",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "provenance": "MIT_BASELINE_EXACT",
+      "rights": "R02"
+    },
+    {
+      "path": "packages/provenistem/ideas/schema/v1/idea.schema.json",
+      "blob": "bbc4cb327a570632f65d0242bde3134aff210688",
+      "mode": "100644",
+      "provenance": "MIT_BASELINE_EXACT",
+      "rights": "R02"
+    },
+    {
+      "path": "packages/provenistem/templates/feature.example.json",
+      "blob": "ebd8e968acd10e68503e2a3fb1e2d0bf89625e51",
+      "mode": "100644",
+      "provenance": "MIT_BASELINE_EXACT",
+      "rights": "R02"
+    },
+    {
+      "path": "packages/provenistem/templates/idea.example.json",
+      "blob": "7bf5fca7557a705d7ce8f2c55149d1c64c5200d5",
+      "mode": "100644",
+      "provenance": "MIT_BASELINE_EXACT",
+      "rights": "R02"
+    },
+    {
+      "path": "packages/provenistem/tests/test_adopter_profiles.py",
+      "blob": "ca58966b24cde9add4ebd4e4a3052d1a7c3a048d",
+      "mode": "100644",
+      "provenance": "LATER_ADDED_OR_MODIFIED",
+      "rights": "R02/R09 preserve prior grants; no new restriction"
+    },
+    {
+      "path": "packages/provenistem/tests/test_hardening.py",
+      "blob": "9c0d129b5724fdd3647f02c7975ea8cae51de67f",
+      "mode": "100644",
+      "provenance": "LATER_ADDED_OR_MODIFIED",
+      "rights": "R02/R09 preserve prior grants; no new restriction"
+    },
+    {
+      "path": "packages/provenistem/tests/test_library.py",
+      "blob": "4b3017c8be266b21e11b74f143080c2d23808ed2",
+      "mode": "100644",
+      "provenance": "LATER_ADDED_OR_MODIFIED",
+      "rights": "R02/R09 preserve prior grants; no new restriction"
+    },
+    {
+      "path": "packages/provenistem/tests/test_modularity_contract.py",
+      "blob": "a68799a752aa6bb63e75b13a10368516bb18365b",
+      "mode": "100644",
+      "provenance": "MIT_BASELINE_EXACT",
+      "rights": "R02"
+    },
+    {
+      "path": "packages/provenistem/tests/test_one_way_boundary.py",
+      "blob": "fff02a48296f108d0ca8a2259575c9ca42938ac2",
+      "mode": "100644",
+      "provenance": "V007_EXACT",
+      "rights": "R02/R09 preserve prior grants; no new restriction"
+    },
+    {
+      "path": "packages/provenistem/tests/test_unicode_index_integrity.py",
+      "blob": "c1687995db3d379be08330b48f3ded1e64b93735",
+      "mode": "100644",
+      "provenance": "MIT_BASELINE_EXACT",
+      "rights": "R02"
+    },
+    {
+      "path": "packages/provenistem/tests/test_v002_six_team_repairs.py",
+      "blob": "0df92652ae98f7d592947b4f657670fb209e59a3",
+      "mode": "100644",
+      "provenance": "MIT_BASELINE_EXACT",
+      "rights": "R02"
+    },
+    {
+      "path": "packages/provenistem/tools/adopter.py",
+      "blob": "bb30068725c14a4e7f8f176808af54312fe1747e",
+      "mode": "100644",
+      "provenance": "V007_EXACT",
+      "rights": "R02/R09 preserve prior grants; no new restriction"
+    },
+    {
+      "path": "packages/provenistem/tools/library.py",
+      "blob": "045d6b5957f8fbb2a15e08d8aac8882ef1800af6",
+      "mode": "100644",
+      "provenance": "LATER_ADDED_OR_MODIFIED",
+      "rights": "R02/R09 preserve prior grants; no new restriction"
+    },
+    {
+      "path": "packages/provenistem/tools/license_guard.py",
+      "blob": "7aff9c547bc2a8c529346a5ada90b538ba9480cb",
+      "mode": "100644",
+      "provenance": "V007_EXACT",
+      "rights": "R01-existing"
+    }
+  ],
+  "new_paths": [
+    {
+      "path": "MIT-LICENSE.md",
+      "rights": "R02 exact preserved MIT"
+    },
+    {
+      "path": "PROVENISTEM-NOTICE.md",
+      "rights": "R09 review-only new material; no additional grant"
+    },
+    {
+      "path": "packages/provenistem/MIT-LICENSE.md",
+      "rights": "R02 exact preserved MIT"
+    },
+    {
+      "path": "licensing/v0.0.2.21/RIGHTS-INVENTORY.md",
+      "rights": "R09 review-only new material; no additional grant"
+    },
+    {
+      "path": "licensing/v0.0.2.21/RIGHTS-SCHEDULE.json",
+      "rights": "R09 review-only new material; no additional grant"
+    },
+    {
+      "path": "licensing/v0.0.2.21/INSTALLATION-PERMISSION-REVIEW.md",
+      "rights": "R09 review-only new material; no additional grant"
+    },
+    {
+      "path": "licensing/v0.0.2.21/BASELINE-PRESERVATION.json",
+      "rights": "R09 review-only new material; no additional grant"
+    }
+  ],
+  "regressions": {
+    "package": 258,
+    "lifecycle": 11,
+    "previous_snapshot_count": 21,
+    "profiles_before": [
+      23,
+      26,
+      33
+    ],
+    "profiles_review": [
+      24,
+      27,
+      34
+    ]
+  },
+  "previous_portable_notice": {
+    "blob": "81bee270f043dcf473f02eba27b85eccdd6bf836",
+    "sha256": "65fb104fc08c63534e4366ceadca61fe79aa7b9ba3ecfc787ba8b4ffb4013255",
+    "text": "# Provenistem — license scope and supplemental installation permission\n\nThis policy is prepared for owner-approved integration. It applies to an officially owner-authorized distribution of the exact revision, not to an unapproved review branch. Neither a passing test nor publication of a review candidate is release authorization.\n\n## Exact scope\n\nThe [MIT license](LICENSE) and its copyright and permission notices remain applicable to all previously MIT-licensed material. The accepted MIT baseline is `4b57d194e8f79351dd41a548e7c0a574c97ecb94`. All current package files and new changes in this checkpoint remain MIT-licensed to the extent of rights held, **except the specifically scheduled new module below and the standard license text itself**. No previously published MIT expression is newly restricted. The six shared engineering laws remain MIT. The standard license text retains its own upstream permission.\n\nFor original licensable expression in the following new module only, the licensor offers [PolyForm Strict License 1.0.0](PROVENISTEM-LICENSE.md) in an owner-authorized distribution, to the extent of rights actually held:\n\n| Scheduled path (package-relative) | Origin commit | Git blob | SHA-256 |\n| --- | --- | --- | --- |\n| `tools/license_guard.py` | `bae5899a180ae52e05c896d758d01967e0d28a87` | `7aff9c547bc2a8c529346a5ada90b538ba9480cb` | `50b0d06b0ec8e6e92e85e6d9ed256d9ffdd599b3fdf8ab2962585ad7fa4b80bf` |\n\nThe module was newly authored for this checkpoint and not imported from the MIT baseline. Its original protectable expression is the only scheduled restrictive addition. No claim is made to unprotectable expression, third-party material, or exclusive copyright in AI output. An edition without the optional tools does not contain this module. Future additions or edits to the scheduled module require an updated exact rights schedule, notice pins and explicit owner approval; no other file becomes restricted by proximity. Preserve the MIT notice even when distributing both kinds of material. Nothing in these terms limits previously granted MIT rights, fair use or other rights under applicable law.\n\n## Supplemental unchanged installation permission\n\nFor purposes permitted by PolyForm Strict 1.0.0, the licensor additionally permits recipients to copy and retain the unchanged restricted module as part of the officially owner-authorized, revision-pinned Provenistem package in a dedicated Provenistem branch of a repository they control, whether private or public; operate it there; retain backups and archival copies for the same purpose; and replace it with another unchanged officially authorized revision. Preserve the applicable license and notice files and prior and third-party notices. Public hosting includes the viewing and forking permissions required by applicable hosting terms. Subsequent use remains subject to applicable licenses and law. This permission grants no general redistribution, modification, resale, sublicensing or commercial-use rights beyond rights independently granted by other applicable licenses or law. It does not restrict MIT-covered files.\n\nNormal use includes creating, editing, exporting and retaining adopter-owned ideas, features, decisions, evidence references and generated indexes, and host-owned documentation and independently authored adapters. These records and outputs are not automatically covered by the restricted module's license. Owner reuse across projects depends on rights actually held or separately obtained. Nothing here permits overwriting host files or licenses, installation without host-owner authority, or trademark use.\n\n## Distribution and exclusions\n\nKeep LICENSE, PROVENISTEM-LICENSE.md and PROVENISTEM-NOTICE.md together for all package profiles. Use a reviewed, owner-authorized revision and its matching planner; a digest comparison is not source authentication, permission enforcement or release authority. Existing installations retain their own license and records and require explicit reviewed upgrades. Third-party dependencies, external repositories and companion tools (including VIB, Veraphify and Lydite), adopter-owned data, artwork, fonts and marks are excluded from the restricted scope. Commercial legal, patent and trademark clearance remain separate. No commercial launch or stable release is asserted.\n"
+  },
+  "finalization": {
+    "frozen_candidate": "75c2ab8184c80a7dd52ec2bcf8d0ea50f57a645e",
+    "frozen_tree": "f18f5bb714fb61acd8c40456d32d3cfd60ef04d4",
+    "owner_declaration": "https://github.com/vixttha/Provenistem/issues/61#issuecomment-7314301223",
+    "previous_review_notice": {
+      "blob": "05b354c33f507211f92cd8c6507ffd5a34df90d8",
+      "sha256": "6bc4a3f8903ed8fc83a444f1f9a498f1faeaa3cd56e06eac443a3bfd218d9b07",
+      "text": "# Provenistem — License Scope and Supplemental Installation Permission\n\n**Specification:** PROV-LIC-021 Revision 1  \n**Status:** PROPOSED — NOT OPERATIVE  \n**Authority:** Subject to explicit rights-holder approval, exact scope acceptance and authorized distribution.\n\n## 1. License scope\n\nProvenistem proposes PolyForm Strict License 1.0.0 as its prospective primary licensing model for original, protectable expression expressly identified in an approved rights schedule, to the extent that the licensor holds or is authorized to grant the applicable rights. The standard PolyForm Strict text remains unmodified. The root LICENSE in this review candidate is a proposed primary license, not an activation of new terms.\n\nThe rights schedule must identify covered paths, reviewed revisions, covered portions, exclusions and integrity bindings. No file, contribution or repository becomes subject to a new restrictive grant solely by proximity. Previously granted MIT permissions remain unaffected. Applicable MIT copyright and permission notices are preserved in MIT-LICENSE.md. Previously licensed expression incorporated into later versions retains its applicable prior permissions.\n\nThe accepted MIT baseline is 4b57d194e8f79351dd41a548e7c0a574c97ecb94; the preserved .20 production baseline is 5a34c56647466a446c5eda7efed8a97fecf262c3. The existing scheduled module tools/license_guard.py (package-relative; packages/provenistem/tools/license_guard.py in source), origin bae5899a180ae52e05c896d758d01967e0d28a87, blob 7aff9c547bc2a8c529346a5ada90b538ba9480cb, SHA-256 50b0d06b0ec8e6e92e85e6d9ed256d9ffdd599b3fdf8ab2962585ad7fa4b80bf, retains its previous scope and unchanged-installation permission under the .20 notice. The Basic profile contains no license_guard module. No prior grant is displaced by this review.\n\nThe only additional prospective scope candidates (package-relative) are tools/adopter.py, tests/test_adopter_profiles.py, README.md and docs/ADOPTION.md, solely for new original protectable .21 expression to the extent of actual rights held. All previous expression in these files retains applicable prior rights. No additional portion is approved or operative. The final exact rights schedule and wording require separate rights-holder acceptance. Other new material is outside the proposed restrictive schedule and requires a rights disposition before distribution.\n\n### Preserved prior permission (RS-001 only; historical .20 terms)\n\nThe following existing permission is reproduced for continuity, not newly granted for .21. The complete prior notice is preserved in the .20 source at commit 5a34c56647466a446c5eda7efed8a97fecf262c3, path packages/provenistem/PROVENISTEM-NOTICE.md, blob 81bee270f043dcf473f02eba27b85eccdd6bf836.\n\nFor purposes permitted by PolyForm Strict 1.0.0, the licensor additionally permits recipients to copy and retain the unchanged restricted module as part of the officially owner-authorized, revision-pinned Provenistem package in a dedicated Provenistem branch of a repository they control, whether private or public; operate it there; retain backups and archival copies for the same purpose; and replace it with another unchanged officially authorized revision. Preserve the applicable license and notice files and prior and third-party notices. Public hosting includes the viewing and forking permissions required by applicable hosting terms. Subsequent use remains subject to applicable licenses and law. This permission grants no general redistribution, modification, resale, sublicensing or commercial-use rights beyond rights independently granted by other applicable licenses or law. It does not restrict MIT-covered files.\n\n## 2. Supplemental unchanged installation permission\n\nFor purposes permitted under PolyForm Strict License 1.0.0, the licensor proposes to additionally permit recipients to reproduce and retain an unchanged, officially authorized, revision-pinned Provenistem package in a dedicated Provenistem branch of a repository they control, whether private or public.\n\nThis proposed supplemental permission covers installation and normal operation of an authorized unchanged package; retention of necessary working, backup and archival copies for permitted purposes; replacement with another unchanged officially authorized revision; and public repository hosting, including viewing and forking permissions required by the applicable hosting platform's terms.\n\nRecipients must preserve applicable license files, scope notices, prior notices and required third-party attributions. This permission does not provide general redistribution, modification, resale, sublicensing or commercial-use rights beyond those independently granted by another applicable license, separate written permission or applicable law. Nothing in this supplemental permission restricts previously granted MIT rights.\n\n## 3. Adopter-owned material\n\nAn adopter's independently authored Ideas, Features, contextual dossiers, assessments, proposals, project records, documentation and integrations are not automatically covered by Provenistem's restrictive licensing terms merely because they are stored with or processed by Provenistem.\n\nNormal operation may include creating, editing, validating, organizing, exporting and retaining such material, including generated indexes and reports, subject to independently applicable rights. This notice does not claim ownership of adopter data, projects or independently authored expression.\n\nNo permission is granted to overwrite unrelated host files, replace host-owned licensing notices, install without the repository owner's authority or disclose private project material.\n\n## 4. Existing installations and historical rights\n\nPreviously authorized installations retain their applicable licensing terms and historical permissions. Upgrades require explicit adopter approval, selection of an authorized source revision, review of applicable legal inventory and preservation of host-owned material.\n\nAn upstream package-owned historical MIT notice may be relocated into the preserved MIT-LICENSE.md only through an expressly reviewed migration that retains its exact bytes and legal effect. No automatic relicensing, installation or upgrade authority is granted.\n\n## 5. Commercial use and owner reuse\n\nCommercial use outside existing permissions requires separate authorization from the relevant rights holder. Applicable permitted purposes, exceptions and protections under PolyForm Strict License 1.0.0 remain unaffected.\n\nNothing in these terms restricts a rights holder's lawful reuse of their own material across projects to the extent of rights actually held or separately obtained. No pricing structure, licensing service, trial period, trademark permission or general commercial clearance is established.\n\n## 6. Exclusions\n\nThe proposed restrictive grant excludes prior MIT rights; third-party material governed by separate terms; unrelated branches and companion products; adopter-owned records and independent works; shared engineering material with preserved prior permissions (including the six engineering laws); ideas, methods, procedures and other unprotectable material; AI-generated expression for which copyright protection or ownership has not been established; and trademarks, branding assets or artwork unless separately scheduled under established rights.\n\nThe standard PolyForm text retains its upstream reproduction permission. Nothing limits fair use, statutory rights or independently valid permissions. Upstream CI and audit material is outside the proposed restrictive portable scope. No exclusive ownership or patent clearance is asserted.\n\n## 7. Distribution integrity\n\nEvery supported portable distribution must include LICENSE, MIT-LICENSE.md, PROVENISTEM-LICENSE.md and PROVENISTEM-NOTICE.md. Use the matching revision's reviewed inventory and verification tools. Digest checks establish technical consistency with expected bytes, not copyright ownership, legal authorization, independent source authentication or entitlement to distribute.\n\nNo mandatory licensing server, activation mechanism, account registration, telemetry or network dependency is required.\n\n## 8. Approval boundary\n\nThis proposed notice is not a new license grant. It becomes eligible for operative publication only after explicit rights-holder confirmation, approval of exact covered expression and legal wording, qualification of the exact engineering candidate and separate authorization of distribution. A passing test, pull request, merge candidate or historical receipt does not independently grant licensing or distribution authority. Synthetic copy and upgrade checks are test fixtures only.\n"
+    },
+    "previous_review_schedule": {
+      "schema": "provenistem/rights-review/v1",
+      "spec": "PROV-LIC-021 Revision 1",
+      "status": "NON_OPERATIVE_REVIEW_ONLY",
+      "baseline": "5a34c56647466a446c5eda7efed8a97fecf262c3",
+      "review_source": "Exact per-path reviewed blobs in this schedule (self-reference avoided)",
+      "authority": "Prior grant retained; no new grant; exact rights-holder confirmation and operative wording pending",
+      "entries": [
+        {
+          "id": "RS-001",
+          "path": "packages/provenistem/tools/license_guard.py",
+          "baseline_blob": "7aff9c547bc2a8c529346a5ada90b538ba9480cb",
+          "reviewed_blob": "7aff9c547bc2a8c529346a5ada90b538ba9480cb",
+          "sha256": "50b0d06b0ec8e6e92e85e6d9ed256d9ffdd599b3fdf8ab2962585ad7fa4b80bf",
+          "provenance": "bae5899a180ae52e05c896d758d01967e0d28a87; existing .7 schedule",
+          "rights_class": "R01-existing",
+          "prior_grants": "Previously scheduled Strict scope and supplemental permission; rights actually held only",
+          "covered_portions": "Existing original protectable expression only, as previously scheduled",
+          "exclusions": "Prior grants, third-party and shared material, unprotectable expression, unconfirmed rights",
+          "confirmation_status": "existing_scope_preserved"
+        },
+        {
+          "id": "RS-002",
+          "path": "packages/provenistem/tools/adopter.py",
+          "baseline_blob": "bb30068725c14a4e7f8f176808af54312fe1747e",
+          "reviewed_blob": "8307516509266bf3421de0363dff040792fb261b",
+          "sha256": "97d01ab66480463b5488dbe801408681019dceeda20f72026f6d7da4d20c3a5e",
+          "provenance": "Exact baseline blob and reviewed blob; corrected only legal digest and preserved historical Graphify anchor. Review-only delta; no new grant.",
+          "rights_class": "R03/R09-pending",
+          "prior_grants": "All previous applicable MIT grants",
+          "covered_portions": "NONE newly operative; candidate-only delta, rights and exact protectable portions pending",
+          "exclusions": "Prior grants, third-party and shared material, unprotectable expression, unconfirmed rights",
+          "confirmation_status": "pending"
+        },
+        {
+          "id": "RS-003",
+          "path": "packages/provenistem/tests/test_adopter_profiles.py",
+          "baseline_blob": "ca58966b24cde9add4ebd4e4a3052d1a7c3a048d",
+          "reviewed_blob": "4016aa22bc52c16efccdfdf9f735806f459acd11",
+          "sha256": "5b51dc9c8f5b21114512447a57ac2d88deb90ce6c197d25af5a08356b293d783",
+          "provenance": "Exact baseline and reviewed blobs; CR-021-004 revision-specific documentation correction and regression. Only new protectable expression may be considered after explicit rights confirmation.",
+          "rights_class": "R03/R09-pending",
+          "prior_grants": "All previous applicable MIT grants",
+          "covered_portions": "NONE newly operative; candidate-only delta, rights and exact protectable portions pending",
+          "exclusions": "Prior grants, third-party and shared material, unprotectable expression, unconfirmed rights",
+          "confirmation_status": "pending"
+        },
+        {
+          "id": "RS-004",
+          "path": "packages/provenistem/README.md",
+          "baseline_blob": "36dfe757318e35f9d1da8a0bf6f683177642ebf9",
+          "reviewed_blob": "fad5473d84b391bedfe4396b37a8568f366f5100",
+          "sha256": "14bba5d7aa39fe382bfb3a2547bd80508e425c538a27a4811a72c34408b6847a",
+          "provenance": "Exact baseline and reviewed blobs; CR-021-004 revision-specific documentation correction and regression. Only new protectable expression may be considered after explicit rights confirmation.",
+          "rights_class": "R03/R09-pending",
+          "prior_grants": "All previous applicable MIT grants",
+          "covered_portions": "NONE newly operative; candidate-only delta, rights and exact protectable portions pending",
+          "exclusions": "Prior grants, third-party and shared material, unprotectable expression, unconfirmed rights",
+          "confirmation_status": "pending"
+        },
+        {
+          "id": "RS-005",
+          "path": "packages/provenistem/docs/ADOPTION.md",
+          "baseline_blob": "56ff23ee77f5e3d9cb5aa7fe56e072d082b9af64",
+          "reviewed_blob": "d389f452588cea864db0f0bfbc0a21c563c0e3c6",
+          "sha256": "b137ae98e5a0dd099914b507f0325441e4d770d14330f8ffdf2663222462272e",
+          "provenance": "Exact baseline and reviewed blobs; CR-021-004 revision-specific documentation correction and regression. Only new protectable expression may be considered after explicit rights confirmation.",
+          "rights_class": "R03/R09-pending",
+          "prior_grants": "All previous applicable MIT grants",
+          "covered_portions": "NONE newly operative; candidate-only delta, rights and exact protectable portions pending",
+          "exclusions": "Prior grants, third-party and shared material, unprotectable expression, unconfirmed rights",
+          "confirmation_status": "pending"
+        }
+      ],
+      "legal_notice": {
+        "blob": "05b354c33f507211f92cd8c6507ffd5a34df90d8",
+        "sha256": "6bc4a3f8903ed8fc83a444f1f9a498f1faeaa3cd56e06eac443a3bfd218d9b07"
+      },
+      "owner_declaration": "https://github.com/vixttha/Provenistem/issues/8#issuecomment-7228966383 (historical bounded declaration, not renewed title attestation)"
+    },
+    "previous_review_policy": {
+      "schema": "provenistem/ci-lifecycle/v1",
+      "historical_commit": "ce5f2d77c3f553d702718e27de82cd9e3ea3a178",
+      "historical_tree": "b3631b8cade61a802d0c0d8c9180b141e5a07c11",
+      "historical_directory": {
+        "path": "licensing/v0.0.2.7",
+        "tree": "cc6f098144ccc4b6d9bc4279c9b0170656202f94"
+      },
+      "protected_files": {
+        "LICENSE": {
+          "blob": "90abd0e6c64a135f42451762337a397bf27f4862",
+          "sha256": "9eb48619fbc193ab7bb327b090cfcc703000265b83e670f81f231d0b1c43c56e"
+        },
+        "MIT-LICENSE.md": {
+          "blob": "2fca5f35039b9b1eb3c3d193219411a9cf0765f1",
+          "sha256": "c12fd1b8185dd55dc131bce9529719650d928b3b2d92016d721ff8258e083c93"
+        },
+        "PROVENISTEM-NOTICE.md": {
+          "blob": "05b354c33f507211f92cd8c6507ffd5a34df90d8",
+          "sha256": "6bc4a3f8903ed8fc83a444f1f9a498f1faeaa3cd56e06eac443a3bfd218d9b07"
+        },
+        "packages/provenistem/LICENSE": {
+          "blob": "90abd0e6c64a135f42451762337a397bf27f4862",
+          "sha256": "9eb48619fbc193ab7bb327b090cfcc703000265b83e670f81f231d0b1c43c56e"
+        },
+        "packages/provenistem/MIT-LICENSE.md": {
+          "blob": "2fca5f35039b9b1eb3c3d193219411a9cf0765f1",
+          "sha256": "c12fd1b8185dd55dc131bce9529719650d928b3b2d92016d721ff8258e083c93"
+        },
+        "packages/provenistem/PROVENISTEM-LICENSE.md": {
+          "blob": "90abd0e6c64a135f42451762337a397bf27f4862",
+          "sha256": "9eb48619fbc193ab7bb327b090cfcc703000265b83e670f81f231d0b1c43c56e"
+        },
+        "packages/provenistem/PROVENISTEM-NOTICE.md": {
+          "blob": "05b354c33f507211f92cd8c6507ffd5a34df90d8",
+          "sha256": "6bc4a3f8903ed8fc83a444f1f9a498f1faeaa3cd56e06eac443a3bfd218d9b07"
+        },
+        "packages/provenistem/tools/license_guard.py": {
+          "blob": "7aff9c547bc2a8c529346a5ada90b538ba9480cb",
+          "sha256": "50b0d06b0ec8e6e92e85e6d9ed256d9ffdd599b3fdf8ab2962585ad7fa4b80bf"
+        }
+      },
+      "authority": "technical integrity only; no licensing, integration, distribution or release authority",
+      "review_directory": {
+        "path": "licensing/v0.0.2.21",
+        "tree": "e1106ed40bb0cc2dd2923c11120b45b718292360"
+      },
+      "review_status": "NON_OPERATIVE_REVIEW_ONLY"
+    },
+    "disposition": "MIT terms in MIT-LICENSE.md for new protectable material outside RS-003–005 and existing RS-001 scope, only to extent rights actually held; prior/third-party terms preserved; unprotectable material not claimed; unresolved rights excluded from authorized distribution."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "IDEA-000001",
+  "title": "Offline catalog review",
+  "summary": "Explore offline review of project ideas.",
+  "kind": "process",
+  "origin": {
+    "created_by": "human",
+    "source": "Synthetic README discussion; no actual host"
+  },
+  "lifecycle_status": "captured",
+  "implementation_status": "not_planned",
+  "testing": {
+    "status": "untested"
+  },
+  "importance": "unknown",
+  "complexity": "unknown",
+  "categories": [
+    "workflow"
+  ],
+  "benefits": [
+    "Review without a hosted service"
+  ],
+  "risks": [
+    "Local copies can become stale"
+  ],
+  "related_ideas": [],
+  "evidence": []
+}

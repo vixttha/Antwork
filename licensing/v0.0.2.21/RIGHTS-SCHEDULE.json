@@ -1,0 +1,83 @@
+{
+  "schema": "provenistem/rights-review/v1",
+  "spec": "PROV-LIC-021 Revision 1",
+  "status": "RIGHTS_HOLDER_APPROVED_TERMS_DISTRIBUTION_AUTHORIZATION_REQUIRED",
+  "baseline": "5a34c56647466a446c5eda7efed8a97fecf262c3",
+  "review_source": "Frozen engineering review 75c2ab8184c80a7dd52ec2bcf8d0ea50f57a645e; final per-path blob and digest bindings below (self-reference avoided)",
+  "authority": "Owner declaration 2026-12-01; rights actually held or authorized only; final terms for separately authorized exact distributions; no merge or distribution authorization",
+  "entries": [
+    {
+      "id": "RS-001",
+      "path": "packages/provenistem/tools/license_guard.py",
+      "baseline_blob": "7aff9c547bc2a8c529346a5ada90b538ba9480cb",
+      "reviewed_blob": "7aff9c547bc2a8c529346a5ada90b538ba9480cb",
+      "sha256": "50b0d06b0ec8e6e92e85e6d9ed256d9ffdd599b3fdf8ab2962585ad7fa4b80bf",
+      "provenance": "bae5899a180ae52e05c896d758d01967e0d28a87; existing .7 schedule",
+      "rights_class": "R01-existing",
+      "prior_grants": "Previously scheduled Strict scope and supplemental permission; rights actually held only",
+      "covered_portions": "Existing original protectable expression only, as previously scheduled",
+      "exclusions": "Prior grants, third-party and shared material, unprotectable expression, unconfirmed rights",
+      "confirmation_status": "existing_scope_preserved"
+    },
+    {
+      "id": "RS-002",
+      "path": "packages/provenistem/tools/adopter.py",
+      "baseline_blob": "bb30068725c14a4e7f8f176808af54312fe1747e",
+      "reviewed_blob": "537da33695df703045869707466cf84630df4532",
+      "sha256": "e6944c8985295b0b9a620701e2f25cf5070dccf415b7d8e66e717b2014280621",
+      "provenance": "Inventory and digest constants; final notice digest updated only.",
+      "rights_class": "R02/R03 MIT treatment; functional constants not exclusively claimed",
+      "prior_grants": "All previous applicable MIT grants",
+      "covered_portions": "NONE newly restrictive; prior MIT preserved and any eligible new expression MIT",
+      "exclusions": "Prior grants, third-party and shared material, unprotectable expression, unconfirmed rights",
+      "confirmation_status": "excluded_from_new_restrictive_scope"
+    },
+    {
+      "id": "RS-003",
+      "path": "packages/provenistem/tests/test_adopter_profiles.py",
+      "baseline_blob": "ca58966b24cde9add4ebd4e4a3052d1a7c3a048d",
+      "reviewed_blob": "cab5906c4346323f55985df0197ca699637575bd",
+      "sha256": "fa99f6637655a39c81e4f3a0db6727b3ccf3ba6be710ef73cf2264ee94f0fa8c",
+      "provenance": "Frozen 75c2ab8184c80a7dd52ec2bcf8d0ea50f57a645e blob 4016aa22bc52c16efccdfdf9f735806f459acd11 plus bounded licensing wording finalization. No independent human-authorship or title determination.",
+      "rights_class": "R03 mixed; conditional rights-holder-approved new protectable expression only",
+      "prior_grants": "All previous applicable MIT grants",
+      "covered_portions": "Final revision lines 137–153, 787–845 (new documentation assertions and seven new regression methods only). Only original protectable additions relative to .20 within actual rights held; not entire lines/files, prior expression, functional constants, necessary instructions, routine assertions or unresolved rights.",
+      "exclusions": "Prior grants, third-party and shared material, unprotectable expression, unconfirmed rights",
+      "confirmation_status": "owner_approved_bounded_scope_not_independent_title_certification"
+    },
+    {
+      "id": "RS-004",
+      "path": "packages/provenistem/README.md",
+      "baseline_blob": "36dfe757318e35f9d1da8a0bf6f683177642ebf9",
+      "reviewed_blob": "ce1e9bc779981d34c0d3a77235d32bca365c1852",
+      "sha256": "5405a47cbb2c1c10e4ff443cc5e4d7fc7d75706fe3fd5a357a460dfcb7db0063",
+      "provenance": "Frozen 75c2ab8184c80a7dd52ec2bcf8d0ea50f57a645e blob fad5473d84b391bedfe4396b37a8568f366f5100 plus bounded licensing wording finalization. No independent human-authorship or title determination.",
+      "rights_class": "R03 mixed; conditional rights-holder-approved new protectable expression only",
+      "prior_grants": "All previous applicable MIT grants",
+      "covered_portions": "Final revision lines 20–22, 100 (new revision-specific adoption and licensing prose only). Only original protectable additions relative to .20 within actual rights held; not entire lines/files, prior expression, functional constants, necessary instructions, routine assertions or unresolved rights.",
+      "exclusions": "Prior grants, third-party and shared material, unprotectable expression, unconfirmed rights",
+      "confirmation_status": "owner_approved_bounded_scope_not_independent_title_certification"
+    },
+    {
+      "id": "RS-005",
+      "path": "packages/provenistem/docs/ADOPTION.md",
+      "baseline_blob": "56ff23ee77f5e3d9cb5aa7fe56e072d082b9af64",
+      "reviewed_blob": "f777cd350f18c543031f64f847da4732640b6a46",
+      "sha256": "9c2c19548e92668c12761ec38db05848f5a274cc5386780d5393ac7fcae136bc",
+      "provenance": "Frozen 75c2ab8184c80a7dd52ec2bcf8d0ea50f57a645e blob d389f452588cea864db0f0bfbc0a21c563c0e3c6 plus bounded licensing wording finalization. No independent human-authorship or title determination.",
+      "rights_class": "R03 mixed; conditional rights-holder-approved new protectable expression only",
+      "prior_grants": "All previous applicable MIT grants",
+      "covered_portions": "Final revision lines 6–8, 11, 25, 27, 37, 41, 51 (new adoption and licensing prose only). Only original protectable additions relative to .20 within actual rights held; not entire lines/files, prior expression, functional constants, necessary instructions, routine assertions or unresolved rights.",
+      "exclusions": "Prior grants, third-party and shared material, unprotectable expression, unconfirmed rights",
+      "confirmation_status": "owner_approved_bounded_scope_not_independent_title_certification"
+    }
+  ],
+  "legal_notice": {
+    "blob": "d0f667308b6753732d2ca1a465cd3cde548ec107",
+    "sha256": "c4df793c4b4f6f808c931f0d8c9f8d39fa00aafaeb6a337b3ebab07fa51e68af"
+  },
+  "owner_declaration": "https://github.com/vixttha/Provenistem/issues/61#issuecomment-7314301223",
+  "prior_owner_declaration": "https://github.com/vixttha/Provenistem/issues/8#issuecomment-7228966383",
+  "other_new_material": "MIT terms in MIT-LICENSE.md for new protectable material outside RS-003–005 and existing RS-001 scope, only to extent rights actually held; prior/third-party terms preserved; unprotectable material not claimed; unresolved rights excluded from authorized distribution.",
+  "exclusions": "Historical MIT, third-party terms, functional constants, ideas/methods, routine assertions, necessary instructions, shared laws, adopter-owned records, AI-generated expression without established protection and unresolved rights."
+}

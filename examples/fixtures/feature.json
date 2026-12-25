@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000001",
+  "title": "Offline review checklist",
+  "summary": "Propose an offline checklist for catalog readers.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000001"
+  ],
+  "acceptance_criteria": [
+    "Describe a check for reviewing an offline catalog"
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

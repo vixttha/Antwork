@@ -1,0 +1,253 @@
+{
+  "title": "Provenistem Unicode and decimal reconciliation preview",
+  "features": [
+    {
+      "id": "unicode-index-integrity",
+      "label": "Reject malformed Unicode before either index write",
+      "implemented_in": [
+        {
+          "path": "packages/provenistem/tools/library.py",
+          "anchor": "def valid_unicode(value):"
+        },
+        {
+          "path": "packages/provenistem/tools/library.py",
+          "anchor": "def read_records(root, section, schema, budget=None):"
+        },
+        {
+          "path": "packages/provenistem/tools/library.py",
+          "anchor": "def run(root, action):"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "packages/provenistem/tests/test_unicode_index_integrity.py",
+          "anchor": "def test_unpaired_title_surrogates_preserve_both_indexes(self):"
+        },
+        {
+          "path": "packages/provenistem/tests/test_unicode_index_integrity.py",
+          "anchor": "def test_nested_values_and_keys_are_rejected_safely(self):"
+        },
+        {
+          "path": "packages/provenistem/tests/test_unicode_index_integrity.py",
+          "anchor": "def test_valid_unicode_and_supplementary_pairs_round_trip(self):"
+        },
+        {
+          "path": "packages/provenistem/tests/test_unicode_index_integrity.py",
+          "anchor": "def test_both_views_encoded_before_any_index_is_opened(self):"
+        },
+        {
+          "path": "packages/provenistem/tests/test_unicode_index_integrity.py",
+          "anchor": "def test_combined_exact_decimal_and_unicode_record_loader(self):"
+        }
+      ],
+      "documented_in": [
+        {
+          "path": "packages/provenistem/tests/test_unicode_index_integrity.py",
+          "anchor": "\"\"\"Issue #11: malformed Unicode must never damage either derived index.\"\"\""
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "packages/provenistem/tools/library.py",
+          "anchor": "if not valid_unicode(row):"
+        },
+        {
+          "path": "packages/provenistem/tools/library.py",
+          "anchor": "encoded[kind] = content.encode(\"utf-8\", errors=\"strict\")"
+        }
+      ]
+    },
+    {
+      "id": "decimal-identity",
+      "label": "Exact bounded JSON decimal identity",
+      "documented_in": [
+        {
+          "path": "packages/provenistem/README.md",
+          "anchor": "### Exact numeric identity (forward repair)"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "packages/provenistem/tools/library.py",
+          "anchor": "MAX_DECIMAL_EXPONENT = MAX_RECORD_BYTES"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "packages/provenistem/tools/library.py",
+          "anchor": "def parse_decimal(literal):"
+        },
+        {
+          "path": "packages/provenistem/tools/library.py",
+          "anchor": "def parse_json(text):"
+        },
+        {
+          "path": "packages/provenistem/tools/library.py",
+          "anchor": "def json_identity(value):"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "packages/provenistem/tests/test_v002_six_team_repairs.py",
+          "anchor": "def test_exact_decimal_distinct_literals_through_record_loader(self):"
+        },
+        {
+          "path": "packages/provenistem/tests/test_v002_six_team_repairs.py",
+          "anchor": "def test_exact_decimal_equivalent_literals_through_record_loader(self):"
+        },
+        {
+          "path": "packages/provenistem/tests/test_v002_six_team_repairs.py",
+          "anchor": "def test_exact_decimal_bad_or_extreme_literals_are_normal_failures(self):"
+        },
+        {
+          "path": "packages/provenistem/tests/test_v002_six_team_repairs.py",
+          "anchor": "def test_exact_decimal_keeps_existing_integer_contract(self):"
+        },
+        {
+          "path": "packages/provenistem/tests/test_v002_six_team_repairs.py",
+          "anchor": "def test_exact_decimal_identity_independent_of_arithmetic_context(self):"
+        },
+        {
+          "path": "packages/provenistem/tests/test_v002_six_team_repairs.py",
+          "anchor": "def test_schema_loader_rejects_nonfinite_or_extreme_literals(self):"
+        }
+      ]
+    },
+    {
+      "id": "duplicate-json-members",
+      "label": "Reject duplicate decoded JSON member names before index generation",
+      "documented_in": [
+        {
+          "path": "packages/provenistem/README.md",
+          "anchor": "### Duplicate JSON member rejection (forward repair)"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "packages/provenistem/tools/library.py",
+          "anchor": "object_pairs_hook=reject_duplicate_keys)"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "packages/provenistem/tools/library.py",
+          "anchor": "def reject_duplicate_keys(pairs):"
+        },
+        {
+          "path": "packages/provenistem/tools/library.py",
+          "anchor": "def parse_json(text):"
+        },
+        {
+          "path": "packages/provenistem/tools/library.py",
+          "anchor": "def read_records(root, section, schema, budget=None):"
+        },
+        {
+          "path": "packages/provenistem/tools/library.py",
+          "anchor": "def run(root, action):"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "packages/provenistem/tests/test_unicode_index_integrity.py",
+          "anchor": "def test_duplicate_record_keys_in_both_orders(self):"
+        },
+        {
+          "path": "packages/provenistem/tests/test_unicode_index_integrity.py",
+          "anchor": "def test_duplicate_nested_record_keys_in_both_orders(self):"
+        },
+        {
+          "path": "packages/provenistem/tests/test_unicode_index_integrity.py",
+          "anchor": "def test_duplicate_parser_scope_and_safe_diagnostic(self):"
+        },
+        {
+          "path": "packages/provenistem/tests/test_unicode_index_integrity.py",
+          "anchor": "def test_duplicate_schema_keys_are_rejected(self):"
+        }
+      ]
+    },
+    {
+      "id": "index-output-integrity",
+      "label": "Preflight and recover derived index updates on ordinary I/O failures",
+      "documented_in": [
+        {
+          "path": "packages/provenistem/README.md",
+          "anchor": "### Recoverable index output failures"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "packages/provenistem/tools/library.py",
+          "anchor": "problems.extend(replace_indexes(root, encoded))"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "packages/provenistem/tools/library.py",
+          "anchor": "def replace_indexes(root, encoded):"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "packages/provenistem/tests/test_unicode_index_integrity.py",
+          "anchor": "def test_directory_at_either_index_preserves_other(self):"
+        },
+        {
+          "path": "packages/provenistem/tests/test_unicode_index_integrity.py",
+          "anchor": "def test_second_index_replace_failure_rolls_back_first(self):"
+        },
+        {
+          "path": "packages/provenistem/tests/test_unicode_index_integrity.py",
+          "anchor": "def test_missing_first_index_is_not_created_on_second_failure(self):"
+        },
+        {
+          "path": "packages/provenistem/tests/test_unicode_index_integrity.py",
+          "anchor": "def test_second_stage_failure_preserves_both_indexes(self):"
+        },
+        {
+          "path": "packages/provenistem/tests/test_unicode_index_integrity.py",
+          "anchor": "def test_rollback_failure_retains_previous_bytes(self):"
+        }
+      ]
+    },
+    {
+      "id": "index-read-integrity",
+      "label": "Report malformed or unreadable derived indexes without writes",
+      "documented_in": [
+        {
+          "path": "packages/provenistem/README.md",
+          "anchor": "### Read-only index diagnostics"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "packages/provenistem/tools/library.py",
+          "anchor": "def run(root, action):"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "packages/provenistem/tools/library.py",
+          "anchor": "problems.append(f\"{kind}/INDEX.md: invalid UTF-8 at byte {exc.start}: \""
+        },
+        {
+          "path": "packages/provenistem/tools/library.py",
+          "anchor": "problems.append(f\"{kind}/INDEX.md: index read failed: {exc}\")"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "packages/provenistem/tests/test_unicode_index_integrity.py",
+          "anchor": "def test_malformed_index_cli_check_is_read_only(self):"
+        },
+        {
+          "path": "packages/provenistem/tests/test_unicode_index_integrity.py",
+          "anchor": "def test_index_read_errors_report_both_paths(self):"
+        },
+        {
+          "path": "packages/provenistem/tests/test_unicode_index_integrity.py",
+          "anchor": "def test_missing_stale_and_valid_index_checks(self):"
+        }
+      ]
+    }
+  ]
+}

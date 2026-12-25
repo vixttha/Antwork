@@ -1,0 +1,49 @@
+{
+  "schema": "provenistem/ci-lifecycle/v1",
+  "historical_commit": "ce5f2d77c3f553d702718e27de82cd9e3ea3a178",
+  "historical_tree": "b3631b8cade61a802d0c0d8c9180b141e5a07c11",
+  "historical_directory": {
+    "path": "licensing/v0.0.2.7",
+    "tree": "cc6f098144ccc4b6d9bc4279c9b0170656202f94"
+  },
+  "protected_files": {
+    "LICENSE": {
+      "blob": "90abd0e6c64a135f42451762337a397bf27f4862",
+      "sha256": "9eb48619fbc193ab7bb327b090cfcc703000265b83e670f81f231d0b1c43c56e"
+    },
+    "MIT-LICENSE.md": {
+      "blob": "2fca5f35039b9b1eb3c3d193219411a9cf0765f1",
+      "sha256": "c12fd1b8185dd55dc131bce9529719650d928b3b2d92016d721ff8258e083c93"
+    },
+    "PROVENISTEM-NOTICE.md": {
+      "blob": "d0f667308b6753732d2ca1a465cd3cde548ec107",
+      "sha256": "c4df793c4b4f6f808c931f0d8c9f8d39fa00aafaeb6a337b3ebab07fa51e68af"
+    },
+    "packages/provenistem/LICENSE": {
+      "blob": "90abd0e6c64a135f42451762337a397bf27f4862",
+      "sha256": "9eb48619fbc193ab7bb327b090cfcc703000265b83e670f81f231d0b1c43c56e"
+    },
+    "packages/provenistem/MIT-LICENSE.md": {
+      "blob": "2fca5f35039b9b1eb3c3d193219411a9cf0765f1",
+      "sha256": "c12fd1b8185dd55dc131bce9529719650d928b3b2d92016d721ff8258e083c93"
+    },
+    "packages/provenistem/PROVENISTEM-LICENSE.md": {
+      "blob": "90abd0e6c64a135f42451762337a397bf27f4862",
+      "sha256": "9eb48619fbc193ab7bb327b090cfcc703000265b83e670f81f231d0b1c43c56e"
+    },
+    "packages/provenistem/PROVENISTEM-NOTICE.md": {
+      "blob": "d0f667308b6753732d2ca1a465cd3cde548ec107",
+      "sha256": "c4df793c4b4f6f808c931f0d8c9f8d39fa00aafaeb6a337b3ebab07fa51e68af"
+    },
+    "packages/provenistem/tools/license_guard.py": {
+      "blob": "7aff9c547bc2a8c529346a5ada90b538ba9480cb",
+      "sha256": "50b0d06b0ec8e6e92e85e6d9ed256d9ffdd599b3fdf8ab2962585ad7fa4b80bf"
+    }
+  },
+  "authority": "technical integrity only; no licensing, integration, distribution or release authority",
+  "review_directory": {
+    "path": "licensing/v0.0.2.21",
+    "tree": "e52482844f7501578b2037d560b9ce2e45a836e7"
+  },
+  "review_status": "RIGHTS_HOLDER_APPROVED_TERMS_DISTRIBUTION_AUTHORIZATION_REQUIRED"
+}
