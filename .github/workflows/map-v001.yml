@@ -1,0 +1,62 @@
+name: Veraphify v0.0.1 evidence
+on:
+  push:
+    branches: [Veraphify]
+    paths: ['.github/workflows/map-v001.yml']
+permissions:
+  contents: read
+jobs:
+  map:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build pinned evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          source=d674f3129bea53fdb9970636bebb1adda434e13f
+          cli="$PWD/veraphifiy.mjs"
+          work="$RUNNER_TEMP/map"
+          mkdir -p "$work/output"
+          git init -q "$work/project"
+          git -C "$work/project" fetch --depth=1 https://github.com/vixttha/Antwork.git "$source"
+          git -C "$work/project" checkout --detach "$source"
+          git init -q "$work/kit"
+          git -C "$work/kit" fetch --depth=1 https://github.com/vixttha/Blender-Agent-Refinement-Toolkit.git 6af3c2025be3f51e02dca4e4502088c526aae6d1
+          git -C "$work/kit" checkout --detach FETCH_HEAD
+          kit="$work/kit/versions/v0.0.8"
+          python -m venv "$work/venv"
+          export PATH="$work/venv/bin:$PATH"
+          python -m pip install --require-hashes --no-deps --only-binary=:all: -r "$kit/requirements.txt"
+          python -m pip check
+          cd "$work/project"
+          python - "$source" "$work/output/manifest.json" <<'PY'
+          import json,sys,subprocess
+          from pathlib import Path
+          source,out=sys.argv[1:]
+          files=subprocess.check_output(['git','ls-files'],text=True).splitlines()
+          inventory=[p for p in files if p.endswith(('.java','.md','.gradle','.properties','.yml','.json','.csv'))]
+          assert len(inventory)<=64
+          assert sum(Path(p).stat().st_size for p in inventory)<=8388608
+          Path(out).write_text(json.dumps(dict(repository='vixttha/Antwork',source_commit=source,title='Antwork v0.0.1 source inventory',source_files=inventory,features=[]),indent=2))
+          PY
+          export GRAPHIFY_QUERY_LOG_DISABLE=1 PYTHONHASHSEED=0
+          python "$kit/evidence_map.py" "$work/output/manifest.json" "$work/output/evidence"
+          python "$kit/evidence_map.py" "$work/output/manifest.json" "$work/output/evidence" --check
+          node "$cli" import --archive "$work/output/archive" --project vixttha/Antwork --version v0.0.1 --source "$source" --checkout "$work/project" --evidence "$work/output/evidence" > "$work/output/pins.json"
+          digest=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["archive_sha256"])' "$work/output/pins.json")
+          node "$cli" verify --archive "$work/output/archive" --project vixttha/Antwork --version v0.0.1 --source "$source" --archive-sha256 "$digest"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: antwork-v001-veraphify
+          path: ${{ runner.temp }}/map/output
+          if-no-files-found: error
