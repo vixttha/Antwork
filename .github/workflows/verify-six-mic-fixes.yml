@@ -45,10 +45,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '921a3fd63bd7d1046c2105c3819ce3742ed05a64'
+          ref: 'c713aafa43a80502582674f696dca917578d1f65'
           persist-credentials: false
       - name: Confirm exact repaired commit
-        run: test "$(git rev-parse HEAD)" = 921a3fd63bd7d1046c2105c3819ce3742ed05a64
+        run: test "$(git rev-parse HEAD)" = c713aafa43a80502582674f696dca917578d1f65
       - name: Run static security, supply-chain, and LAW-001 mechanical purity scan
         shell: bash
         run: |
@@ -142,10 +142,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '921a3fd63bd7d1046c2105c3819ce3742ed05a64'
+          ref: 'c713aafa43a80502582674f696dca917578d1f65'
           persist-credentials: false
       - name: Confirm exact repaired commit
-        run: test "$(git rev-parse HEAD)" = 921a3fd63bd7d1046c2105c3819ce3742ed05a64
+        run: test "$(git rev-parse HEAD)" = c713aafa43a80502582674f696dca917578d1f65
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -223,10 +223,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '921a3fd63bd7d1046c2105c3819ce3742ed05a64'
+          ref: 'c713aafa43a80502582674f696dca917578d1f65'
           persist-credentials: false
       - name: Confirm exact repaired commit
-        run: test "$(git rev-parse HEAD)" = 921a3fd63bd7d1046c2105c3819ce3742ed05a64
+        run: test "$(git rev-parse HEAD)" = c713aafa43a80502582674f696dca917578d1f65
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -257,10 +257,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '921a3fd63bd7d1046c2105c3819ce3742ed05a64'
+          ref: 'c713aafa43a80502582674f696dca917578d1f65'
           persist-credentials: false
       - name: Confirm exact repaired commit
-        run: test "$(git rev-parse HEAD)" = 921a3fd63bd7d1046c2105c3819ce3742ed05a64
+        run: test "$(git rev-parse HEAD)" = c713aafa43a80502582674f696dca917578d1f65
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
