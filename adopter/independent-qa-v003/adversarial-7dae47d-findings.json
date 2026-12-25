@@ -1,0 +1,82 @@
+{
+  "candidate": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+  "native_ci_run": 51856030587,
+  "original_probe_run": 51856694935,
+  "new_probe_run": 51858802366,
+  "new_probe_job": 160328688284,
+  "probe_commit": "cd7d5fb4bc3c2d085c5f9d7f97243566f01659f4",
+  "package_verification": 51858802441,
+  "verdict": "HOLD: two independently reproduced defects and incomplete frozen acceptance oracles; no closure of MR-01 through MR-08 or v0.0.4 advancement",
+  "findings": [
+    {
+      "id": "QA-MR-02-STALE-RUNTIME-LEASE",
+      "status": "FAIL",
+      "observed": "STALE_LEASE observed rejected=true claims=0 tick=4",
+      "expected": "Rejected duplicate emergency input leaves existing valid reservation unchanged.",
+      "source": "HeadlessMicRuntime.tick: releases claim before MechanicalBrain.tick rejects stale tick.",
+      "repair": "Prevalidate chronological identity/revision before reservation state changes; keep legitimate authoritative death and recovery semantics; verify rejected duplicate preserves custody."
+    },
+    {
+      "id": "QA-MR-01-REPEAT-TICK-BUDGET",
+      "status": "FAIL",
+      "observed": "REPEAT_BUDGET observed same_logical_tick=5 charged=5120 denied=false",
+      "expected": "Across invocations at one logical tick, total charged operations never exceed 4096.",
+      "source": "FixtureScheduler.tick: resets counters on every call, no monotonic logical tick or retained per-tick budget.",
+      "repair": "Enforce monotonic ticks or accumulate the remaining budget across same-tick calls; preserve queued critical work and reject stale calls without mutation."
+    }
+  ],
+  "matrix_spot_checks": [
+    {
+      "gate": 28,
+      "status": "PARTIAL",
+      "reason": "Uses OR for expansion/frontier limits instead of requiring both."
+    },
+    {
+      "gate": 49,
+      "status": "PARTIAL",
+      "reason": "Only 200 of required 10,000 saturated ticks; no individual cost assertion or timing/heap distribution."
+    },
+    {
+      "gate": 55,
+      "status": "PARTIAL",
+      "reason": "Exercises negative urgency before admission, not injected precommit and unknown-effect exception, no fail-stop evidence assertion."
+    },
+    {
+      "gate": 48,
+      "status": "PARTIAL",
+      "reason": "PopulationAccount constructed separately from integrated runtime; custody and inventory not checked."
+    },
+    {
+      "gate": 111,
+      "status": "PARTIAL",
+      "reason": "Unconnected account compared only at end; 2400 ticks and no 12000-tick checkpoint reached; no periodic custody/nutrition digest."
+    },
+    {
+      "gate": 51,
+      "status": "PARTIAL",
+      "reason": "Only trace cap checked, no optional pressure/defer counters or invariance of critical digest."
+    },
+    {
+      "gate": 52,
+      "status": "PARTIAL",
+      "reason": "Only 128/129 pending cap, no 32-unit per-tick or deadline/blocked/unloaded tests in witness method."
+    },
+    {
+      "gate": 117,
+      "status": "PARTIAL",
+      "reason": "Nonzero aggregate digest does not establish required exact completion, switches, duplicates, retries, recovery latency or denominators."
+    }
+  ],
+  "native_tools": {
+    "source_candidate": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+    "Lydite_first_probe": 51856694935,
+    "CodeStack": 51856697731,
+    "Provenistem": 51856700192,
+    "Veraphify": 51856921731,
+    "ARCH_observation": 51857061955,
+    "notes": "All native reconciliation executions succeeded for source candidate before fresh adversarial findings. A.R.C.H. snapshot predates new Lydite changes; do not relabel failed QA as qualified or refresh continuously while source remains unsettled."
+  },
+  "mr08": "Open; v4 Actions deprecation unresolved",
+  "legacy_obligations_unchanged": 590,
+  "main": "0a92c26b647db83bc7d9739eca50c62f67354451"
+}
