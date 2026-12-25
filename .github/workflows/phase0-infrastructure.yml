@@ -30,15 +30,16 @@ jobs:
           errors = []
           root = pathlib.Path('.')
 
-          # 1. Verify no SNAPSHOT or dynamic (+) versions in probe configs
+          # 1. Verify no -SNAPSHOT or dynamic (+) versions in probe configs
           for p in [
               root / 'phase0-probe/gradle.properties',
               root / 'phase0-probe/build.gradle',
               root / 'phase0-probe/settings.gradle',
+              root / 'phase0-probe/gradle.lockfile',
           ]:
               txt = p.read_text(encoding='utf-8')
-              if 'SNAPSHOT' in txt.upper():
-                  errors.append(f'{p}: forbidden SNAPSHOT reference')
+              if re.search(r'[0-9A-Za-z._-]+-SNAPSHOT\b', txt):
+                  errors.append(f'{p}: forbidden -SNAPSHOT version token')
               if re.search(r"['\"][^'\"]*:\+['\"]", txt):
                   errors.append(f'{p}: forbidden dynamic + version')
 
@@ -61,12 +62,12 @@ jobs:
                   if re.search(pat, txt):
                       errors.append(f'{f}: matched secret pattern {pat}')
 
-          # 3. Verify least-privilege workflow permissions
+          # 3. Verify least-privilege workflow permissions & no dangerous triggers
           for wf in sorted((root / '.github/workflows').glob('*.yml')):
               txt = wf.read_text(encoding='utf-8')
               if 'permissions:' not in txt or 'contents: read' not in txt:
                   errors.append(f'{wf}: missing least-privilege permissions: contents: read')
-              if 'pull_request_target' in txt:
+              if re.search(r'^\s*pull_request_target\s*:', txt, re.M):
                   errors.append(f'{wf}: forbidden pull_request_target trigger')
 
           if errors:
@@ -88,11 +89,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '9.8.0'
-          cache-disabled: true
-      - name: Generate Gradle Wrapper, Dependency Lockfile, and Verify Reproducible Build
+      - name: Verify committed Gradle Wrapper, Lockfile, and Reproducible Build
         working-directory: phase0-probe
         shell: bash
         run: |
@@ -101,18 +98,9 @@ jobs:
             echo "=== Tool versions ==="
             java -version
             javac -version
-            gradle --version
-
-            echo "=== Generate Gradle Wrapper 9.8.0 ==="
-            gradle --no-daemon --console=plain wrapper --gradle-version 9.8.0 --distribution-type bin
-            chmod +x gradlew
             ./gradlew --no-daemon --console=plain --version
 
-            echo "=== Generate Dependency Lockfile ==="
-            ./gradlew --no-daemon --console=plain dependencies --write-locks
-            ls -la gradle.lockfile
-
-            echo "=== Build 1 (reproducibility check) ==="
+            echo "=== Build 1 (committed wrapper + lockfile) ==="
             ./gradlew --no-daemon --console=plain clean build verifyProbe
             cp build/libs/antwork-phase0-probe-0.0.0-probe.jar /tmp/probe-build-1.jar
             SHA1=$(sha256sum /tmp/probe-build-1.jar | awk '{print $1}')
@@ -130,10 +118,7 @@ jobs:
             fi
             echo "PASS: Reproducible build verified! SHA256=$SHA1"
 
-            echo "=== Available verification / server / gametest tasks ==="
-            ./gradlew --no-daemon --console=plain tasks --all | grep -E 'runServer|runGame|gametest|check|test|verify' || true
-
-            echo "=== Wrapper SHA256 ==="
+            echo "=== Wrapper & Lockfile SHA256 ==="
             sha256sum gradle/wrapper/gradle-wrapper.jar gradle/wrapper/gradle-wrapper.properties gradle.lockfile
           } 2>&1 | tee infrastructure.log
       - name: Dedicated-server startup smoke probe
@@ -166,10 +151,6 @@ jobs:
           path: |
             phase0-probe/infrastructure.log
             phase0-probe/server-smoke.log
-            phase0-probe/gradle.lockfile
-            phase0-probe/gradlew
-            phase0-probe/gradlew.bat
-            phase0-probe/gradle/wrapper/**
             phase0-probe/build/libs/*.jar
           if-no-files-found: warn
           retention-days: 7
