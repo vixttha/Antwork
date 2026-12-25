@@ -1,0 +1,15 @@
+{
+  "after": {
+    "name": "v0.0.3-mechanical-intelligence-core",
+    "presence": "present",
+    "tip": "70f457dfbb1cc978999d9de729fb655cb5c1bfde"
+  },
+  "before": null,
+  "branch_id": "br_816c7dd6f5a140a7b523f494c81c88d5",
+  "id": "evt_dc14c5fe9ab7488ab2c3258ceffb43c2",
+  "kind": "discovered",
+  "observation_id": "obs_bc17525264ea4c88a2e62ba705fb4e78",
+  "recorded_at": "2026-12-25T19:18:10.819410+00:00",
+  "repository_id": "repo_9f6597c2cc964b1fb0a1d43b3e849a4b",
+  "schema_version": 1
+}

@@ -7,8 +7,8 @@
   "id": "br_b4b9d86e91f84f42940d0e73d007b134",
   "identity_state": "observed",
   "integration": "Unknown",
-  "last_observation": "obs_96c9fab696dd4952b82cdd47facaa307",
-  "last_seen": "2026-12-25T19:03:03.852294+00:00",
+  "last_observation": "obs_bc17525264ea4c88a2e62ba705fb4e78",
+  "last_seen": "2026-12-25T19:18:10.819410+00:00",
   "name": "Code-Stack",
   "possible_predecessors": [],
   "presence": "present",
@@ -18,5 +18,5 @@
   "restrictions": "Unknown",
   "schema_version": 1,
   "system_branch": false,
-  "tip": "141863fca1c141e8cedfb12dec6364411b623b7e"
+  "tip": "6b1fb3be1c4e08ca22b40fbcd7b982832675d1e6"
 }
