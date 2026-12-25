@@ -1,0 +1,12 @@
+{
+  "canonical_branch": "A.R.C.H",
+  "default_branch": "main",
+  "id": "repo_9f6597c2cc964b1fb0a1d43b3e849a4b",
+  "installed_at": "2026-12-25T09:37:00Z",
+  "provider": "github",
+  "provider_id": 1510973597,
+  "repository": "vixttha/Antwork",
+  "schema_version": 1,
+  "source_revision": "9e66bba87b17c284b44f2db30aa2d86e43bf8ac9",
+  "workspace_id": "ws_7b3d2f49cc9e41ce8ac9ae04502fbc44"
+}

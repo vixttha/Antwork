@@ -1,115 +1,86 @@
-# A.R.C.H
+# A.R.C.H — v0.0.1.8 consumer candidate
 
-**Active · Retired · Continuous History**
+This is an unreleased candidate, not a supported public distribution. The manifest identifies the actual installed source; source documentation alone does not establish installation. A manifest with verified repository identity and canonical branch readback distinguishes an authorized trial installation from the uninitialized source template.
 
-A Repository Branch Library and Workspace Coordination System.
+The shared record foundation prepares a Repository Branch Library and Workspace view from repository-local records. Read the manifest, configuration, generated views, then the relevant canonical record. Generated views are navigation only. No live provider write operation is authorized by this candidate; a guarded native rename dispatch interface requires independently established host authority and an exclusive one-use claim. Active canonical record shapes have strict versioned schemas. An internal bare-Git publisher is limited to isolated, authorized stores.
 
-A.R.C.H is designed to give developers and AI agents a durable, repository-native understanding of Git branches: why they exist, how they relate, what work remains, and where previous decisions and implementations can be found.
+This candidate supports in-memory initialization, normalized paginated branch observation, evidence history, partial coverage, identity uncertainty and derived views. A caller must independently authenticate authority and verify provider identity and coverage. It must publish an entire candidate as one expected-head non-force Git update, with readback; the internal bare-Git publisher does not provide a live GitHub adapter. Workspace decisions can be staged and published to an isolated bare Git store after independent owner-authority verification; report intake and bounded dependency analysis are implemented. Isolated native Git rename execution/reconciliation, read-only GitHub REST observation and rename risk inspection, and a guarded native GitHub dispatch interface are implemented. Native provider dispatch has isolated tests and a separately authorized dedicated live GitHub witness; generalized live writes remain gated. Isolated installation, exact pinned predecessor upgrades and derived-view recovery are available; consult the helper guide for supported source revisions.
 
-**Project status: v0.0.1.8 Product Consolidation candidate (unreleased).** v0.0.1.7 is integrated, installed and operationally closed. This candidate consolidates existing behavior and evidence without adding features or schemas. A.R.C.H is not a scheduler. Generalized live adoption and public distribution remain separately gated; no product release is claimed. See [acceptance evidence](ACCEPTANCE.md).
+An uninitialized source template is not an installation. No consumer record may be copied from a different repository. Only use reviewed files under applicable rights. Product license is PolyForm Strict 1.0.0; additional permissions may be needed for adoption. No source code backup or automatic lifecycle decision is implied.
 
-## Two pillars, one source of branch knowledge
+## Start here — no Python required
 
-| Pillar | Intended purpose |
+Use the host's branch selector or authorized branch listing to locate the exact `A.R.C.H` ref. Pin the actual head, then read [manifest](manifest.json) and [policy](config/policy.json). Missing access is not evidence of absence. An uninitialized source template has no installed records.
+
+- **Understand a branch:** [Branch Library](views/REPOSITORY-OVERVIEW.md) → branch identity → context, observation and history.
+- **Resume work:** [Workspace](views/WORKSPACE.md) → Resume work → exact scope and evidence. Completed checkpoints are not new assignments; reconcile earlier obligations separately.
+- **Investigate history or operations:** open the relevant linked event, request or receipt; both views link the latest records and pending chains when populated. The [optional helper guide](tools/README.md) provides selective searches.
+- **Check reliability:** the manifest source revision is the package identity; projection input head is the generation input (normally the containing commit's parent); the actual canonical head is resolved independently through the host. Observation coverage and freshness at generation time do not establish live inventory.
+
+Reading, reporting, accepting decisions and executing operations are separate authority boundaries. Unknown, unresolved and unavailable are not negative proof. No search, report or view authorizes execution. Integration is not release. No tool or provider is required to browse the saved views.
+
+## Read first in an installed instance
+
+| Question | Start with |
 | --- | --- |
-| Repository Branch Library | Understand every known branch, including its identity, purpose, lifecycle, relationships, history and evidence. |
-| Workspace Branch Coordination | Understand current unreleased development, participating branches, dependencies, progress, blockers and integration readiness. |
+| Which repository and source package? | [Manifest](manifest.json), then [policy](config/policy.json) at the exact installed head |
+| What branches exist and why? | [Library](views/REPOSITORY-OVERVIEW.md), then linked context at its recorded revision |
+| Where should work resume? | [Workspace](views/WORKSPACE.md), Resume work, current participating scope and latest branch context |
+| What did we try before? | Canonical branch record, linked history and recorded source revision |
+| Does recorded knowledge match today? | Compare actual authorized visible refs with the last complete observation; verify coverage and revision |
 
-The two pillars are designed to use the same canonical records rather than maintain competing inventories.
+These are navigation paths in the installed instance, not files of an uninitialized template. Reading requires no observation write. Prior-scope blockers and continuation remain evidence of earlier obligations, not automatically instructions for the current branch tip. Unresolved membership is not inferred active work. See [entry point](AGENTS.md) and [read helpers](tools/README.md).
 
-## What A.R.C.H is designed to do
+The Library Find branches section summarizes independent dimensions. Use the existing read-only helper with optional compact explained results to locate matching recorded evidence; retrieve full history by stable ID. No new classification, membership or relationship follows from search.
 
-- Discover repository branches and distinguish incomplete observations from confirmed absence.
-- Preserve stable branch identities, previous names, exact revisions and lifecycle events.
-- Keep active, retired, legacy and historical information understandable and searchable.
-- Help a developer or agent resume unfinished work using recorded context and evidence, including outstanding scopes omitted from a newer decision and historical scopes that are not current assignments.
-- Generate distinct library and workspace views from canonical records.
-- Support owner-authorized, non-destructive lifecycle operations while preserving history.
+## Repository Branch Library — v0.0.0.3 candidate
 
-These are full-product design commitments. The current acceptance candidate implements these commitments within the verified scope; see the [candidate template](distribution/README.md) for exact limits.
+Open [Repository Branch Library](views/REPOSITORY-OVERVIEW.md) or [branch index](views/branch-index.json) in an initialized consumer. These generated paths do not exist in the uninitialized source template. The overview lists all recorded lineages with canonical record and event links, independent lifecycle dimensions, coverage, source, timestamps, and advisory freshness. Search and filter canonical records via the internal Python read helpers documented in tools/README.md. Unobserved refs under partial coverage are unresolved. Historical commit reachability and classification authority are not authenticated by these read helpers. Lifecycle decisions and bounded dependency analysis are described below; dedicated live provider verification is recorded in the source repository acceptance evidence.
 
-## How adoption is intended to work
+## Workspace Branch Coordination — v0.0.0.4 candidate
 
-Each adopting repository will have one dedicated `A.R.C.H` branch containing its own canonical branch intelligence, observation evidence and derived views. The host repository remains authoritative for its application source, tests, issues and releases.
+Open [Workspace](views/WORKSPACE.md) or [workspace index](views/workspace-index.json) in an initialized instance. Membership records are append-only, and exact work scopes distinguish integration from release. Effective membership becomes unresolved when current evidence is insufficient. Current selected scopes and still-outstanding earlier obligations remain visible; historical scope records are separately labeled, including recorded release and withdrawal. A newer membership decision does not silently discharge earlier obligations. Recorded blockers and relationships are advisory claims, not authenticated dependency scans. Use the Library search or Workspace routing for historical scope context, with pagination and exact canonical paths. The Resume work section lists derived continuation status per supported scope and distinguishes completed checkpoints, blockers, paused work and absent context. The relationship section links readable targets to exact scope evidence, including unresolved and historical claims. Earlier blockers remain revision-bound; a later explanation is not independent disposition of an individual blocker. No task assignment, agent orchestration, lifecycle or release operation is implied. See tools/README.md for the internal interface.
 
-The architecture proposes this sequence:
+## Lifecycle and historical intelligence — v0.0.0.5
 
-1. Verify the target repository and a reviewed A.R.C.H distribution revision.
-2. Check permissions and existing branch or installation conflicts.
-3. Establish the dedicated branch without changing the host's default branch.
-4. Observe visible branch references, retain evidence and initialize repository-local records.
-5. Validate the branch library and workspace views against those records.
+Independent purpose, disposition, historical role, work activity, completion, integration and restriction decisions are recorded in append-only history. Retirement retains the original branch and exact reviewed tip/tree, records dependency-review claims and explicitly withdraws workspace membership. Reinstatement links to the retirement and does not grant participation. Frozen and read-only are labels, not provider enforcement. Historical search includes recorded decision reasons and lessons. Native Git rename execution and reconciliation are implemented and tested in isolated stores; a guarded native GitHub dispatch interface is verified on a dedicated test ref; general live execution requires separate host checks and authority; no deletion, automatic prefixing, merge or release is supported. Prefixes such as retired/, legacy/ and historical/ are optional examples, not selected conventions; temporary conditions never trigger renaming. No recorded SHA guarantees a recoverable source object.
 
-The [candidate installation and upgrade procedure](distribution/INSTALLATION.md) supports isolated bare Git stores. Owner-authorized pilot upgrade, historical initial observation publication and dedicated native GitHub rename are verified; the former recurring observation workflow is retired from this product. General-purpose live installation and supported distribution remain gated: general adoption requires separate rights, authority and host-specific preflight. Do not copy this development repository or its project records into an adopter as an installation.
+## Reporting, authority and dependencies — v0.0.0.6
 
-## Start here
+Report proposals and append-only reviews appear in the Library and Workspace views. A report is an attributed claim, not a provider fact or accepted classification. Review acceptance requires a separately accepted matching authoritative event or workspace record. Authority is verified through a trusted external callback bound to exact request content; no credentials are stored. Dependency analysis considers supplied paginated PR evidence, a bounded pinned Git tree and commit comparison, and recorded relationships. All results are advisory; unavailable coverage remains explicit, and no analysis provides automatic retirement clearance. Actual owner and delegated workflow context are verified within the authorized pilot and dedicated validation scope.
 
-For this repository's installed instance, open the [canonical manifest](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/A.R.C.H/manifest.json), [Branch Library](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/A.R.C.H/views/REPOSITORY-OVERVIEW.md) or [Workspace](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/A.R.C.H/views/WORKSPACE.md). These links navigate to the live ref; pin its exact head before using evidence. To resume, compare the relevant observed tip against GitHub, then read the linked current scope and branch context. Earlier scope records are not automatically current instructions. See [installation entry](distribution/AGENTS.md) and [installation guide](distribution/INSTALLATION.md). No automatic refresh or write is required for reading.
+## Installation and recovery — v0.0.0.7
 
-| Reader task | Reference |
-| --- | --- |
-| Understand the system design | [Product Architecture — Revision 1](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/c6f57e665445f9324ffa031ac5faef495fd64816/architecture/ARCHITECTURE-R1.md) |
-| Review requirements | [Provenistem feature records](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/tree/389eb46c34a2705b4bef6e798796118291664611/provenistem/features/records) |
-| Recover original purpose and decision history | [Historical master idea dossier](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/a347a93f324465879b6986a1e4d3d00287d5fcb1/provenistem/context/ideas/IDEA-000001.md) — historical, not the current catalog |
-| Inspect acceptance-criterion design coverage | [Traceability matrix](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/c6f57e665445f9324ffa031ac5faef495fd64816/architecture/TRACEABILITY-R1.md) |
-| Understand the current project operating contract | [A.R.C.H project instructions](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cecf7b1751e044a498661575334f11a48f32d67b/projects/a-r-c-h/v0.0.1/CHATGPT_PROJECT_INSTRUCTIONS.md) |
-| Check distribution availability | [Releases](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/releases) |
+Discover the exact `A.R.C.H` ref using authorized repository branch access. A main-only checkout without ref access cannot establish absence. Read the repository-local manifest and policy, then the [Library](views/REPOSITORY-OVERVIEW.md) and [Workspace](views/WORKSPACE.md). Installed helpers require independently verified source, reuse rights and owner authority. An isolated installation creates only the canonical branch, followed by manual observation; an upgrade accepts only exact pinned .6, .8 pilot, both installed .9, .10, integrated .11, installed .12 and integrated v0.0.1, v0.0.1.1, v0.0.1.2 and v0.0.1.3 predecessor packages and compatible record contracts. Previous commits and canonical record bytes survive. Recovery regenerates derived views only; invalid canonical data stops writes. Owner-authorized host publication is verified in a pilot; historical opt-in schedule shim evidence is retained but recurring scheduling is not a product capability. Canonical generation migration is verified in isolated Git. No autonomous remote writer, arbitrary schema migration or destructive rollback is provided. Use the authorized observation entry point on demand or through an external host caller. Configured interval invocation remains a compatibility interface for independently managed triggers; it does not schedule or authorize any task. Default installation is manual. See [helper guide](tools/README.md).
 
-For now, inspect the architecture and requirements, or read the [Library helper guide](distribution/tools/README.md) for the current candidate's read-only interface. Two owner-authorized installations are verified; general adoption remains gated.
 
-## Preservation and authority
+## Independent classification and transition guide
 
-A.R.C.H is designed around Git-native persistence and owner control.
+Purpose describes why the branch exists (feature, fix, infrastructure, release, documentation, audit, experiment, system or Unknown). Disposition describes intended use: Active is current intended use or work; Legacy is retained older work for compatibility or limited maintenance; Retired is explicitly withdrawn but preserved; Unknown is insufficient evidence. Historical role describes preservation (Snapshot, Audit Evidence, Experiment, Previous Implementation, Superseded Work, None or Unknown), independent of disposition. Activity describes the recorded work condition (In Progress, Paused, Blocked, Idle, Dormant or Unknown); commit timestamps and observation age are separate source claims. Completion (Not Started, Incomplete, Complete, Not Applicable or Unknown) describes work, not release. Integration (Unintegrated, Partially Integrated, Integrated or Unknown) describes incorporation into other work, not publication. Restrictions (Frozen, Read-only, Protected, Owner Approval Required, None or Unknown) are recorded labels, not enforcement. Workspace state and per-scope release condition are independent; Unknown is not a negative fact and Not Applicable must be explicitly supported.
 
-- Branch deletion is outside its product scope.
-- Provider observations, agent reports, accepted decisions and recommendations remain distinct.
-- Unknown or unresolved states are preferable to invented certainty.
-- Historical records are preserved; corrections retain provenance.
-- Generated indexes help navigate canonical records but do not replace them.
-- A recorded proposal or passing documentation check does not authorize a merge, release or lifecycle operation.
+Record exact identity/revision, reason, actor, evidence and explicit applicable authority for accepted changes. Ordinary classification cannot enter or leave Retired. Retirement requires complete reviewed dependency evidence, preserved tip/tree and explicit workspace withdrawal. Reinstatement references its retirement and does not restore participation. Corrections append an attributable event; no history is erased. Age, naming, commit/merge state, report, inactivity or heuristics never automatically establish disposition, historical role, completion, restrictions, release or membership. No branch deletion or provider permission change is supported. Native rename requires separate exact request, verified provider-native operation and readback; the actual GitHub native path was verified on a dedicated validation ref, not an arbitrary production branch.
 
-The baseline design requires no central database, paid hosting, mandatory AI provider or agent framework. External observation invocation and its permissions require separate review; A.R.C.H does not own timers, task schedules or unattended snapshot publication. Ordinary regression, real owner/delegation checks, live upgrade/publication and dedicated native rename are verified. Canonical migration is verified in isolated Git. Actual cron invocation and generalized host coverage are not asserted.
+Branch context is an attributable, revision-bound record of description, history, remaining work, next context, source references, typed relationships and PR associations. It is not a verified source scan. Prior context remains searchable when superseded. A historical source pointer is not proof of accessible objects. Recorded time and claimed event occurrence time remain separate; unknown occurrence chronology remains unknown.
 
-## Development and verification
+## Durable operation results and canonical generations
 
-The current requirements baseline contains one idea, twelve features and 102 acceptance criteria. Architecture R1 maps all 102 criteria to proposed design components; it does not demonstrate that those components work.
+Use the receipted metadata entry point for new authorized operations. Requests bind the actual branch identity, exact refs/tree, grant and planned record digests; subsequent readback records verified, failed or unresolved outcomes without overwriting history. The Owner-only canonical generation operation preserves the exact former canonical head under a separate arch-preserved/ ref and retains the fixed A.R.C.H discovery name, identity and history. Isolated migration is verified; a live migration is a separately controlled host publication. Pending operations block incompatible writes.
 
-| Evidence | Status |
-| --- | --- |
-| Requirements-to-architecture mapping | Documented; [pinned matrix](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/c6f57e665445f9324ffa031ac5faef495fd64816/architecture/TRACEABILITY-R1.md) |
-| Architecture approval | Implementation direction authorized in owner conversation; canonical architecture approval record unchanged |
-| Product implementation | v0.0.1.7 integrated and installed; v0.0.1.8 passed G5 engineering acceptance and is at merge review, not integrated or released. |
-| Historical .9 product acceptance | 102 PASS — ordinary scoped acceptance; [criterion matrix](ACCEPTANCE.md) |
-| .12 corrective acceptance | Historical: 102 criteria reconciled and 20 scoped checks supported. Former scheduled witness is owner-superseded, not passed. |
-| Historical clean consumer adoption (.9) | [RepoTracelith pilot](https://github.com/vixttha/RepoTracelith/tree/7e96048077a203321c3ff8dd58cb9c7a270d5eb4); verified by [run 48177656766](https://github.com/vixttha/RepoTracelith/actions/runs/48177656766) |
-| Current read-only RepoTracelith pilot | [Workspace view](https://github.com/vixttha/RepoTracelith/blob/7d61dbcea39b0a78ed2490be1be7d7406fb23a2a/views/WORKSPACE.md) and [observation](https://github.com/vixttha/RepoTracelith/blob/7d61dbcea39b0a78ed2490be1be7d7406fb23a2a/observations/runs/obs_7386db6089f84464b65693e9a39ea09f.json); installed source remains v0.0.0.9 (`9f16a06`), not .1.7. RepoTracelith scheduled run [49927284949](https://github.com/vixttha/RepoTracelith/actions/runs/49927284949) succeeded and published A.R.C.H head `7d61db`; the projection still says `host_schedule_activation=unverified`. 39 refs, 38 match live refs, expected self-publication advance; 0 participating, 0 not-participating, 39 unresolved. [A.R.C.H Issue #1](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/1) and separate [RepoTracelith Issue #1](https://github.com/vixttha/RepoTracelith/issues/1) remain open. No action inferred or external write by this task. |
-| v0.0.1 production | [Main CI](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48281712927) and [live adoption](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48282221783) PASS; publication separate. |
-| v0.0.1.1 production | [Main CI](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48286684304), [live adoption](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48286965351) and [closure](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48287997518) PASS; publication separate. |
-| v0.0.1.2 production | [Main CI](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48297185253), [live adoption](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48298044301), [closure issue #3](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/3); publication separate. |
-| v0.0.1.3 production | [Main CI](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49302740703), [production adoption](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49304259798), [closure](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/4#issuecomment-7701657215); unreleased. |
-| v0.0.1.4 production | [Closed issue #5](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/5); unreleased. |
-| v0.0.1.5 production | [Main CI](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49482125201), [adoption](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49484545154), [closure](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/6#issuecomment-7726795604); unreleased. |
-| v0.0.1.6 production | [Main CI](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49492553866), [production](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49498938883), [closed issue #7](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/7#issuecomment-7729151943); unreleased. |
-| v0.0.1.7 production | [Main CI](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49645087498), [adoption](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49650122845), [closed issue #8](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/8); unreleased. |
-| v0.0.1.8 development | G5 PASS for engineering merge review only. Implementation candidate `2ac8dff` passed [run 49921445838](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49921445838); documentation-only follow-up `8971d96` passed [run 49928478367](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49928478367). The exact current branch-tip candidate and its final validation are recorded in [Issue #9](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/9). No main merge, permanent upgrade, catalog write or release. |
-| Product release | Not published |
+## Observation boundary
 
-The [development plan](DEVELOPMENT.md) records the implementation scope and pinned baselines. The [acceptance reconciliation](ACCEPTANCE.md) records remaining release gates. Do not promote or merge a new candidate without exact owner approval; publication remains separate.
+A.R.C.H records and reconciles authorized observations of branch facts and meaningful development context. It owns no recurring timer, task scheduler, orchestration service or periodic snapshot workflow. An independently authorized host can call the observation entry point when needed; no peer product is required and an external trigger grants no authority. The existing manual/interval policy and due-check interface are retained for compatibility with previously installed data and caller-managed configurations, not a background service. Keep manual mode unless the owner independently configures an external caller. Prior observation and configuration receipts remain history.
 
-## License and reuse
+Historical investigation uses existing canonical records and bounded exact-source reads. Record-level timeline and evidence search, revision discovery and explicit decision/receipt links are advisory; no new canonical contract, full Git history index or source backup is supplied.
 
-A.R.C.H's owner-selected license is [PolyForm Strict 1.0.0](LICENSE), SPDX identifier `PolyForm-Strict-1.0.0`, for original A.R.C.H material made available under these terms. Third-party material retains its own applicable terms; this selection does not relicense material on other branches or in prior releases.
+## v0.0.1.5 — Lifecycle Operations Maturity
 
-The license permits noncommercial use but does not grant permission to modify or redistribute the software. Commercial use, modifications or redistribution require separate permission from the rights holder unless another legal right applies. A.R.C.H is source-available, not open-source software.
+Use `arch_core.lifecycle_preflight(state, operation=..., **proposal)` with the same recorded metadata arguments as staging (omit `kind` and any verifier). Rename uses the existing rename proposal parameters. The result binds the exact recorded target, canonical digest and proposal digest, reports the first recorded validator failure, and never grants authority or exhaustive clearance. `arch_storage.inspect_lifecycle_preflight(store, operation=..., **proposal)` adds exact local ref/tree readback and rename inventory checks. Neither function publishes anything. A recorded-prerequisite pass still requires trusted authority, live host checks and the existing guarded publication/dispatch protocol.
 
-The intended consumer installation procedure must respect these terms. No general permission to copy, adapt or redistribute A.R.C.H into another repository is implied by this README. The installable file set and any additional permissions needed for adoption remain release prerequisites.
+Use `dependency_review_context(state, source_head, generated_at, branch_id, tree=..., review=..., pull_requests=..., git_evidence=...)` to compare the nine existing evidence categories with formal review claims. Collected observations, declarations and coverage limitations remain distinct; no result establishes clearance. A malformed, incomplete or revision-mismatched review is blocked.
 
-The license text is reproduced unchanged from the [official PolyForm 1.0.0 source](https://github.com/polyformproject/polyform-licenses/blob/1.0.0/PolyForm-Strict-1.0.0.md), under the project's [license-text reproduction terms](https://github.com/polyformproject/polyform-licenses/blob/1.0.0/LICENSE.md).
+Use `operation_history(state, source_head, generated_at, branch_id=..., request_id=..., outcomes=[...], offset=0, limit=100)` to navigate existing requests and receipt chains. Pending or unresolved outcomes require readback and reconciliation, not automatic retry. Terminal outcomes are historical, not current provider state. The timeline exposes retirement withdrawal membership links. Provider risk explanations explicitly identify unavailable required checks; native dispatch authority and one-use claim remain unchanged.
 
-<!--
-Documentation provenance: original A.R.C.H prose authored using README HQ's guide at b1bbc9a72a5193afcaeaf823f097753070bfa43f.
-Technique library revision: 88feb6971d2f49c530535f09d0defb1e9e1808bf.
-Adapted technique IDs: project-purpose-statement, project-status-and-maturity, role-based-entry-points, declared-versus-observed-evidence, license-and-reuse-link.
-Applicability: purpose, maturity, reader navigation, scoped evidence, and distribution boundary.
-No README HQ templates, code, assets, or source text copied.
--->
+
+## Operational investigation
+
+Use the existing optional storage helpers for exact pinned, read-only diagnosis: `inspect_metadata_reconciliation` locates an exact metadata intent/effect in available Git ancestry; `inspect_adoption_progress` distinguishes the previous package, installed package requiring observation, recorded observation requiring further readback, and unresolved state. None grants authority, proves live provider state or authorizes a retry. Reconcile pending operations before upgrade or view recovery. See tools/README.md.
