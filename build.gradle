@@ -52,6 +52,11 @@ tasks.register('unitTest', JavaExec) {
     mainClass = 'org.antwork.foundation.FoundationUnitTestSuite'
 }
 
+tasks.named('test') {
+    // Pure-Java foundation unit tests run via unitTest (JavaExec) to preserve lockfile purity without adding JUnit.
+    failOnNoDiscoveredTests = false
+}
+
 tasks.named('check') {
     dependsOn tasks.named('unitTest')
 }
