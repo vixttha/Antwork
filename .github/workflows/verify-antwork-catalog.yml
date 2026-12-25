@@ -2,13 +2,13 @@ name: Verify Antwork Provenistem reconciliation
 on:
   push:
     branches: [Provenistem]
-    paths: ['packages/provenistem/ideas/records/**','packages/provenistem/features/records/**','antwork-reconciliation/RB-001-feature-map.json','.github/workflows/verify-antwork-catalog.yml']
+    paths: ['packages/provenistem/ideas/records/**','packages/provenistem/features/records/**','antwork-reconciliation/RB-001-feature-map.json','antwork-reconciliation/MR-003-acceptance-matrix.json','.github/workflows/verify-antwork-catalog.yml']
 permissions:
   contents: read
 jobs:
   catalog:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -16,6 +16,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
       - name: Validate native catalog, exact evidence and requirement coverage
         shell: bash
         run: |
@@ -24,7 +28,7 @@ jobs:
           test "$GITHUB_REF" = "refs/heads/Provenistem"
           test "$GITHUB_ACTOR" = vixttha
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          git fetch --no-tags --depth=1 origin 542f7b92d79d60e9ca0afe1bc553734d0cba9e39 8358867bcbc51e72f168d1bf198bc07d3a43116e a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6 e382e5cd4bc6c5d2c777543afad5c37731fd4963 2ca98d0dd8431c88f9d343dd3d280cf1cde03798 81bd29e9a76ff0a94abe9b8e5e1b28fb01fb99bd
+          git fetch --no-tags --depth=1 origin 542f7b92d79d60e9ca0afe1bc553734d0cba9e39 8358867bcbc51e72f168d1bf198bc07d3a43116e a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6 e382e5cd4bc6c5d2c777543afad5c37731fd4963 2ca98d0dd8431c88f9d343dd3d280cf1cde03798 81bd29e9a76ff0a94abe9b8e5e1b28fb01fb99bd 7ceb54835933b8d922f43f7dd4f9cba1229992aa b8fe71e2c2a3cc230274331dd1622c18b7849e9a b318736934cdf9dac7260c19d3469ccccf41719a
           python3 packages/provenistem/tools/library.py build --root packages/provenistem
           python3 packages/provenistem/tools/library.py check --root packages/provenistem
           git diff --exit-code -- packages/provenistem/ideas/INDEX.md packages/provenistem/features/INDEX.md
@@ -66,6 +70,48 @@ jobs:
                   assert any(e["source_sha"]=="8358867bcbc51e72f168d1bf198bc07d3a43116e" and e["kind"]=="test" for e in obj["evidence"])
                   assert any(e["source_sha"]=="2ca98d0dd8431c88f9d343dd3d280cf1cde03798" and e["kind"]=="audit" for e in obj["evidence"])
           changed=set(subprocess.check_output(["git","diff","--name-only","542f7b92d79d60e9ca0afe1bc553734d0cba9e39","HEAD"],text=True).splitlines())
-          assert changed==set(oldpaths)|{"antwork-reconciliation/RB-001-feature-map.json","antwork-reconciliation/README.md",".github/workflows/verify-antwork-catalog.yml"},changed
+          assert changed==set(oldpaths)|{"antwork-reconciliation/RB-001-feature-map.json","antwork-reconciliation/README.md","antwork-reconciliation/MR-003-acceptance-matrix.json",".github/workflows/verify-antwork-catalog.yml"},changed
+          matrix=json.loads(pathlib.Path("antwork-reconciliation/MR-003-acceptance-matrix.json").read_text())
+          assert matrix["candidate_source"]=="7ceb54835933b8d922f43f7dd4f9cba1229992aa" and m["candidate_source"]==matrix["candidate_source"]
+          expected=[(obj["id"],i+1,c) for obj in sorted(features,key=lambda x:x["id"]) for i,c in enumerate(obj["acceptance_criteria"])]
+          assert len(expected)==82 and len(matrix["rows"])==82
+          assert [(r["feature_id"],int(r["id"].split("AC-")[1]),r["criterion"]) for r in matrix["rows"]]==expected
+          assert len({r["id"] for r in matrix["rows"]})==82
+          assert collections.Counter(r["status"] for r in matrix["rows"])=={"SCOPE-PASS":3,"PARTIAL":50,"NOT-IMPLEMENTED":29}
+          for r in matrix["rows"]:
+              assert r["release_or_obligation_closed"] is False and r["remaining_gap"]
+              for path in r["evidence_paths"]:
+                  subprocess.run(["git","cat-file","-e",matrix["candidate_source"]+":"+path],check=True)
+          for obj in features:
+              old=json.loads(subprocess.check_output(["git","show","b318736934cdf9dac7260c19d3469ccccf41719a:packages/provenistem/features/records/"+obj["id"]+".json"],text=True))
+              assert obj["acceptance_criteria"]==old["acceptance_criteria"]
+              if obj["implementation_status"]=="in_progress":
+                  assert any(e["source_sha"]==matrix["candidate_source"] and e["kind"]=="test" for e in obj["evidence"])
+                  assert any(e["source_sha"]=="b8fe71e2c2a3cc230274331dd1622c18b7849e9a" and e["kind"]=="audit" for e in obj["evidence"])
+          ve=json.loads(subprocess.check_output(["git","show","b8fe71e2c2a3cc230274331dd1622c18b7849e9a:state/antwork-mr001/v0.0.2/candidate-evidence.json"],text=True))
+          assert ve["source"]==matrix["candidate_source"] and len(ve["ci"])==2 and all(x["head_sha"]==ve["source"] and x["conclusion"]=="success" for x in ve["ci"])
+          print("MR003_ALL_82_CRITERIA_RECONCILED_WITHOUT_CLOSURE")
           print("PROVENISTEM_ANTWORK_VERIFIED 12 ideas; 20 features; 42 mapped RB requirements; 590 legacy open; exact record status preserved")
           PY
+      - name: Independently replay pre-fix failure and repaired regression suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          w="$(mktemp -d)"
+          src=7ceb54835933b8d922f43f7dd4f9cba1229992aa
+          previous=8358867bcbc51e72f168d1bf198bc07d3a43116e
+          git archive "$src" src/main/java/org/antwork/core src/test/java/org/antwork/foundation | tar -x -C "$w"
+          cd "$w"
+          find src -name '*.java' | sort > sources.txt
+          mkdir fixed old
+          javac -d fixed @sources.txt
+          java -cp fixed org.antwork.foundation.FoundationUnitTestSuite | tee fixed.log
+          grep -Fx '[ANTWORK_V002_UNIT_TESTS_PASSED] total=185' fixed.log
+          git -C "$GITHUB_WORKSPACE" show "$previous:src/main/java/org/antwork/core/biology/AntBiologicalState.java" > src/main/java/org/antwork/core/biology/AntBiologicalState.java
+          javac -d old @sources.txt
+          if java -cp old org.antwork.foundation.FoundationUnitTestSuite > old.log 2>&1; then
+            echo 'FAIL: original constructor unexpectedly passed the added regression'
+            exit 1
+          fi
+          grep -F 'direct mismatched colony identity | expected IllegalArgumentException to be thrown' old.log
+          echo 'MR001_ORIGINAL_DEFECT_REPRODUCED_AND_FIXED'

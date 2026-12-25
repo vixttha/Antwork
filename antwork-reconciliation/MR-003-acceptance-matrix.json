@@ -1,0 +1,1013 @@
+{
+  "schema_version": 1,
+  "source_catalog": "b318736934cdf9dac7260c19d3469ccccf41719a",
+  "original_catalog": "542f7b92d79d60e9ca0afe1bc553734d0cba9e39",
+  "candidate_source": "7ceb54835933b8d922f43f7dd4f9cba1229992aa",
+  "previous_reported_count": 64,
+  "previous_count_status": "not supported by the original or current authoritative catalog",
+  "counts": {
+    "original": 20,
+    "expanded_non_rb": 20,
+    "rb001": 42,
+    "total": 82,
+    "PARTIAL": 50,
+    "NOT-IMPLEMENTED": 29,
+    "SCOPE-PASS": 3
+  },
+  "meaning": "Scope-pass means a foundation-level witness only, not completion of a feature, obligation or release. Remaining work stays open; evidence paths are feature-level candidate anchors, not proof of every clause.",
+  "rows": [
+    {
+      "id": "FEAT-000001/AC-01",
+      "feature_id": "FEAT-000001",
+      "criterion": "No runtime model calls; identical seeded inputs reproduce decisions.",
+      "origin": "original catalog",
+      "status": "PARTIAL",
+      "remaining_gap": "Seeded decision tests and LAW-001 source scan; no integrated offline gameplay or full runtime dependency audit.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/decision/MechanicalDecisionEngine.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000001/AC-02",
+      "feature_id": "FEAT-000001",
+      "criterion": "An ant has one authoritative eligible action at a time; gates, deterministic tie-breaking, bounded planning and profile-dependent behavior do not authorize external inference.",
+      "origin": "expanded catalog",
+      "status": "PARTIAL",
+      "remaining_gap": "Utility gates/ties and bounds tested; planner and species-integrated behavior deferred.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/decision/MechanicalDecisionEngine.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000001/AC-03",
+      "feature_id": "FEAT-000001",
+      "criterion": "RB-M01: Use conventional deterministic mechanics under LAW-001; no model or external inference dependency. Acceptance witness: Dependency/source audit and offline gameplay run.",
+      "origin": "RB-M01",
+      "status": "PARTIAL",
+      "remaining_gap": "WP-01/04: full transitive dependency audit and offline gameplay witness; no AI runtime found in scanned Java.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/decision/MechanicalDecisionEngine.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000001/AC-04",
+      "feature_id": "FEAT-000001",
+      "criterion": "RB-M02: Represent individual behavior with explicit finite states and legal transitions. Acceptance witness: Illegal transitions rejected; state transitions tested.",
+      "origin": "RB-M02",
+      "status": "NOT-IMPLEMENTED",
+      "remaining_gap": "WP-04: explicit behavior transition table and illegal transitions.",
+      "evidence_paths": [],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000001/AC-05",
+      "feature_id": "FEAT-000001",
+      "criterion": "RB-M03: Compose eligible actions with bounded behavior trees; avoid unbounded recursion. Acceptance witness: Traversal quota and termination tests.",
+      "origin": "RB-M03",
+      "status": "NOT-IMPLEMENTED",
+      "remaining_gap": "WP-04: bounded traversal, depth/fanout and termination.",
+      "evidence_paths": [],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000001/AC-06",
+      "feature_id": "FEAT-000001",
+      "criterion": "RB-M04: Use one mechanical utility selector with hard eligibility gates, bounded scores and explicit tie-breaking. Acceptance witness: Ineligible action never wins; repeatable selections.",
+      "origin": "RB-M04",
+      "status": "SCOPE-PASS",
+      "remaining_gap": "WP-04: preserve the one selector when individual behavior integration lands.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/decision/MechanicalDecisionEngine.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000001/AC-07",
+      "feature_id": "FEAT-000001",
+      "criterion": "RB-M06: Use bounded on-demand mechanical planning; cap planning work and fallback predictably. Acceptance witness: Exhaustion, failure and fallback tests.",
+      "origin": "RB-M06",
+      "status": "NOT-IMPLEMENTED",
+      "remaining_gap": "WP-04: quotas, exhaustion and fallback.",
+      "evidence_paths": [],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000001/AC-08",
+      "feature_id": "FEAT-000001",
+      "criterion": "RB-M08: Bound individual and colony memory; preserve defined adaptation and expiry semantics. Acceptance witness: Memory capacity, expiry and reload tests.",
+      "origin": "RB-M08",
+      "status": "NOT-IMPLEMENTED",
+      "remaining_gap": "WP-04/11: capacity, expiry, reload and adaptation rules.",
+      "evidence_paths": [],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000001/AC-09",
+      "feature_id": "FEAT-000001",
+      "criterion": "RB-M11: Use explicit seeded random event streams and stable ordering; scope deterministic guarantees to specified inputs and scheduler. Acceptance witness: Identical replay and stream isolation tests.",
+      "origin": "RB-M11",
+      "status": "PARTIAL",
+      "remaining_gap": "WP-06: explicit independent domain stream and full scheduler/replay ordering witness.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/decision/MechanicalDecisionEngine.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000001/AC-10",
+      "feature_id": "FEAT-000001",
+      "criterion": "RB-M14: Supply bounded developer decision traces and shared engine interfaces parameterized by species profiles. Acceptance witness: Trace cap, no gameplay authority in inspector, and cross-profile contract tests.",
+      "origin": "RB-M14",
+      "status": "PARTIAL",
+      "remaining_gap": "WP-04/09/23: profile-bound engine adapter and bounded developer inspector across profiles.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/decision/MechanicalDecisionEngine.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000002/AC-01",
+      "feature_id": "FEAT-000002",
+      "criterion": "Trails decay and storage remains bounded.",
+      "origin": "original catalog",
+      "status": "SCOPE-PASS",
+      "remaining_gap": "Sparse field decay and capacity verified in foundation tests; field only.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/pheromone/SparsePheromoneField.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000002/AC-02",
+      "feature_id": "FEAT-000002",
+      "criterion": "Recruitment, decay, diffusion, colony/chunk isolation and route invalidation are independently bounded; competing local signals are tested against actual colony demand.",
+      "origin": "expanded catalog",
+      "status": "PARTIAL",
+      "remaining_gap": "Recruitment, crowding and decay tested; diffusion, route invalidation, demand and colony/chunk isolation deferred.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/pheromone/SparsePheromoneField.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000002/AC-03",
+      "feature_id": "FEAT-000002",
+      "criterion": "RB-M05: Combine local communication with authoritative colony demand without bypassing eligibility. Acceptance witness: Competing demand and local signal scenarios.",
+      "origin": "RB-M05",
+      "status": "NOT-IMPLEMENTED",
+      "remaining_gap": "WP-04/05/07/11: authoritative demand and arbitration, conflicting demand scenarios.",
+      "evidence_paths": [],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000002/AC-04",
+      "feature_id": "FEAT-000002",
+      "criterion": "RB-M07: Represent pheromones sparsely with bounded field and route-network storage, diffusion/decay and numerical safety. Acceptance witness: Limit, saturation, decay and chunk-boundary tests.",
+      "origin": "RB-M07",
+      "status": "PARTIAL",
+      "remaining_gap": "WP-05: route network, diffusion, colony/chunk isolation and persistence tests.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/pheromone/SparsePheromoneField.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000003/AC-01",
+      "feature_id": "FEAT-000003",
+      "criterion": "Transitions conserve individuals and respect developmental gates.",
+      "origin": "original catalog",
+      "status": "PARTIAL",
+      "remaining_gap": "Development stage transitions, nutrient accounting and population tests; full authoritative organism lifecycle deferred.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/biology/LifecycleRules.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000003/AC-02",
+      "feature_id": "FEAT-000003",
+      "criterion": "Age, development, injury, hydration and starvation must not silently substitute for one another; validate identity, species and stage before transitions.",
+      "origin": "expanded catalog",
+      "status": "PARTIAL",
+      "remaining_gap": "Stage/identity/species guards and temperature demonstrated; injury, hydration, hunger and age integration deferred.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/biology/LifecycleRules.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000003/AC-03",
+      "feature_id": "FEAT-000003",
+      "criterion": "RB-B01: Use stable organism identity and explicit lifecycle stage; reject impossible state transitions. Acceptance witness: Lifecycle transition table and invalid input tests.",
+      "origin": "RB-B01",
+      "status": "PARTIAL",
+      "remaining_gap": "WP-08/07: authoritative organism lifecycle and full invalid-state transition coverage.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/biology/LifecycleRules.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000003/AC-04",
+      "feature_id": "FEAT-000003",
+      "criterion": "RB-B02: Model egg, larva, pupa and adult development where supported by the species; no fabricated universal timing. Acceptance witness: Species-specific stage sequence and timing provenance.",
+      "origin": "RB-B02",
+      "status": "PARTIAL",
+      "remaining_gap": "WP-08/10: calibrated stage durations and evidence-bound timing.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/biology/LifecycleRules.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000003/AC-05",
+      "feature_id": "FEAT-000003",
+      "criterion": "RB-B03: Keep biological age, developmental progress and simulation clock distinct. Acceptance witness: Pause, elapsed time and reload tests.",
+      "origin": "RB-B03",
+      "status": "PARTIAL",
+      "remaining_gap": "WP-08/22: pause, elapsed time, reload and clock integration.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/biology/LifecycleRules.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000003/AC-06",
+      "feature_id": "FEAT-000003",
+      "criterion": "RB-B04: Derive caste eligibility from supported biological and species rules; reject unsupported caste creation. Acceptance witness: Allowed/forbidden caste transition tests.",
+      "origin": "RB-B04",
+      "status": "PARTIAL",
+      "remaining_gap": "WP-08/09: caste development and eligibility across supported profiles.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/biology/LifecycleRules.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000003/AC-07",
+      "feature_id": "FEAT-000003",
+      "criterion": "RB-B05: Account for food and nutrient transfers without negative balances, duplication or overflow. Acceptance witness: Conservation, boundary and interrupted transfer tests.",
+      "origin": "RB-B05",
+      "status": "PARTIAL",
+      "remaining_gap": "WP-08/07: global transfer ledger and interrupted transfer tests.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/biology/LifecycleRules.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000003/AC-08",
+      "feature_id": "FEAT-000003",
+      "criterion": "RB-B07: Represent temperature exposure and responses using bounded arithmetic and calibrated species parameters. Acceptance witness: Temperature threshold/overflow tests and evidence review.",
+      "origin": "RB-B07",
+      "status": "PARTIAL",
+      "remaining_gap": "WP-08/10: scientific calibration, upper/lower tolerance and exposure response.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/biology/LifecycleRules.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000003/AC-09",
+      "feature_id": "FEAT-000003",
+      "criterion": "RB-B15: Preserve ownership boundaries: genetics supplies inherited inputs, ecology supplies environmental inputs, biological state resolves injury/death. Acceptance witness: Cross-boundary authority and no-double-application tests.",
+      "origin": "RB-B15",
+      "status": "PARTIAL",
+      "remaining_gap": "WP-08/12/14/17: genetics/ecology/combat integration and competing authority negative tests.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/biology/LifecycleRules.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000004/AC-01",
+      "feature_id": "FEAT-000004",
+      "criterion": "Unsupported castes and behaviors are rejected.",
+      "origin": "original catalog",
+      "status": "SCOPE-PASS",
+      "remaining_gap": "Frozen SpeciesRegistry and Lasius niger profile reject unsupported caste/behavior within existing profile.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/species/SpeciesRegistry.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000004/AC-02",
+      "feature_id": "FEAT-000004",
+      "criterion": "Species 001 is a provisional implementation profile until evidence/calibration and owner acceptance are recorded; no recolor or automatic spawn eligibility.",
+      "origin": "expanded catalog",
+      "status": "PARTIAL",
+      "remaining_gap": "Provisional species and reference evidence retained; calibrated profile and gameplay/spawn acceptance deferred.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/species/SpeciesRegistry.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000004/AC-03",
+      "feature_id": "FEAT-000004",
+      "criterion": "RB-B16: Require documented units, ranges, provenance, uncertainty and validation before declaring species biology calibrated. Acceptance witness: Parameter schema tests and dossier-to-parameter audit.",
+      "origin": "RB-B16",
+      "status": "PARTIAL",
+      "remaining_gap": "WP-08/10: validated source-linked parameter schema and uncertainty audit.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/species/SpeciesRegistry.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000004/AC-04",
+      "feature_id": "FEAT-000004",
+      "criterion": "RB-T01: Use stable namespaced species identity separate from display name and taxonomy labels. Acceptance witness: Duplicate ID rejection and rename/save compatibility tests.",
+      "origin": "RB-T01",
+      "status": "PARTIAL",
+      "remaining_gap": "WP-09/22: direct duplicate ID/rename/save compatibility tests.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/species/SpeciesRegistry.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000004/AC-05",
+      "feature_id": "FEAT-000004",
+      "criterion": "RB-T02: Record scientific name, taxonomic identity, evidence references and uncertainty explicitly. Acceptance witness: Taxonomy/schema audit.",
+      "origin": "RB-T02",
+      "status": "PARTIAL",
+      "remaining_gap": "WP-09/10: structured taxonomic evidence references and uncertainty fields.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/species/SpeciesRegistry.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000004/AC-06",
+      "feature_id": "FEAT-000004",
+      "criterion": "RB-T03: Make species declaration explicit and registry validation fail closed on missing or invalid required fields. Acceptance witness: Duplicate/invalid/unknown profile tests.",
+      "origin": "RB-T03",
+      "status": "PARTIAL",
+      "remaining_gap": "WP-09: required-field/range validation, explicit invalid/duplicate/unknown profile witnesses.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/species/SpeciesRegistry.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000004/AC-07",
+      "feature_id": "FEAT-000004",
+      "criterion": "RB-T04: Declare caste and reproductive/founding-mode eligibility per species. Acceptance witness: Unsupported caste and founding-mode rejection tests.",
+      "origin": "RB-T04",
+      "status": "PARTIAL",
+      "remaining_gap": "WP-09/08: reject incompatible founding mode when creating colony, eligibility fixture.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/species/SpeciesRegistry.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000004/AC-08",
+      "feature_id": "FEAT-000004",
+      "criterion": "RB-T05: Declare development and lifecycle parameters with biological applicability and evidence status. Acceptance witness: Missing/provisional/calibrated distinction tested.",
+      "origin": "RB-T05",
+      "status": "PARTIAL",
+      "remaining_gap": "WP-09/10: distinguish missing/provisional/calibrated per parameter, full stage timing.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/species/SpeciesRegistry.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000004/AC-09",
+      "feature_id": "FEAT-000004",
+      "criterion": "RB-T06: Describe environmental tolerance and ecological behavior using units and source-bound ranges rather than global defaults. Acceptance witness: Missing data and out-of-range validation tests.",
+      "origin": "RB-T06",
+      "status": "PARTIAL",
+      "remaining_gap": "WP-09/10: environmental tolerance ranges, units, missing/range rejection and ecological evidence.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/species/SpeciesRegistry.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000004/AC-10",
+      "feature_id": "FEAT-000004",
+      "criterion": "RB-T07: Represent geographical and habitat evidence separately from Minecraft biome spawn configuration. Acceptance witness: No automatic spawn authorization from real-world range alone.",
+      "origin": "RB-T07",
+      "status": "PARTIAL",
+      "remaining_gap": "WP-09/10/20: separate habitat evidence and explicit biome spawn policy, integration test.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/species/SpeciesRegistry.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000004/AC-11",
+      "feature_id": "FEAT-000004",
+      "criterion": "RB-T08: Declare behavioral and companion/combat eligibility without bypassing RB-M, RB-B or higher-level owner/server policies. Acceptance witness: Ineligible action and species policy tests.",
+      "origin": "RB-T08",
+      "status": "PARTIAL",
+      "remaining_gap": "WP-09/15/17/23: integrate profile gates and server policies; no combat/companion capability asserted.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/species/SpeciesRegistry.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000004/AC-12",
+      "feature_id": "FEAT-000004",
+      "criterion": "RB-T12: Add new species through schema, scientific review and mechanical integration tests; no hardcoded exceptional brain authority. Acceptance witness: Second-profile contract fixture and quality gate review.",
+      "origin": "RB-T12",
+      "status": "PARTIAL",
+      "remaining_gap": "WP-09/10: second-profile fixture, schema quality gate and shared engine integration.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/species/SpeciesRegistry.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000005/AC-01",
+      "feature_id": "FEAT-000005",
+      "criterion": "No task or resource is claimed twice.",
+      "origin": "original catalog",
+      "status": "PARTIAL",
+      "remaining_gap": "Exclusive reservation and revision replay primitives tested; actual task/resource assignment not integrated.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/identity/ExclusiveReservationTable.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000005/AC-02",
+      "feature_id": "FEAT-000005",
+      "criterion": "Task release, expiry, producer retry and cancellation must preserve resource custody and prevent duplicate assignments under contention.",
+      "origin": "expanded catalog",
+      "status": "PARTIAL",
+      "remaining_gap": "Leases and replay rejection demonstrated; producer/cancellation custody and integrated contention deferred.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/identity/ExclusiveReservationTable.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000005/AC-03",
+      "feature_id": "FEAT-000005",
+      "criterion": "RB-M12: Represent colony demand via task signals and exclusive reservations; release or reconcile abandoned work. Acceptance witness: Contention, cancellation and failure tests.",
+      "origin": "RB-M12",
+      "status": "PARTIAL",
+      "remaining_gap": "WP-07/11: task demand lifecycle, cancellation cleanup and failure reconciliation.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/identity/ExclusiveReservationTable.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000006/AC-01",
+      "feature_id": "FEAT-000006",
+      "criterion": "Identity survives save/load without duplication.",
+      "origin": "original catalog",
+      "status": "NOT-IMPLEMENTED",
+      "remaining_gap": "Durable save/load is absent; no persistence guarantee.",
+      "evidence_paths": [],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000006/AC-02",
+      "feature_id": "FEAT-000006",
+      "criterion": "Reject an AntId whose colonyValue disagrees with ColonyId.value; demonstrate cross-colony identity rejection, membership continuity and nonduplication on reload; actual colony progression and queen succession remain open.",
+      "origin": "expanded catalog",
+      "status": "PARTIAL",
+      "remaining_gap": "MR-001 repairs mismatch; five new tests cover direct/founding/egg/account/fidelity paths. Reload, social behavior and succession deferred.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/simulation/PopulationAccount.java",
+        "src/main/java/org/antwork/core/biology/AntBiologicalState.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000006/AC-03",
+      "feature_id": "FEAT-000006",
+      "criterion": "RB-B12: Track colony maturity separately from individual age and stage. Acceptance witness: Colony maturity transitions and cohort tests.",
+      "origin": "RB-B12",
+      "status": "PARTIAL",
+      "remaining_gap": "WP-08/11: actual colony progression and maturity transitions, not merely origin field.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/simulation/PopulationAccount.java",
+        "src/main/java/org/antwork/core/biology/AntBiologicalState.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000007/AC-01",
+      "feature_id": "FEAT-000007",
+      "criterion": "Offspring traits obey inheritance bounds.",
+      "origin": "original catalog",
+      "status": "NOT-IMPLEMENTED",
+      "remaining_gap": "No inheritance engine.",
+      "evidence_paths": [],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000007/AC-02",
+      "feature_id": "FEAT-000007",
+      "criterion": "Seed inherited variation; separate lineage genotype, developmental expression and transient state; preserve genealogical and individual identity across save/load.",
+      "origin": "expanded catalog",
+      "status": "NOT-IMPLEMENTED",
+      "remaining_gap": "No genotype/expression or genealogical save/load implementation.",
+      "evidence_paths": [],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000007/AC-03",
+      "feature_id": "FEAT-000007",
+      "criterion": "RB-M09: Separate inherited behavioral traits from developmental expression and transient state. Acceptance witness: Deterministic inheritance and expression tests; no invented species baseline.",
+      "origin": "RB-M09",
+      "status": "NOT-IMPLEMENTED",
+      "remaining_gap": "WP-12: genotype vs phenotype and transient state, seeded inheritance tests.",
+      "evidence_paths": [],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000007/AC-04",
+      "feature_id": "FEAT-000007",
+      "criterion": "RB-T09: Keep profile capabilities separate from individual or lineage genetic modifications; apply approved preset constraints. Acceptance witness: Profile/lineage mutation isolation tests.",
+      "origin": "RB-T09",
+      "status": "NOT-IMPLEMENTED",
+      "remaining_gap": "WP-09/12: isolated profile and lineage modification under preset constraints.",
+      "evidence_paths": [],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000008/AC-01",
+      "feature_id": "FEAT-000008",
+      "criterion": "No incompatible major traits stack.",
+      "origin": "original catalog",
+      "status": "NOT-IMPLEMENTED",
+      "remaining_gap": "No specialization engine.",
+      "evidence_paths": [],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000008/AC-02",
+      "feature_id": "FEAT-000008",
+      "criterion": "Natural, Extended and Fantasy presets remain distinct; at most one major specialization per lineage, with explicit trade-offs, curated minor inheritance and recombination. Rare wild discovery does not grant production; material generation requires an approved material and bounded recipe.",
+      "origin": "expanded catalog",
+      "status": "NOT-IMPLEMENTED",
+      "remaining_gap": "Presets, recombination, rare discovery and material production deferred.",
+      "evidence_paths": [],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000009/AC-01",
+      "feature_id": "FEAT-000009",
+      "criterion": "Chamber capacity and resource conservation hold.",
+      "origin": "original catalog",
+      "status": "NOT-IMPLEMENTED",
+      "remaining_gap": "No nest/chamber implementation.",
+      "evidence_paths": [],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000009/AC-02",
+      "feature_id": "FEAT-000009",
+      "criterion": "Nest and chamber capacity, resources, brood custody and mixed-lineage occupancy are explicit; environment and pathfinding constraints remain authoritative.",
+      "origin": "expanded catalog",
+      "status": "NOT-IMPLEMENTED",
+      "remaining_gap": "Nest capacity, custody, mixed lineages and pathfinding deferred.",
+      "evidence_paths": [],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000010/AC-01",
+      "feature_id": "FEAT-000010",
+      "criterion": "Starvation and environmental hazards remain meaningful.",
+      "origin": "original catalog",
+      "status": "NOT-IMPLEMENTED",
+      "remaining_gap": "No ecological gameplay hazard engine.",
+      "evidence_paths": [],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000010/AC-02",
+      "feature_id": "FEAT-000010",
+      "criterion": "Food, water, temperature, humidity, predation and resource availability are distinct calibrated inputs. No free food or survival advantage from fidelity degradation.",
+      "origin": "expanded catalog",
+      "status": "PARTIAL",
+      "remaining_gap": "Mechanical temperature and nutrient primitives exist; distinct ecology inputs/calibration and fidelity survival rules deferred.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/biology/LifecycleRules.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000010/AC-03",
+      "feature_id": "FEAT-000010",
+      "criterion": "RB-B06: Represent hunger and nutrition separately from damage; apply bounded species-appropriate consequences. Acceptance witness: Starvation and recovery scenarios with documented units.",
+      "origin": "RB-B06",
+      "status": "NOT-IMPLEMENTED",
+      "remaining_gap": "WP-08/14: hunger, metabolic depletion and consequences.",
+      "evidence_paths": [],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000010/AC-04",
+      "feature_id": "FEAT-000010",
+      "criterion": "RB-B08: Represent hydration/humidity and environmental exposure as distinct, evidence-labeled inputs where in scope. Acceptance witness: Dry/wet scenarios and documented unsupported cases.",
+      "origin": "RB-B08",
+      "status": "NOT-IMPLEMENTED",
+      "remaining_gap": "WP-08/14: distinct water and humidity inputs, dry/wet tests.",
+      "evidence_paths": [],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000011/AC-01",
+      "feature_id": "FEAT-000011",
+      "criterion": "Loyalty cannot bypass ownership or biological gates.",
+      "origin": "original catalog",
+      "status": "NOT-IMPLEMENTED",
+      "remaining_gap": "No loyalty/ownership gameplay.",
+      "evidence_paths": [],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000011/AC-02",
+      "feature_id": "FEAT-000011",
+      "criterion": "Individual loyalty is separate from colony affiliation; ownership, deployment restrictions and biological states remain authoritative. A companion retains identity, bounded experience and permanent-death rules.",
+      "origin": "expanded catalog",
+      "status": "NOT-IMPLEMENTED",
+      "remaining_gap": "Companion deployment, experience and authority mechanics deferred.",
+      "evidence_paths": [],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000012/AC-01",
+      "feature_id": "FEAT-000012",
+      "criterion": "Transfer and recovery never duplicate ants or inventories.",
+      "origin": "original catalog",
+      "status": "NOT-IMPLEMENTED",
+      "remaining_gap": "No portable habitat or transfer recovery.",
+      "evidence_paths": [],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000012/AC-02",
+      "feature_id": "FEAT-000012",
+      "criterion": "Backpack habitat storage is distinct from active deployment; advanced reproduction and production are bounded and specialty-gated; lost habitats persist and recover without duplication or free resources.",
+      "origin": "expanded catalog",
+      "status": "NOT-IMPLEMENTED",
+      "remaining_gap": "Storage/deployment, reproduction and recovery deferred.",
+      "evidence_paths": [],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000013/AC-01",
+      "feature_id": "FEAT-000013",
+      "criterion": "Stored ants cannot simultaneously act in the world.",
+      "origin": "original catalog",
+      "status": "NOT-IMPLEMENTED",
+      "remaining_gap": "No equipment custody.",
+      "evidence_paths": [],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000013/AC-02",
+      "feature_id": "FEAT-000013",
+      "criterion": "Spatial ants and equipment have explicit custody, deployment limits and biological eligibility; item copies cannot create ants or lose protected history.",
+      "origin": "expanded catalog",
+      "status": "NOT-IMPLEMENTED",
+      "remaining_gap": "Spatial ants, deployment and item copy protection deferred.",
+      "evidence_paths": [],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000014/AC-01",
+      "feature_id": "FEAT-000014",
+      "criterion": "Dead ants cannot be resurrected by reload or transfer.",
+      "origin": "original catalog",
+      "status": "PARTIAL",
+      "remaining_gap": "Terminal lifecycle primitive tested; reload and transfer not implemented.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/biology/LifecycleRules.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000014/AC-02",
+      "feature_id": "FEAT-000014",
+      "criterion": "Emergency rescue is a bounded pre-death intervention only. Death is terminal; a failed persistence or migration operation cannot resurrect or duplicate an individual.",
+      "origin": "expanded catalog",
+      "status": "PARTIAL",
+      "remaining_gap": "Death irreversible in supported transitions; rescue and persistence/migration deferred.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/biology/LifecycleRules.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000014/AC-03",
+      "feature_id": "FEAT-000014",
+      "criterion": "RB-B09: Keep injury and healing authoritative in the biological state; avoid double application via combat or vanilla events. Acceptance witness: Repeated event and injury/healing integration tests.",
+      "origin": "RB-B09",
+      "status": "NOT-IMPLEMENTED",
+      "remaining_gap": "WP-08/17: authoritative injury, healing and double-application prevention.",
+      "evidence_paths": [],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000014/AC-04",
+      "feature_id": "FEAT-000014",
+      "criterion": "RB-B10: Represent irreversible death and defined causes; no duplicate terminal outcome or silent resurrection. Acceptance witness: Repeated death event, reload and terminal-state tests.",
+      "origin": "RB-B10",
+      "status": "PARTIAL",
+      "remaining_gap": "WP-08/22: terminal outcome conservation across persisted reload.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/biology/LifecycleRules.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000015/AC-01",
+      "feature_id": "FEAT-000015",
+      "criterion": "Combat respects casualties, ownership and server PvP settings.",
+      "origin": "original catalog",
+      "status": "NOT-IMPLEMENTED",
+      "remaining_gap": "No combat or PvP integration.",
+      "evidence_paths": [],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000015/AC-02",
+      "feature_id": "FEAT-000015",
+      "criterion": "Natural and player-influenced colony warfare require server-configurable PvP rules, bounded events, ownership and permissions; death and resource accounting remain authoritative.",
+      "origin": "expanded catalog",
+      "status": "NOT-IMPLEMENTED",
+      "remaining_gap": "Warfare, authority, permissions and accounting deferred.",
+      "evidence_paths": [],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000016/AC-01",
+      "feature_id": "FEAT-000016",
+      "criterion": "Transitions conserve population, custody and resources.",
+      "origin": "original catalog",
+      "status": "PARTIAL",
+      "remaining_gap": "Two-tier exact snapshot round trip conserves population/nutrients; full custody and tier support deferred.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/simulation/PopulationAccount.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000016/AC-02",
+      "feature_id": "FEAT-000016",
+      "criterion": "Preserve exact protected identity, custody, nutrient totals and biological state across individual/cohort and future colony/regional transitions. Assert compression, performance, reload and migration independently.",
+      "origin": "expanded catalog",
+      "status": "PARTIAL",
+      "remaining_gap": "Two-tier exact identity and MR-001 isolation; compression, regional/colony fidelity, performance and reload deferred.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/simulation/PopulationAccount.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000016/AC-03",
+      "feature_id": "FEAT-000016",
+      "criterion": "RB-M10: Adapt simulation fidelity across individual, cohort, colony and regional tiers without duplicating identities or losing accounted state. Acceptance witness: Conservation and repeated round-trip tests across supported tiers.",
+      "origin": "RB-M10",
+      "status": "PARTIAL",
+      "remaining_gap": "WP-06: colony/regional transitions, actual compression, persistence and budgets.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/simulation/PopulationAccount.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000016/AC-04",
+      "feature_id": "FEAT-000016",
+      "criterion": "RB-B14: Preserve biological state across fidelity changes, save/load and migration; define failure behavior. Acceptance witness: Round-trip, corrupt-data and interrupted-write acceptance tests.",
+      "origin": "RB-B14",
+      "status": "PARTIAL",
+      "remaining_gap": "WP-06/22: save/load, migration, corrupt data, interrupted writes.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/simulation/PopulationAccount.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000017/AC-01",
+      "feature_id": "FEAT-000017",
+      "criterion": "Stale results and duplicate events cannot mutate state twice.",
+      "origin": "original catalog",
+      "status": "PARTIAL",
+      "remaining_gap": "Revision ledger and failure/reentry tests; integrated authority and client replay boundaries deferred.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/identity/IdempotentLedger.java",
+        "src/main/java/org/antwork/fabric/AntworkServerRuntime.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000017/AC-02",
+      "feature_id": "FEAT-000017",
+      "criterion": "Server authority and revision-bound replay guard cannot be bypassed by clients, retries, failed tasks or stale events; durable recovery, authorization, and safe migrations must be demonstrated independently.",
+      "origin": "expanded catalog",
+      "status": "PARTIAL",
+      "remaining_gap": "In-memory fail-stop demonstrated; durable recovery, authorization, migrations deferred.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/identity/IdempotentLedger.java",
+        "src/main/java/org/antwork/fabric/AntworkServerRuntime.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000017/AC-03",
+      "feature_id": "FEAT-000017",
+      "criterion": "RB-T10: Support compatible profile evolution with schema versioning and stable identity; reject unsupported downgrade/migration safely. Acceptance witness: Versioned save compatibility tests.",
+      "origin": "RB-T10",
+      "status": "NOT-IMPLEMENTED",
+      "remaining_gap": "WP-09/22: schema/versioned persistence compatibility and safe rejection.",
+      "evidence_paths": [],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000018/AC-01",
+      "feature_id": "FEAT-000018",
+      "criterion": "Overload degrades optional work without losing authoritative state.",
+      "origin": "original catalog",
+      "status": "PARTIAL",
+      "remaining_gap": "Bounded scheduler and failure retention tested; measured overload at integrated runtime not established.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/simulation/TickBudgetScheduler.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000018/AC-02",
+      "feature_id": "FEAT-000018",
+      "criterion": "Set and measure budgets for pathfinding, pheromone, scheduler work, memory, diagnostics, backpressure and long-running callback behavior under load; never drop authoritative work silently.",
+      "origin": "expanded catalog",
+      "status": "PARTIAL",
+      "remaining_gap": "Queue and candidate bounds tested; callback ceilings, telemetry/load and pathfinding budgets deferred.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/simulation/TickBudgetScheduler.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000018/AC-03",
+      "feature_id": "FEAT-000018",
+      "criterion": "RB-M13: Apply bounded tick budgets and graceful degradation while distinguishing critical from optional work; fail-stop is not durable rollback. Acceptance witness: Workload ceilings, saturation, failure and recovery-contract tests.",
+      "origin": "RB-M13",
+      "status": "PARTIAL",
+      "remaining_gap": "WP-06/22: task runtime ceiling, backpressure, durable restart/recovery; fail-stop is not rollback.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/simulation/TickBudgetScheduler.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000019/AC-01",
+      "feature_id": "FEAT-000019",
+      "criterion": "Starter colony completes its life cycle without unsupported soldier caste.",
+      "origin": "original catalog",
+      "status": "PARTIAL",
+      "remaining_gap": "Mechanical founding lifecycle and unsupported caste rejection tested; actual player-visible colony absent.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/species/LasiusNigerProfile.java",
+        "src/main/java/org/antwork/core/biology/LifecycleRules.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java",
+        "src/gametest/java/org/antwork/gametest/AntworkFoundationGameTest.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000019/AC-02",
+      "feature_id": "FEAT-000019",
+      "criterion": "Retain provisional Lasius niger peer-reviewed dossier and source-bound parameters, no unsupported soldier caste; actual player-visible starter cycle, calibrated behavior and ecology remain unimplemented.",
+      "origin": "expanded catalog",
+      "status": "PARTIAL",
+      "remaining_gap": "Provisional profile and research retained; calibration and gameplay deferred.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/species/LasiusNigerProfile.java",
+        "src/main/java/org/antwork/core/biology/LifecycleRules.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java",
+        "src/gametest/java/org/antwork/gametest/AntworkFoundationGameTest.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000019/AC-03",
+      "feature_id": "FEAT-000019",
+      "criterion": "RB-B11: Apply reproduction only to eligible organisms and conditions, with bounded accounting of offspring. Acceptance witness: Eligibility and no-duplication tests.",
+      "origin": "RB-B11",
+      "status": "PARTIAL",
+      "remaining_gap": "WP-08/11/07: global offspring identity and transactional reproduction gates.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/species/LasiusNigerProfile.java",
+        "src/main/java/org/antwork/core/biology/LifecycleRules.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java",
+        "src/gametest/java/org/antwork/gametest/AntworkFoundationGameTest.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000019/AC-04",
+      "feature_id": "FEAT-000019",
+      "criterion": "RB-B13: Model lifespan and mortality experimentally until species evidence and rates are calibrated. Acceptance witness: Source-linked parameter review and sensitivity tests.",
+      "origin": "RB-B13",
+      "status": "PARTIAL",
+      "remaining_gap": "WP-08/10: experimental mortality dynamics, parameter provenance and sensitivity.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/species/LasiusNigerProfile.java",
+        "src/main/java/org/antwork/core/biology/LifecycleRules.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java",
+        "src/gametest/java/org/antwork/gametest/AntworkFoundationGameTest.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000019/AC-05",
+      "feature_id": "FEAT-000019",
+      "criterion": "RB-T11: Preserve provenance and calibration status for Species 001 evidence, including the eight dossier categories. Acceptance witness: Reproducible dossier references and no unsupported certainty.",
+      "origin": "RB-T11",
+      "status": "PARTIAL",
+      "remaining_gap": "WP-10: all eight dossier categories mapped to parameter or explicit unsupported status, audit references.",
+      "evidence_paths": [
+        "src/main/java/org/antwork/core/species/LasiusNigerProfile.java",
+        "src/main/java/org/antwork/core/biology/LifecycleRules.java",
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java",
+        "src/gametest/java/org/antwork/gametest/AntworkFoundationGameTest.java"
+      ],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000020/AC-01",
+      "feature_id": "FEAT-000020",
+      "criterion": "Progression does not bypass ecology or genetics.",
+      "origin": "original catalog",
+      "status": "NOT-IMPLEMENTED",
+      "remaining_gap": "No player-facing progression.",
+      "evidence_paths": [],
+      "release_or_obligation_closed": false
+    },
+    {
+      "id": "FEAT-000020/AC-02",
+      "feature_id": "FEAT-000020",
+      "criterion": "Discovery, encyclopedia and stewardship do not bypass biology or ecology; gated progression is indirect and preserves individual species development, lineage restrictions and original release scope.",
+      "origin": "expanded catalog",
+      "status": "NOT-IMPLEMENTED",
+      "remaining_gap": "Discovery, encyclopedia, stewardship and progression deferred.",
+      "evidence_paths": [],
+      "release_or_obligation_closed": false
+    }
+  ]
+}

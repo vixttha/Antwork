@@ -19,7 +19,10 @@
     "refs": [
       "https://github.com/vixttha/Antwork/actions/runs/51774766213",
       "https://github.com/vixttha/Antwork/actions/runs/51775365137",
-      "https://github.com/vixttha/Antwork/actions/runs/51781691513"
+      "https://github.com/vixttha/Antwork/actions/runs/51781691513",
+      "https://github.com/vixttha/Antwork/actions/runs/51828766734",
+      "https://github.com/vixttha/Antwork/actions/runs/51828773548",
+      "https://github.com/vixttha/Antwork/actions/runs/51829026128"
     ]
   },
   "evidence": [
@@ -50,6 +53,20 @@
       "source_sha": "81bd29e9a76ff0a94abe9b8e5e1b28fb01fb99bd",
       "source_path": "state/code-stack.json",
       "receipt": "https://github.com/vixttha/Antwork/actions/runs/51782532656"
+    },
+    {
+      "kind": "test",
+      "claim": "Repaired exact candidate passed 185 unit scenarios and 3 GameTests; foundation evidence only, no feature completion.",
+      "source_sha": "7ceb54835933b8d922f43f7dd4f9cba1229992aa",
+      "source_path": "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java",
+      "receipt": "https://github.com/vixttha/Antwork/actions/runs/51828766734"
+    },
+    {
+      "kind": "audit",
+      "claim": "Refreshed native Veraphify exact candidate citation map; historical evidence retained; no feature completion.",
+      "source_sha": "b8fe71e2c2a3cc230274331dd1622c18b7849e9a",
+      "source_path": "state/antwork-mr001/v0.0.2/lookups.json",
+      "receipt": "https://github.com/vixttha/Antwork/actions/runs/51829026128"
     }
   ],
   "release_membership": "NOT_ASSERTED"

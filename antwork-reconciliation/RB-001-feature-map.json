@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "vixttha/Antwork",
   "catalog_previous_head": "542f7b92d79d60e9ca0afe1bc553734d0cba9e39",
-  "candidate_source": "8358867bcbc51e72f168d1bf198bc07d3a43116e",
+  "candidate_source": "7ceb54835933b8d922f43f7dd4f9cba1229992aa",
   "ratification_commit": "e382e5cd4bc6c5d2c777543afad5c37731fd4963",
   "reconciliation_commit": "a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6",
   "ratification_path": "docs/architecture/RB-001-ratification.md",
