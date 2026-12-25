@@ -1,0 +1,248 @@
+name: AntWork v0.0.3 MIC development CI
+
+on:
+  push:
+    branches: [v0.0.3-mechanical-intelligence-core]
+    paths:
+      - 'src/**'
+      - 'docs/**'
+      - 'README.md'
+      - 'build.gradle'
+      - 'settings.gradle'
+      - 'gradle.properties'
+      - 'gradle.lockfile'
+      - 'gradle/**'
+      - 'gradlew'
+      - 'gradlew.bat'
+      - '.github/workflows/v0.0.3-mic-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  security-and-governance-scan:
+    if: github.ref == 'refs/heads/v0.0.3-mechanical-intelligence-core'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run static security, supply-chain, and LAW-001 mechanical purity scan
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib, re, sys
+
+          import csv
+          errors = []
+          root = pathlib.Path('.')
+
+          # 1. Verify no -SNAPSHOT or dynamic (+) versions
+          for p in [
+              root / 'gradle.properties',
+              root / 'build.gradle',
+              root / 'settings.gradle',
+              root / 'gradle.lockfile',
+          ]:
+              txt = p.read_text(encoding='utf-8')
+              if re.search(r'[0-9A-Za-z._-]+-SNAPSHOT\b', txt):
+                  errors.append(f'{p}: forbidden -SNAPSHOT version token')
+              if re.search(r"['\"][^'\"]*:\+['\"]", txt):
+                  errors.append(f'{p}: forbidden dynamic + version')
+
+          # 2. Verify no obvious secrets/private keys across repo text files
+          secret_patterns = [
+              r'ghp_[A-Za-z0-9]{30,}',
+              r'github_pat_[A-Za-z0-9_]{30,}',
+              r'AKIA[0-9A-Z]{16}',
+              r'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----',
+          ]
+          scan_targets = [
+              p for p in root.rglob('*')
+              if p.is_file() and '.git' not in p.parts and 'build' not in p.parts
+          ]
+          for f in scan_targets:
+              try:
+                  txt = f.read_text(encoding='utf-8')
+              except Exception:
+                  continue
+              for pat in secret_patterns:
+                  if re.search(pat, txt):
+                      errors.append(f'{f}: matched secret pattern {pat}')
+
+          # 3. Verify least-privilege workflow permissions and no dangerous triggers
+          for wf in sorted((root / '.github/workflows').glob('*.yml')):
+              txt = wf.read_text(encoding='utf-8')
+              if 'permissions:' not in txt or 'contents: read' not in txt:
+                  errors.append(f'{wf}: missing least-privilege permissions: contents: read')
+              if re.search(r'^\s*pull_request_target\s*:', txt, re.M):
+                  errors.append(f'{wf}: forbidden pull_request_target trigger')
+
+          # 4. Enforce LAW-001 mechanical purity in src/main/java only
+          forbidden_tokens = [
+              'java.net.http',
+              'javax.net.ssl',
+              'openai',
+              'anthropic',
+              'langchain',
+              'Math.random(',
+              'ThreadLocalRandom',
+          ]
+          main_java = sorted((root / 'src/main/java').rglob('*.java'))
+          if not main_java:
+              errors.append('src/main/java: no Java source files found')
+          for jf in main_java:
+              txt = jf.read_text(encoding='utf-8')
+              lower = txt.lower()
+              for tok in forbidden_tokens:
+                  if tok.lower() in lower:
+                      errors.append(f'{jf}: forbidden LAW-001 token {tok!r}')
+
+          with (root / 'docs/evidence/obligation-index.csv').open(newline='', encoding='utf-8') as handle:
+              rows = list(csv.DictReader(handle))
+          if (len(rows) != 590 or len({(r['architecture'], r['obligation']) for r in rows}) != 590
+              or sum(r['source_status'] == 'frozen' for r in rows) != 42
+              or sum(r['source_status'] == 'proposed' for r in rows) != 548
+              or any(r['engineering_status'] != 'open' for r in rows)):
+              errors.append('590-obligation conservation check failed')
+          if errors:
+              for e in errors:
+                  print('FAIL:', e)
+              sys.exit(1)
+          print(f'PASS: security, supply-chain, and LAW-001 scan passed ({len(main_java)} main Java files checked)')
+          PY
+
+  build-unit-reproducibility-and-server:
+    if: github.ref == 'refs/heads/v0.0.3-mechanical-intelligence-core'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Build, run unit tests, verify foundation JAR, and prove reproducibility
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            echo "=== Tool versions ==="
+            java -version
+            javac -version
+            ./gradlew --no-daemon --console=plain --version
+
+            echo "=== Build 1 ==="
+            ./gradlew --no-daemon --console=plain clean build verifyFoundation
+            cp build/libs/antwork-0.0.2.jar /tmp/antwork-build-1.jar
+            SHA1=$(sha256sum /tmp/antwork-build-1.jar | awk '{print $1}')
+            echo "BUILD_1_SHA256=$SHA1"
+
+            echo "=== Build 2 (reproducibility check) ==="
+            ./gradlew --no-daemon --console=plain clean build verifyFoundation
+            cp build/libs/antwork-0.0.2.jar /tmp/antwork-build-2.jar
+            SHA2=$(sha256sum /tmp/antwork-build-2.jar | awk '{print $1}')
+            echo "BUILD_2_SHA256=$SHA2"
+
+            if [ "$SHA1" != "$SHA2" ]; then
+              echo "FAIL: Non-reproducible build! SHA1=$SHA1 SHA2=$SHA2"
+              exit 1
+            fi
+            echo "PASS: Reproducible build verified! SHA256=$SHA1"
+
+            echo "=== Wrapper & Lockfile SHA256 ==="
+            sha256sum gradle/wrapper/gradle-wrapper.jar gradle/wrapper/gradle-wrapper.properties gradle.lockfile
+          } 2>&1 | tee build-evidence.log
+          grep -n "ANTWORK_V002_UNIT_TESTS_PASSED] total=185" build-evidence.log
+          grep -F '[ANTWORK_MIC_FIXTURE_CHECKS_PASSED]' build-evidence.log
+      - name: Dedicated-server startup smoke probe
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p run
+          echo "eula=true" > run/eula.txt
+          echo "online-mode=false" > run/server.properties
+          echo "level-type=minecraft\\:flat" >> run/server.properties
+          echo "spawn-protection=0" >> run/server.properties
+          echo "max-players=1" >> run/server.properties
+          (
+            echo "stop"
+          ) | timeout --signal=TERM 300s bash -c '
+            set -o pipefail
+            exec ./gradlew --no-daemon --console=plain runServer --args="--nogui" 2>&1 | tee server-smoke.log
+          '
+          grep -n "ANTWORK_V002_FOUNDATION_INITIALIZED" server-smoke.log
+          grep -n "ANTWORK_V002_SERVER_RUNTIME_READY" server-smoke.log
+          grep -F "Done (" server-smoke.log
+          echo "PASS: Dedicated server initialized AntWork v0.0.2 foundation runtime"
+      - name: Retain build evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v0.0.3-mic-development-build-evidence
+          path: |
+            build-evidence.log
+            server-smoke.log
+            build/libs/*.jar
+          if-no-files-found: warn
+          retention-days: 7
+
+  minecraft-gametest:
+    if: github.ref == 'refs/heads/v0.0.3-mechanical-intelligence-core'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Run Minecraft 26.4.1 GameTests
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./gradlew --no-daemon --console=plain runGametest 2>&1 | tee gametest.log
+          grep -n "ANTWORK_V002_GAMETEST_RUNTIME_OK" gametest.log
+          grep -n "ANTWORK_V002_GAMETEST_LIFECYCLE_OK" gametest.log
+          grep -F '[ANTWORK_MIC_HEADLESS_GAMETEST_OK]' gametest.log
+          echo "PASS: foundation and MIC fixture GameTests"
+      - name: Retain GameTest evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v0.0.3-mic-development-gametest-evidence
+          path: |
+            gametest.log
+          if-no-files-found: warn
+          retention-days: 7
+
+  pure-java-fixture:
+    if: github.ref == 'refs/heads/v0.0.3-mechanical-intelligence-core'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Compile and execute foundation and MIC fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          find src/main/java/org/antwork/core src/test/java -name '*.java' | sort > /tmp/sources.txt
+          mkdir /tmp/mic-classes
+          javac --release 25 -d /tmp/mic-classes @/tmp/sources.txt
+          java -cp /tmp/mic-classes org.antwork.foundation.FoundationUnitTestSuite | tee /tmp/foundation.log
+          grep -F '[ANTWORK_V002_UNIT_TESTS_PASSED] total=185' /tmp/foundation.log
+          java -cp /tmp/mic-classes org.antwork.mic.MicFixtureSuite | tee /tmp/mic.log
+          grep -F '[ANTWORK_MIC_FIXTURE_CHECKS_PASSED]' /tmp/mic.log

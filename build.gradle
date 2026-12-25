@@ -87,3 +87,16 @@ tasks.register('verifyFoundation') {
         println "Verified AntWork v0.0.2 foundation JAR: Loom=${loom_version}, Gradle=${gradle.gradleVersion}, JDK=${System.getProperty('java.runtime.version')}"
     }
 }
+
+
+// Mechanical Intelligence Core fixture witnesses; the existing 185 scenarios remain unchanged.
+tasks.register('micFixtureTest', JavaExec) {
+    group = 'verification'
+    description = 'Execute deterministic MIC headless fixture checks (partial acceptance witnesses).'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'org.antwork.mic.MicFixtureSuite'
+}
+tasks.named('check') {
+    dependsOn tasks.named('micFixtureTest')
+}

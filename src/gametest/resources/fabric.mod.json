@@ -6,7 +6,8 @@
   "environment": "*",
   "entrypoints": {
     "fabric-gametest": [
-      "org.antwork.gametest.AntworkFoundationGameTest"
+      "org.antwork.gametest.AntworkFoundationGameTest",
+      "org.antwork.gametest.MicHeadlessGameTest"
     ]
   },
   "depends": {
