@@ -1,0 +1,60 @@
+name: Verify installed Antwork README v0.0.1
+on:
+  push:
+    branches: [readme-hq]
+    paths: ['versions/v0.0.1/**', 'versions/index.json', '.github/workflows/verify-installed-readme.yml']
+permissions:
+  contents: read
+jobs:
+  installed:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12'
+      - name: Verify archive and actual development branch placement
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --require-hashes -r tools/requirements.txt
+          python tools/check_archive.py --repo . --ref "$GITHUB_SHA"
+          git -c advice.detachedHead=false clone --no-checkout https://github.com/vixttha/Antwork.git "$RUNNER_TEMP/antwork"
+          git -C "$RUNNER_TEMP/antwork" checkout --detach 8f06b1aed5a154e107dc32a275d6709029f5e0dc
+          test "$(git -C "$RUNNER_TEMP/antwork" rev-parse HEAD^)" = 0185b0a5ffdc81a410880f8aa3fdaeb8a584c62d
+          python - <<'PY'
+          import json, pathlib, subprocess, os, hashlib, re
+          t=pathlib.Path(os.environ['RUNNER_TEMP'])/'antwork'
+          archive=pathlib.Path('versions/v0.0.1')
+          r=json.loads(pathlib.Path('versions/index.json').read_text())['records'][0]
+          assert r['target_commit']=='8f06b1aed5a154e107dc32a275d6709029f5e0dc' and r['status']=='accepted' and r['publication_commit'] is None
+          paths=[p for p in r['files'] if p!='CHANGELOG.md']
+          actual=set(subprocess.check_output(['git','-C',str(t),'diff','--name-only','HEAD^','HEAD'],text=True).splitlines())
+          assert actual==set(paths),actual
+          for p in paths:
+              assert (archive/p).read_bytes()==(t/p).read_bytes(),p
+              assert hashlib.sha256((t/p).read_bytes()).hexdigest()==r['files'][p]
+          for p in paths:
+              if not p.endswith('.md'): continue
+              for dest in re.findall(r'\[[^\]\n]+\]\(([^\s)]+)\)',(t/p).read_text()):
+                  if '://' in dest or dest.startswith('#'): continue
+                  assert ((t/p).parent/dest.split('#')[0]).is_file(),(p,dest)
+          for b in ['Provenistem','A.R.C.H','Veraphify','Code-Stack','Lydite-Test-Vault','readme-hq']:
+              assert 'https://github.com/vixttha/Antwork/tree/'+b+')' in (t/'README.md').read_text()
+          assert (t/'gradle.properties').read_text().find('mod_version=0.0.2')>=0
+          print('Exact branch README placement; only seven documentation paths, six BNAI links, zero code changes')
+          PY
+          python tools/check_readme_hq.py --repo "$RUNNER_TEMP/antwork" --ref 8f06b1aed5a154e107dc32a275d6709029f5e0dc --profile reference --receipt "$RUNNER_TEMP/installed-navigation.json"
+          test "$(git ls-remote https://github.com/vixttha/Antwork.git refs/heads/main | cut -f1)" = 0a92c26b647db83bc7d9739eca50c62f67354451
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: antwork-installed-readme-receipt
+          path: ${{ runner.temp }}/installed-navigation.json
+          if-no-files-found: error

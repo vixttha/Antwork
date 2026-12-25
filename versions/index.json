@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "version": "v0.0.1",
+      "status": "accepted",
+      "target_commit": "8f06b1aed5a154e107dc32a275d6709029f5e0dc",
+      "publication_commit": null,
+      "files": {
+        "README.md": "d58683c40dba5f50378b3528966161382b005acbe8d2454f7037b204feabb066",
+        "docs/readme/v0.0.1/MECHANICAL-CORE.md": "b636f4e8a4214a260f5d8f515dc31ab4fe2c6f6438a6ec5005df232e95212051",
+        "docs/readme/v0.0.1/DEVELOPMENT.md": "d6bb3fd4df6e527ba58b2ffeaa71e690646a687bec213997dcdf2dcade0cd866",
+        "docs/readme/v0.0.1/EVIDENCE.md": "5210c2b96842bc76aa14d494ac8afc5edf4286a66d319e0ae4cf58cb5a134fd3",
+        "docs/readme/v0.0.1/WORKSPACES.md": "024cf6df8fbe8ec34b2a5ce9b54da7216107f1166e5c38c4b6f001b5d8a55680",
+        "docs/readme/v0.0.1/CHANGELOG.md": "ae016035f7f5057e6f4148734f04bdce3581bc170a97b467f05f0d19b9c3fa40",
+        "docs/readme/v0.0.1/INSTALLATION.json": "8ebbdd2810388623f68361200bab85182af3712db7ca6ef0090236671a9dd35a",
+        "CHANGELOG.md": "99f22e88ea0c6cdc9e5c1075c1e521f84dc772308961aaf111a5139e89b9836b"
+      }
+    }
+  ]
+}

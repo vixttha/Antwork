@@ -1,0 +1,3 @@
+# README v0.0.1 — accepted for development branch
+
+2026-12-25: Owner approved the Unified Master draft and requested placement on `v0.0.3-mechanical-intelligence-core`. Exact installed copy is [8f06b1aed5a154e107dc32a275d6709029f5e0dc](https://github.com/vixttha/Antwork/commit/8f06b1aed5a154e107dc32a275d6709029f5e0dc); its source proposal is [559b13b2888a2274b3fbcebadca7b5c5bc22033b](https://github.com/vixttha/Antwork/tree/559b13b2888a2274b3fbcebadca7b5c5bc22033b/workspace/v0.0.1). The archive preserves the installed README and supporting pages, including adapted links and placement status. Main homepage publication, code implementation, product approval and release remain separate. This is documentation acceptance only.
