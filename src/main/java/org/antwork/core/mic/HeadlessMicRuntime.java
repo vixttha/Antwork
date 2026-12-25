@@ -46,7 +46,6 @@ public final class HeadlessMicRuntime {
         return work.read(s.scope(),id,s.tick(),s.revision()).filter(d->d.target().target().equals(id));
     }
     private List<Candidate> candidates(Snapshot s,Agent a,Map<Goal,Integer> urgency){
-        if(urgency.size()>6)throw new IllegalArgumentException("urgency cap");urgency.forEach((k,v)->{Objects.requireNonNull(k);bp(v);});
         List<Candidate> result=new ArrayList<>();
         var profile=registry.getOrThrow(s.bio().speciesId());
         for(Target t:s.targets()){
@@ -67,7 +66,12 @@ public final class HeadlessMicRuntime {
     }
     /** Fixture-supplied blocked target receipts, never a live world query. */
     public TickOutcome tick(Snapshot s,Map<Goal,Integer> urgency,Set<String> blocked){
-        guard();if(blocked.size()>MAX_TARGETS)throw new IllegalArgumentException("blocked target cap");registry.getOrThrow(s.bio().speciesId());
+        guard();Objects.requireNonNull(urgency);Objects.requireNonNull(blocked);
+        if(urgency.size()>6)throw new IllegalArgumentException("urgency cap");
+        urgency.forEach((k,v)->{Objects.requireNonNull(k);bp(v);});
+        if(blocked.size()>MAX_TARGETS)throw new IllegalArgumentException("blocked target cap");
+        blocked.forEach(BrainContracts::key);
+        registry.getOrThrow(s.bio().speciesId());
         Agent a=agent(s);
         // Release invalid lease before asking the brain to make another decision.
         if(a.claim!=null&&(!work.valid(a.claim,s.tick(),s.revision())||s.emergency()||s.bio().stage()==LifeStage.DEAD

@@ -96,20 +96,26 @@ public final class BrainContracts {
         return switch(g){case EXPLORE->s.expressed.exploration;case SURVIVE->BP-s.expressed.riskTolerance;
             case SOCIAL,FORAGE->BP-s.expressed.recruitmentThreshold;default->5000;};
     }
-    /** Existing authoritative selector, canonical order, zero integrated jitter. */
-    public static DecisionTrace<Choice> select(Snapshot s,SpeciesProfile profile,List<Candidate> input,long seed) {
+    /** Validate the immutable candidate payload before an authoritative tick is consumed. */
+    public static void validateCandidates(Snapshot s,List<Candidate> input) {
         Objects.requireNonNull(input);
         if(input.size()>MAX_CANDIDATES)throw new IllegalArgumentException("candidate cap");
+        Set<Choice> seen=new HashSet<>();
+        for(Candidate c:input) {
+            Objects.requireNonNull(c);
+            if(!seen.add(c.choice))throw new IllegalArgumentException("duplicate candidate");
+            if(c.factors.trait!=trait(s,c.choice.goal))throw new IllegalArgumentException("trait mismatch");
+        }
+    }
+    /** Existing authoritative selector, canonical order, zero integrated jitter. */
+    public static DecisionTrace<Choice> select(Snapshot s,SpeciesProfile profile,List<Candidate> input,long seed) {
+        validateCandidates(s,input);
         List<Candidate> sorted=new ArrayList<>(input);
         sorted.sort(Comparator.comparing((Candidate x)->x.choice.goal.name())
                 .thenComparing(x->x.choice.target,Comparator.nullsFirst(Comparator.naturalOrder())));
-        Set<Choice> seen=new HashSet<>();
         List<DecisionCandidate<Choice,Snapshot>> ds=new ArrayList<>();
         for(Candidate c:sorted) {
-            if(!seen.add(c.choice))throw new IllegalArgumentException("duplicate candidate");
             Factors f=c.factors;
-            // Typed authority input is normalized rather than permitting an arbitrary trait override.
-            if(f.trait!=trait(s,c.choice.goal))throw new IllegalArgumentException("trait mismatch");
             ds.add(new DecisionCandidate<>(c.choice,c.choice.goal.ordinal(),x->eligible(x,profile,c.choice),x->f.score()));
         }
         return new MechanicalDecisionEngine().select(s.tick,s,ds,DeterministicRng.forContext(seed,0x4d4943L,s.bio.id().sequence(),s.tick),0);
