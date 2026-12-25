@@ -1,0 +1,856 @@
+{
+  "schema_version": 1,
+  "plan": "AM-MIC-001 rev0.3 proposed addendum",
+  "baseline": "0185b0a5ffdc81a410880f8aa3fdaeb8a584c62d",
+  "historical_catalog": "a601151d2e93c7303e79ddb1ce68bbe233f0c1d8",
+  "status": "NOT RUN; planning only",
+  "existing": [
+    {
+      "id": 1,
+      "trace": "P-02; RB-M02",
+      "setup": "Start IDLE; supply valid snapshot, plan and accepted leaf across ticks.",
+      "expected": "Only legal edges in P-02; max four transitions per tick; eventual IDLE after completion."
+    },
+    {
+      "id": 2,
+      "trace": "P-02; RB-M02",
+      "setup": "Force IDLE→EXECUTING without planning/cache and TERMINAL→IDLE.",
+      "expected": "Both rejected, original state and authoritative digest unchanged."
+    },
+    {
+      "id": 3,
+      "trace": "P-02 P-13; RB-B10",
+      "setup": "Signal authoritative death twice while EXECUTING with claim and request.",
+      "expected": "TERMINAL once; clean matching claims/requests once; no later intents."
+    },
+    {
+      "id": 4,
+      "trace": "P-02 P-13; RB-M02",
+      "setup": "Invalidate revision while WAITING.",
+      "expected": "RECOVERING, matching cleanup, then IDLE on next valid tick; stale response ignored."
+    },
+    {
+      "id": 5,
+      "trace": "P-01 P-02; RB-B15",
+      "setup": "Send behavioral transition asking to alter injury, life stage or caste.",
+      "expected": "Rejected; biological snapshot unchanged."
+    },
+    {
+      "id": 6,
+      "trace": "P-01 P-02; RB-M11",
+      "setup": "Replay same snapshots, seed and event order twice.",
+      "expected": "Byte-identical canonical state transition sequence."
+    },
+    {
+      "id": 7,
+      "trace": "P-02 P-12; RB-M13",
+      "setup": "Arrange a chain needing five transitions in one tick.",
+      "expected": "At most four; continuation persists and next tick advances, no duplicate intent."
+    },
+    {
+      "id": 8,
+      "trace": "P-02 P-14; RB-M14",
+      "setup": "Inspect illegal edge and legal edge with inspector enabled.",
+      "expected": "Both reason codes present; inspector cannot write to FSM; disabled run same state."
+    },
+    {
+      "id": 9,
+      "trace": "P-05; RB-M03",
+      "setup": "Sequence children success, failure, success.",
+      "expected": "Only first two visited; returns FAILURE."
+    },
+    {
+      "id": 10,
+      "trace": "P-05; RB-M03",
+      "setup": "Selector inside one goal: failure, success, unvisited leaf.",
+      "expected": "Second succeeds; third not visited; goal unchanged."
+    },
+    {
+      "id": 11,
+      "trace": "P-05; RB-M03",
+      "setup": "False read-only condition before ACTION.",
+      "expected": "Action not called; no intent or state mutation."
+    },
+    {
+      "id": 12,
+      "trace": "P-05; RB-M03",
+      "setup": "Action returns RUNNING then SUCCESS on next tick.",
+      "expected": "Cursor resumes leaf; prior successful child not repeated; one intent committed."
+    },
+    {
+      "id": 13,
+      "trace": "P-05 P-13; RB-M12",
+      "setup": "Cancel running leaf twice after lease invalidation.",
+      "expected": "Exactly one cancellation and matching release; no stale later commit."
+    },
+    {
+      "id": 14,
+      "trace": "P-05; RB-M03",
+      "setup": "Compile depth 8 and depth 9 trees plus cyclic node graph.",
+      "expected": "Depth 8 accepted; depth 9 and cyclic graph rejected before runtime."
+    },
+    {
+      "id": 15,
+      "trace": "P-05 P-12; RB-M13",
+      "setup": "Compile 64 and 65 nodes; execute valid tree needing >32 visits.",
+      "expected": "64 accepted, 65 rejected; at most 32 visits/tick, continuation retained."
+    },
+    {
+      "id": 16,
+      "trace": "P-05; RB-M11",
+      "setup": "Run same tree with varied insertion order of registry entries.",
+      "expected": "Same canonical traversal, leaf results, intent sequence."
+    },
+    {
+      "id": 17,
+      "trace": "P-03 P-04; RB-M04 RB-T08",
+      "setup": "Dead/nonadult/unsupported caste or high-demand ineligible forage candidate vs eligible safe candidate.",
+      "expected": "Ineligible never wins; terminal no intent; biological eligibility wins over score."
+    },
+    {
+      "id": 18,
+      "trace": "P-04; RB-M04",
+      "setup": "Evaluate all terms 10000, all 0, N-only 10000, and boundary terms.",
+      "expected": "Scores 10000,0,4500 respectively in fixture; integrated range 0..10000; legacy API behavior preserved."
+    },
+    {
+      "id": 19,
+      "trace": "P-04; RB-M11",
+      "setup": "Equal score: different ranks; then equal rank reversed input order.",
+      "expected": "Lower rank wins; exact tie canonical first in both orders."
+    },
+    {
+      "id": 20,
+      "trace": "P-03 P-04; RB-M04",
+      "setup": "No candidates or all fail gates.",
+      "expected": "Empty selection; WAIT_SAFE only if independently eligible, no implicit action."
+    },
+    {
+      "id": 21,
+      "trace": "P-04 P-09; RB-M09",
+      "setup": "Vary expressed T from 0 to 10000 with fixed others; forbidden capability high T.",
+      "expected": "Delta 500 bp; no mutation of inherited traits; forbidden remains ineligible."
+    },
+    {
+      "id": 22,
+      "trace": "P-04 P-10; RB-M05",
+      "setup": "Set D from 0 to 10000; set emergency veto with competing trail.",
+      "expected": "Delta 2500 bp when eligible; emergency makes non-survival ineligible."
+    },
+    {
+      "id": 23,
+      "trace": "P-01 P-04; RB-M04",
+      "setup": "Supply negative, >10000, null required field, duplicate candidate key.",
+      "expected": "Reject invalid snapshot/candidate before selector; no commit; typed diagnostic."
+    },
+    {
+      "id": 24,
+      "trace": "P-04 P-14; RB-M14",
+      "setup": "Compare selected action against emitted score factors, priority and rejection list.",
+      "expected": "Trace reproduces selection exactly; 16 entry cap; no gameplay mutation."
+    },
+    {
+      "id": 25,
+      "trace": "P-06; RB-M06",
+      "setup": "Fixture goal requires observe→claim→inspect; costs 1,2,3 vs alternate cost 9.",
+      "expected": "Returns legal cost-6 plan when within bounds; no effects during planning."
+    },
+    {
+      "id": 26,
+      "trace": "P-06; RB-M06",
+      "setup": "Remove prerequisite or give invalid/negative cost.",
+      "expected": "No illegal plan; invalid definition rejected; state unchanged."
+    },
+    {
+      "id": 27,
+      "trace": "P-06; RB-M06",
+      "setup": "Fixture requiring 8 then 9 actions.",
+      "expected": "8 allowed; 9 cannot be returned; explicit bounded failure."
+    },
+    {
+      "id": 28,
+      "trace": "P-06 P-12; RB-M13",
+      "setup": "Graph of >128 expanded states and >256 frontier entries; slice >16.",
+      "expected": "Expansion/frontier/slice caps respected; failure or bounded continuation; no false SUCCESS."
+    },
+    {
+      "id": 29,
+      "trace": "P-06; RB-M06",
+      "setup": "Unreachable goal and deadline 20 ticks.",
+      "expected": "Typed no-plan/exhaustion/deadline; no search beyond deadline."
+    },
+    {
+      "id": 30,
+      "trace": "P-06 P-13; RB-M06",
+      "setup": "Invalidate plan prerequisites or lease while cached.",
+      "expected": "Drop plan before effect; cleanup and replan only after valid snapshot."
+    },
+    {
+      "id": 31,
+      "trace": "P-06 P-03; RB-M06",
+      "setup": "Exhaust planner; safe fallback eligible then ineligible.",
+      "expected": "WAIT_SAFE intent in first case only; second emits none; no repeated same-tick search."
+    },
+    {
+      "id": 32,
+      "trace": "P-06 P-04; RB-M11",
+      "setup": "Equal-cost alternative actions with randomized input definition order.",
+      "expected": "Same plan and expansion trace after canonical ordering."
+    },
+    {
+      "id": 33,
+      "trace": "P-08; RB-M07",
+      "setup": "Deposit base 1000 at empty cell, quality>=3000, crowd=0; repeat below threshold and crowd=8.",
+      "expected": "First adds 1000, latter zero; prior behavior retained; no negative intensity."
+    },
+    {
+      "id": 34,
+      "trace": "P-08; RB-M07",
+      "setup": "Single 1000 cell decay epoch 250; four loaded empty neighbors.",
+      "expected": "Post-decay 750; 46 each neighbor, source 566; total 750; blocked neighbor share stays."
+    },
+    {
+      "id": 35,
+      "trace": "P-08; RB-M07",
+      "setup": "Deposit in colony A/dim X at chunk edge and sample A/X adjacent, B/X, A/Y.",
+      "expected": "Only same-scope valid diffusion visible; foreign scope zero; negative coordinate boundary deterministic."
+    },
+    {
+      "id": 36,
+      "trace": "P-08 P-12; RB-M07",
+      "setup": "Exceed per-scope/global field and route caps; fill scope registry; force saturation.",
+      "expected": "Counts never exceed caps, deterministic evict/reject; explicit loss; no cross-scope eviction or leak."
+    },
+    {
+      "id": 37,
+      "trace": "P-07; RB-M08",
+      "setup": "Insert 17 discoveries, 9 outcomes, 129 colony entries.",
+      "expected": "16/8/128 maxima respected; expired-first eviction then defined tie order."
+    },
+    {
+      "id": 38,
+      "trace": "P-07 P-08; RB-M08 RB-M07",
+      "setup": "Read just before and at TTL; round-trip versioned fixture snapshot; corrupt fixture.",
+      "expected": "Expires exactly at TTL, read doesn't extend; valid digest preserved, malformed rejected; route invalidation works."
+    },
+    {
+      "id": 39,
+      "trace": "P-07; RB-M08",
+      "setup": "Confidence 9800 success, 300 failure; stale or cancelled response.",
+      "expected": "10000, 0 respectively; stale/cancel unchanged; inherited data immutable."
+    },
+    {
+      "id": 40,
+      "trace": "P-07 P-08; RB-M05 RB-M08",
+      "setup": "Observe same resource in two colony/dimension scopes; apply feedback only one.",
+      "expected": "Other scope unchanged; no feedback from noncommitted intents; demand remains independent."
+    },
+    {
+      "id": 41,
+      "trace": "P-10; RB-M05",
+      "setup": "Publish demand priority 10001, expired, wrong colony, then valid.",
+      "expected": "First three excluded without mutation; valid supplies D only."
+    },
+    {
+      "id": 42,
+      "trace": "P-10; RB-M12",
+      "setup": "Two ants including different colonies claim same physical target simultaneously.",
+      "expected": "One commit/holder only, loser no custody; stable order."
+    },
+    {
+      "id": 43,
+      "trace": "P-10; RB-M12",
+      "setup": "Claim at tick 100 lease 40; check 139,140; reclaim.",
+      "expected": "Valid 139, expired 140, new token; stale prior token denied."
+    },
+    {
+      "id": 44,
+      "trace": "P-10 P-13; RB-M12",
+      "setup": "Cancel/death/unload twice; retry stale same-holder release after reacquire.",
+      "expected": "Matching release once; new token preserved; active claims bounded at 1024."
+    },
+    {
+      "id": 45,
+      "trace": "P-09; RB-M09",
+      "setup": "Attempt to mutate trait snapshot through brain and trace; then compare original.",
+      "expected": "Immutable; identical inherited/expressed input digest; no inheritance computation."
+    },
+    {
+      "id": 46,
+      "trace": "P-03 P-09; RB-T08 RB-T09",
+      "setup": "Species 001 soldier, queen forage, synthetic profile denies forage, trait=10000.",
+      "expected": "All forbidden actions ineligible; no unsupported caste or second brain."
+    },
+    {
+      "id": 47,
+      "trace": "P-01 P-10; RB-B01 RB-M12",
+      "setup": "AntId colonyValue disagrees with ColonyId; forged demand targets foreign membership.",
+      "expected": "Reject before reservation; no ledger/state effects; baseline identity regression retained."
+    },
+    {
+      "id": 48,
+      "trace": "P-03 P-10; RB-B15",
+      "setup": "Run colony-work and forage fixture reporting to completion.",
+      "expected": "Population, nutrition, inventory and ownership digests unchanged; only fixture report/lease state."
+    },
+    {
+      "id": 49,
+      "trace": "P-12; RB-M13",
+      "setup": "Run 10k logical ticks at 256 active ants and 64 scopes with saturated work.",
+      "expected": "Each tick ≤4096 charged units, per-agent ≤128, ≤64 decisions; output timing/heap distributions, not hardware SLA."
+    },
+    {
+      "id": 50,
+      "trace": "P-12; RB-M13",
+      "setup": "Queue optional first, then accepted critical lifecycle and lease cleanup.",
+      "expected": "Critical processed before optional, reserved capacity honored, no silent critical drops."
+    },
+    {
+      "id": 51,
+      "trace": "P-12 P-14; RB-M13",
+      "setup": "Flood optional queues/trace requests beyond caps.",
+      "expected": "Defer/drop with counters, critical digest unaffected; no arbitrary callback in new hot path."
+    },
+    {
+      "id": 52,
+      "trace": "P-11; RB-M06 RB-M13",
+      "setup": "129 pending nav requests, >32 units per tick, blocked/unloaded target, deadline.",
+      "expected": "At most128 outstanding and one/ant; ≤32 units, rejection/failure/timeout; no movement mutation."
+    },
+    {
+      "id": 53,
+      "trace": "P-11 P-13; RB-M12",
+      "setup": "Deliver late, duplicate, forged revision and cross-dimension nav result.",
+      "expected": "Reject all; valid current result at most one commit."
+    },
+    {
+      "id": 54,
+      "trace": "P-12; RB-M10",
+      "setup": "Exercise supported individual↔cohort accounting repeatedly; schedule nonindividual.",
+      "expected": "Conserve protected identity/custody/population; no individual intent at coarse fidelity. Other transitions explicitly deferred."
+    },
+    {
+      "id": 55,
+      "trace": "P-12 P-13; RB-M13",
+      "setup": "Saturate critical queue then quiesce; inject precommit failure and unknown-effect exception.",
+      "expected": "Producer backpressure; accepted work drains once after saturation; precommit leaves unchanged; unknown-effect fail-stop retains evidence, no blind replay."
+    },
+    {
+      "id": 56,
+      "trace": "P-01 P-13; RB-M01 RB-B15",
+      "setup": "Client or reentrant callback attempts mutation; duplicate transaction ID and stale revision.",
+      "expected": "Denied; current server commit at most once; no client authority."
+    },
+    {
+      "id": 57,
+      "trace": "P-01 P-15; RB-M11",
+      "setup": "Run P-15 scenario replay twice, same fixture inputs/seed/scheduler; add unrelated RNG domain.",
+      "expected": "Canonical digests equal; unrelated RNG stream doesn't affect decisions."
+    },
+    {
+      "id": 58,
+      "trace": "P-16; RB-M01",
+      "setup": "Run exact baseline 185 unit scenarios plus new MIC tests at candidate commit.",
+      "expected": "All baseline 185 pass (no deletion/weakening) and all applicable new executable tests pass; report exact counts."
+    },
+    {
+      "id": 59,
+      "trace": "P-16; RB-M01",
+      "setup": "Run baseline three Fabric GameTests at candidate commit.",
+      "expected": "All three pass unchanged; no skipped assertions; record run and logs."
+    },
+    {
+      "id": 60,
+      "trace": "P-15; RB-M05 RB-M12 RB-M13",
+      "setup": "Headless integration: observation→trail→demand→contention→emergency→terminal/stale result.",
+      "expected": "Single selector and one intent/ant/tick, no duplicate custody, terminal no action, exact event trace."
+    },
+    {
+      "id": 61,
+      "trace": "P-16; RB-M01",
+      "setup": "Review runtime source/dependency graph and start dedicated offline headless server (after dependencies available).",
+      "expected": "No prohibited model/inference hooks or external AI services in gameplay, server ready, no paid runner."
+    },
+    {
+      "id": 62,
+      "trace": "P-16; RB-M11",
+      "setup": "Build twice from same commit/pinned inputs in isolated clean workdirs.",
+      "expected": "Identical SHA-256 JARs; exact runner/toolchain recorded; no version bump outside authorized branch."
+    },
+    {
+      "id": 63,
+      "trace": "P-16; RB-M14",
+      "setup": "Run supported native CodeStack/Provenistem/Lydite/Veraphify procedures and A.R.C.H. refresh; read back records.",
+      "expected": "Exact commit, actual validation receipts; no fabricated authority; any unsupported/missing evidence blocks clearance."
+    },
+    {
+      "id": 64,
+      "trace": "P-16; RB-M01",
+      "setup": "Compare canonical obligation CSV and existing 82 acceptance IDs with verified baseline; inspect git diff/history.",
+      "expected": "590 unique unchanged legacy open, 82 separate historical rows retained, 64 distinct new tests; main/history untouched; no implied obligation closure."
+    }
+  ],
+  "extension": [
+    {
+      "id": 65,
+      "p": 19,
+      "type": "E",
+      "base": 33,
+      "setup": "Two eligible workers sample the same scoped trail at threshold 3000; one below threshold.",
+      "expected": "Only eligible above-threshold worker is recruited; no global assignment."
+    },
+    {
+      "id": 66,
+      "p": 19,
+      "type": "N",
+      "base": null,
+      "setup": "Successful report by worker with base 1000; repeat distinct verified report; compare failed/cancelled one.",
+      "expected": "Only successful distinct report deposits; saturation/headroom rules apply, duplicate report no effect."
+    },
+    {
+      "id": 67,
+      "p": 19,
+      "type": "A",
+      "base": 34,
+      "setup": "Existing decay/diffusion oracle.",
+      "expected": "Same as 34; no separate criterion."
+    },
+    {
+      "id": 68,
+      "p": 19,
+      "type": "N",
+      "base": null,
+      "setup": "Authoritative observed resource becomes depleted; old trail and demand still present.",
+      "expected": "Resource goal invalid immediately on relevant snapshot; no new successful deposit; old trail decays normally."
+    },
+    {
+      "id": 69,
+      "p": 19,
+      "type": "N",
+      "base": null,
+      "setup": "Two workers have disjoint local targets, same fixture scope; replay.",
+      "expected": "Each may choose only own visible/valid communicated targets; independent exploration streams reproducible."
+    },
+    {
+      "id": 70,
+      "p": 20,
+      "type": "N",
+      "base": null,
+      "setup": "Adapter fixture observation radius 4 Manhattan cells; targets at 4 and 5, unobserved query attempted.",
+      "expected": "Only radius≤4 local targets or valid scoped reports permitted; no omniscient query."
+    },
+    {
+      "id": 71,
+      "p": 20,
+      "type": "E",
+      "base": 38,
+      "setup": "Supply expired observation, future tick and revision mismatch.",
+      "expected": "Expired/future/stale excluded; never creates eligible target."
+    },
+    {
+      "id": 72,
+      "p": 21,
+      "type": "E",
+      "base": 38,
+      "setup": "Cached route shares a changed edge; independent route unchanged.",
+      "expected": "Only matching route invalid; no movement committed from invalid memory."
+    },
+    {
+      "id": 73,
+      "p": 23,
+      "type": "A",
+      "base": 22,
+      "setup": "Demand changes utility without overriding gate.",
+      "expected": "Same as 22."
+    },
+    {
+      "id": 74,
+      "p": 23,
+      "type": "N",
+      "base": null,
+      "setup": "Holder dies; second eligible worker has valid demand and can schedule.",
+      "expected": "Matching lease released/expired before second claims; no duplicate custody; demand persists if still valid."
+    },
+    {
+      "id": 75,
+      "p": 23,
+      "type": "A",
+      "base": 44,
+      "setup": "Reacquire after stale cancellation.",
+      "expected": "Same as 44."
+    },
+    {
+      "id": 76,
+      "p": 24,
+      "type": "E",
+      "base": 41,
+      "setup": "No resource target in bounded view, demand remains.",
+      "expected": "No invented resource; WAIT_SAFE only if eligible; demand expires normally."
+    },
+    {
+      "id": 77,
+      "p": 24,
+      "type": "N",
+      "base": null,
+      "setup": "Known route blocked; fixture contains a second observed reachable target.",
+      "expected": "Invalidate first and try alternative only at next permitted epoch; no teleport, no global map."
+    },
+    {
+      "id": 78,
+      "p": 24,
+      "type": "A",
+      "base": 19,
+      "setup": "Equal score conflict with multiple ranked signals.",
+      "expected": "Same deterministic ties; 22 covers emergency."
+    },
+    {
+      "id": 79,
+      "p": 19,
+      "type": "A",
+      "base": 35,
+      "setup": "Foreign colony/dimension signal.",
+      "expected": "Same as 35 and 40."
+    },
+    {
+      "id": 80,
+      "p": 19,
+      "type": "E",
+      "base": 60,
+      "setup": "Trace integrated sequence.",
+      "expected": "Every collective effect traceable to individual accepted intent or authoritative demand, no centralized goal assignment."
+    },
+    {
+      "id": 81,
+      "p": 17,
+      "type": "A",
+      "base": 60,
+      "setup": "One active goal and commit.",
+      "expected": "Same as 60; 04 covers invalidation."
+    },
+    {
+      "id": 82,
+      "p": 17,
+      "type": "A",
+      "base": 22,
+      "setup": "Emergency invalidates ordinary work.",
+      "expected": "Same as 22 with 04 cleanup."
+    },
+    {
+      "id": 83,
+      "p": 17,
+      "type": "N",
+      "base": null,
+      "setup": "Commit at tick 100; challenger valid with high score at tick 119 and 120.",
+      "expected": "No ordinary switch before 120; at 120 evaluate using hysteresis; invalidation/terminal exempt."
+    },
+    {
+      "id": 84,
+      "p": 17,
+      "type": "N",
+      "base": null,
+      "setup": "Eligible incumbent score 5000; challengers 5499 and 5500 at permitted epoch.",
+      "expected": "Retain for 5499; switch for 5500; hard gate always superior."
+    },
+    {
+      "id": 85,
+      "p": 17,
+      "type": "N",
+      "base": null,
+      "setup": "Switch away from eligible goal at tick 120; challenger becomes old goal at 139 and 140.",
+      "expected": "Ordinary return blocked before 140; allowed at 140 if score passes; emergency exempt."
+    },
+    {
+      "id": 86,
+      "p": 25,
+      "type": "N",
+      "base": null,
+      "setup": "Same ant/goal/target/relevant revision fails three times.",
+      "expected": "Three attempts max for same failure key until new relevant observation/revision or fresh expiry; fallback."
+    },
+    {
+      "id": 87,
+      "p": 25,
+      "type": "N",
+      "base": null,
+      "setup": "Attempts fail at 100,120,160 (no invalidation).",
+      "expected": "Retry delays at least 20 then 40 ticks; after third block for 80 ticks then fresh eligibility only."
+    },
+    {
+      "id": 88,
+      "p": 25,
+      "type": "N",
+      "base": null,
+      "setup": "Same goal/target+plan step+relevant revision+outcome repeated 3 verified failures.",
+      "expected": "Counter saturates at 3; recovery once; no extra same-tick selector."
+    },
+    {
+      "id": 89,
+      "p": 25,
+      "type": "E",
+      "base": 55,
+      "setup": "Mutual claim contention with feasible alternative and critical backlog drained.",
+      "expected": "No circular waiting for multiple claims; bounded backoff/release, feasible alternative can progress."
+    },
+    {
+      "id": 90,
+      "p": 25,
+      "type": "N",
+      "base": null,
+      "setup": "Running plan makes no verified progress for 40 ticks; fresh progress before threshold in control.",
+      "expected": "Cancel at 40; control resets progress timestamp only on verified progress; deadlines still apply."
+    },
+    {
+      "id": 91,
+      "p": 25,
+      "type": "A",
+      "base": 43,
+      "setup": "Lease expires exactly at deadline.",
+      "expected": "Same as 43."
+    },
+    {
+      "id": 92,
+      "p": 25,
+      "type": "A",
+      "base": 13,
+      "setup": "Double cancellation.",
+      "expected": "Same as 13/44."
+    },
+    {
+      "id": 93,
+      "p": 25,
+      "type": "A",
+      "base": 31,
+      "setup": "Impossible objective fallback.",
+      "expected": "Same as 31."
+    },
+    {
+      "id": 94,
+      "p": 25,
+      "type": "A",
+      "base": 3,
+      "setup": "Terminal irreversible.",
+      "expected": "Same as 03."
+    },
+    {
+      "id": 95,
+      "p": 25,
+      "type": "N",
+      "base": null,
+      "setup": "256 eligible ants, no permanent critical saturation; rotate active ready cursors.",
+      "expected": "Every continuously ready ant served within 256 eligible scheduler ticks under controlled workload; report any starvation."
+    },
+    {
+      "id": 96,
+      "p": 25,
+      "type": "A",
+      "base": 55,
+      "setup": "Critical overload and quiescence.",
+      "expected": "Same as 55."
+    },
+    {
+      "id": 97,
+      "p": 18,
+      "type": "N",
+      "base": null,
+      "setup": "Fixture assigns expressed traits from explicit independent seeded setup stream, same and changed seed.",
+      "expected": "Identical seeded setup reproducible; different seeds may differ; no inheritance generation or runtime mutation."
+    },
+    {
+      "id": 98,
+      "p": 18,
+      "type": "E",
+      "base": 23,
+      "setup": "Trait 0,10000 and out-of-range; missing optional.",
+      "expected": "Valid bounds accepted, invalid rejected, neutral fixture value only if absent."
+    },
+    {
+      "id": 99,
+      "p": 18,
+      "type": "A",
+      "base": 46,
+      "setup": "Unsupported behavior cannot be enabled by traits.",
+      "expected": "Same as 46."
+    },
+    {
+      "id": 100,
+      "p": 22,
+      "type": "E",
+      "base": 17,
+      "setup": "Authority transitions fixture snapshot from nonadult to adult and back incompatible revision.",
+      "expected": "Brain gates reflect only current authority; no brain-authored developmental change."
+    },
+    {
+      "id": 101,
+      "p": 22,
+      "type": "E",
+      "base": 39,
+      "setup": "Verified task successes/failures update existing M confidence.",
+      "expected": "Bounded +500/-1000, scoped valid outcome; no new trait dimension."
+    },
+    {
+      "id": 102,
+      "p": 22,
+      "type": "A",
+      "base": 38,
+      "setup": "Experience expires; saturation tested by 39.",
+      "expected": "Existing 38/39."
+    },
+    {
+      "id": 103,
+      "p": 22,
+      "type": "A",
+      "base": 45,
+      "setup": "Immutable inherited inputs.",
+      "expected": "Same as 45."
+    },
+    {
+      "id": 104,
+      "p": 18,
+      "type": "N",
+      "base": null,
+      "setup": "Two eligible workers with different valid expressed exploration affinities and same candidate context.",
+      "expected": "Expected utility variation exactly P-04; deterministic, no caste change."
+    },
+    {
+      "id": 105,
+      "p": 26,
+      "type": "N",
+      "base": null,
+      "setup": "Run 1200 logical ticks seeded fixture.",
+      "expected": "All per-tick caps, conservation and no duplicate commits hold; report hash."
+    },
+    {
+      "id": 106,
+      "p": 26,
+      "type": "N",
+      "base": null,
+      "setup": "Run 12000 logical ticks seeded fixture.",
+      "expected": "Same invariants through longer sequence; no permanent saturation assumed."
+    },
+    {
+      "id": 107,
+      "p": 26,
+      "type": "N",
+      "base": null,
+      "setup": "Run 72000 logical ticks with periodic route and demand changes.",
+      "expected": "Same invariants; bounded recovery and counters; report digest."
+    },
+    {
+      "id": 108,
+      "p": 26,
+      "type": "N",
+      "base": null,
+      "setup": "Run 576000 logical ticks, fixed fixture seed and workload; free runner timeout bounded.",
+      "expected": "Same invariants and cap checks; timeout is blocked not pass."
+    },
+    {
+      "id": 109,
+      "p": 26,
+      "type": "N",
+      "base": null,
+      "setup": "Run 1728000 logical ticks, fixed fixture 16 ants, 1 scope, bounded workload, free standard runner.",
+      "expected": "Same invariants; report timing and high-water marks, no real 24h run required."
+    },
+    {
+      "id": 110,
+      "p": 26,
+      "type": "E",
+      "base": 49,
+      "setup": "Record high-water memory/field/claim counts during endurance; expire entries.",
+      "expected": "All P-07/P-08/P-10/P-12 caps hold, no monotonically leaked live objects after quiescence."
+    },
+    {
+      "id": 111,
+      "p": 26,
+      "type": "E",
+      "base": 54,
+      "setup": "At every endurance checkpoint compare protected population/custody/nutrition digests.",
+      "expected": "No unexplained mutation; per-fixture conservation."
+    },
+    {
+      "id": 112,
+      "p": 26,
+      "type": "N",
+      "base": null,
+      "setup": "Repeat identical 72000-tick fixture seed/event order.",
+      "expected": "Canonical final and periodic checkpoint hashes equal; traces/timing excluded."
+    },
+    {
+      "id": 113,
+      "p": 27,
+      "type": "E",
+      "base": 46,
+      "setup": "Profile with unknown/duplicate capability or bad trait range/version.",
+      "expected": "Reject before execution, no dynamic callbacks."
+    },
+    {
+      "id": 114,
+      "p": 27,
+      "type": "N",
+      "base": null,
+      "setup": "Two synthetic profiles with different allowed behavior tokens use same engine and test adapter.",
+      "expected": "Same selector/FSM/planner instance type/contract; differing eligible sets only."
+    },
+    {
+      "id": 115,
+      "p": 27,
+      "type": "A",
+      "base": 46,
+      "setup": "Unsupported capability rejected.",
+      "expected": "Same as 46."
+    },
+    {
+      "id": 116,
+      "p": 27,
+      "type": "N",
+      "base": null,
+      "setup": "Profile A accepts behavior; B denies; swap profile revision and replay stale A intent.",
+      "expected": "B never inherits A cache/lease/eligibility; stale intent rejected."
+    },
+    {
+      "id": 117,
+      "p": 28,
+      "type": "N",
+      "base": null,
+      "setup": "Feasible fixture with 4 nonexclusive discovery objectives and 4 workers, 1200 ticks; one blocked control.",
+      "expected": "Report completion, switches, duplicates, retries, recovery latency with denominators; all feasible work completes in controlled case; blocked reported, zero violations."
+    },
+    {
+      "id": 118,
+      "p": 28,
+      "type": "A",
+      "base": 24,
+      "setup": "Trace reconstructs selector score.",
+      "expected": "Same as 24; 57 covers replay."
+    },
+    {
+      "id": 119,
+      "p": 28,
+      "type": "N",
+      "base": null,
+      "setup": "Compare two fixed engineering fixture configurations using identical seeds and inputs.",
+      "expected": "Record metrics/parameters and reproducibility; no biological calibration or automatic tuning claimed."
+    },
+    {
+      "id": 120,
+      "p": 28,
+      "type": "A",
+      "base": 58,
+      "setup": "Baseline regression unchanged.",
+      "expected": "Same as 58 and 59."
+    }
+  ],
+  "counts": {
+    "existing": 64,
+    "additional_candidates": 56,
+    "aliases": 18,
+    "extensions": 12,
+    "new_independent": 26,
+    "independent": 90
+  },
+  "legacy_obligations": {
+    "total": 590,
+    "closed": 0
+  },
+  "prior_catalog": 82
+}

@@ -2,7 +2,7 @@ name: Verify Antwork Provenistem reconciliation
 on:
   push:
     branches: [Provenistem]
-    paths: ['packages/provenistem/ideas/records/**','packages/provenistem/features/records/**','antwork-reconciliation/RB-001-feature-map.json','antwork-reconciliation/MR-003-acceptance-matrix.json','.github/workflows/verify-antwork-catalog.yml']
+    paths: ['packages/provenistem/ideas/records/**','packages/provenistem/features/records/**','antwork-reconciliation/RB-001-feature-map.json','antwork-reconciliation/MR-003-acceptance-matrix.json','antwork-reconciliation/MIC-planning-matrix.json','.github/workflows/verify-antwork-catalog.yml']
 permissions:
   contents: read
 jobs:
@@ -70,7 +70,7 @@ jobs:
                   assert any(e["source_sha"]=="8358867bcbc51e72f168d1bf198bc07d3a43116e" and e["kind"]=="test" for e in obj["evidence"])
                   assert any(e["source_sha"]=="2ca98d0dd8431c88f9d343dd3d280cf1cde03798" and e["kind"]=="audit" for e in obj["evidence"])
           changed=set(subprocess.check_output(["git","diff","--name-only","542f7b92d79d60e9ca0afe1bc553734d0cba9e39","HEAD"],text=True).splitlines())
-          assert changed==set(oldpaths)|{"antwork-reconciliation/RB-001-feature-map.json","antwork-reconciliation/README.md","antwork-reconciliation/MR-003-acceptance-matrix.json",".github/workflows/verify-antwork-catalog.yml"},changed
+          assert changed==set(oldpaths)|{"antwork-reconciliation/RB-001-feature-map.json","antwork-reconciliation/README.md","antwork-reconciliation/MR-003-acceptance-matrix.json",".github/workflows/verify-antwork-catalog.yml","antwork-reconciliation/MIC-planning-matrix.json"},changed
           matrix=json.loads(pathlib.Path("antwork-reconciliation/MR-003-acceptance-matrix.json").read_text())
           assert matrix["candidate_source"]=="7ceb54835933b8d922f43f7dd4f9cba1229992aa" and m["candidate_source"]==matrix["candidate_source"]
           expected=[(obj["id"],i+1,c) for obj in sorted(features,key=lambda x:x["id"]) for i,c in enumerate(obj["acceptance_criteria"])]
@@ -90,6 +90,14 @@ jobs:
                   assert any(e["source_sha"]=="b8fe71e2c2a3cc230274331dd1622c18b7849e9a" and e["kind"]=="audit" for e in obj["evidence"])
           ve=json.loads(subprocess.check_output(["git","show","b8fe71e2c2a3cc230274331dd1622c18b7849e9a:state/antwork-mr001/v0.0.2/candidate-evidence.json"],text=True))
           assert ve["source"]==matrix["candidate_source"] and len(ve["ci"])==2 and all(x["head_sha"]==ve["source"] and x["conclusion"]=="success" for x in ve["ci"])
+          plan=json.loads(pathlib.Path("antwork-reconciliation/MIC-planning-matrix.json").read_text())
+          assert [r["id"] for r in plan["existing"]]==list(range(1,65))
+          assert [r["id"] for r in plan["extension"]]==list(range(65,121))
+          assert collections.Counter(r["type"] for r in plan["extension"])=={"A":18,"E":12,"N":26}
+          assert all(r["base"] in range(1,65) if r["type"]!="N" else r["base"] is None for r in plan["extension"])
+          assert plan["legacy_obligations"]=={"total":590,"closed":0} and plan["prior_catalog"]==82
+          assert plan["status"]=="NOT RUN; planning only"
+          print("MIC_PLANNING_RECONCILED 64 original + 26 independent; 12 extensions; 18 aliases; no native catalog status change")
           print("MR003_ALL_82_CRITERIA_RECONCILED_WITHOUT_CLOSURE")
           print("PROVENISTEM_ANTWORK_VERIFIED 12 ideas; 20 features; 42 mapped RB requirements; 590 legacy open; exact record status preserved")
           PY
