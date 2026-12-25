@@ -1,0 +1,759 @@
+{
+  "schema_version": 1,
+  "project": "vixttha/Antwork",
+  "version": "v0.0.3",
+  "state": "planned-not-run",
+  "baseline": "0185b0a5ffdc81a410880f8aa3fdaeb8a584c62d",
+  "prior_candidate_archive": {
+    "commit": "b8fe71e2c2a3cc230274331dd1622c18b7849e9a",
+    "path": "state/antwork-mr001",
+    "retained": true
+  },
+  "plan_issue": "https://github.com/vixttha/Antwork/issues/3",
+  "catalog": {
+    "commit": "c0618111fc0e05fa261a0309b76c55953baca278",
+    "path": "antwork-reconciliation/MIC-planning-matrix.json",
+    "independent": 90,
+    "extensions": 12,
+    "aliases": 18
+  },
+  "test_catalog": {
+    "commit": "b5c2c13deea458c2dd2d830433bffa1ed40800e0",
+    "path": "adopter/antwork-v003-cases.md"
+  },
+  "requirements": [
+    "pin exact implementation commit and parent; no archive until actual source and test witnesses",
+    "native evidence map/verify with pinned tool and manifest; cite exact source/test path and line range",
+    "record each executable case actual/expected, run ID/job, runner class, seed, result and artifact SHA256; mark unsupported and blocked explicitly",
+    "verify baseline 185 unit scenarios, 3 GameTests and exact new criteria plus 12 extensions; no skipped required checks",
+    "record LAW-001 source/dependency review and dedicated server start; duplicate builds SHA256; authoritative 590-register comparison",
+    "record native catalog validation and static review separately from runtime behavior, retain all historical archive bytes",
+    "on candidate merge review check all applicable gate receipts and owner authorization; no release membership assertion prior to approval"
+  ],
+  "case_ids": [
+    {
+      "id": "MIC-AC-001",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-002",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-003",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-004",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-005",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-006",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-007",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-008",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-009",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-010",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-011",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-012",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-013",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-014",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-015",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-016",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-017",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-018",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-019",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-020",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-021",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-022",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-023",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-024",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-025",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-026",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-027",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-028",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-029",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-030",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-031",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-032",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-033",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-034",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-035",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-036",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-037",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-038",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-039",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-040",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-041",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-042",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-043",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-044",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-045",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-046",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-047",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-048",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-049",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-050",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-051",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-052",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-053",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-054",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-055",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-056",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-057",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-058",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-059",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-060",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-061",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-062",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-063",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-064",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-066",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-068",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-069",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-070",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-074",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-077",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-083",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-084",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-085",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-086",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-087",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-088",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-090",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-095",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-097",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-104",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-105",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-106",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-107",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-108",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-109",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-112",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-114",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-116",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-117",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    },
+    {
+      "id": "MIC-AC-119",
+      "status": "NOT RUN",
+      "source": null,
+      "test": null,
+      "run": null,
+      "artifact_sha256": null
+    }
+  ],
+  "legacy_obligations": {
+    "total": 590,
+    "closed": 0
+  }
+}
