@@ -40,12 +40,16 @@ public final class FixtureScheduler {
             Cleanup task=critical.removeFirst();cleaned++;if(task.work.release(task.token))committed++;
         }List<MechanicalBrain.Intent> intents=new ArrayList<>();
         // Charge a conservative fixed slice per admitted brain; 1024 left outside optional admission.
-        while(critical.isEmpty()&&used+128<=3072&&!pending.isEmpty()){
+        // Visit each pending input at most once; retain future inputs for their scheduled tick.
+        int remaining=pending.size();
+        while(critical.isEmpty()&&used+128<=3072&&!pending.isEmpty()&&remaining-->0){
             var next=cursor==null?pending.firstEntry():pending.higherEntry(cursor);
             if(next==null)next=pending.firstEntry();
-            Input i=next.getValue();cursor=next.getKey();pending.remove(cursor);
+            Input i=next.getValue();cursor=next.getKey();
             used+=128;
-            if(i.snapshot.tick()!=tick){ // explicitly report stale input; producer must supply fresh input
+            if(i.snapshot.tick()>tick)continue;
+            pending.remove(cursor);
+            if(i.snapshot.tick()<tick){ // explicitly report stale input; producer must supply fresh input
                 stale++;continue;
             }
             done++;i.brain.tick(i.snapshot,i.candidates).ifPresent(intents::add);

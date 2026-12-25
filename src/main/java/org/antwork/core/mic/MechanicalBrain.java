@@ -61,6 +61,8 @@ public final class MechanicalBrain {
     /** At most one intent per tick. Inputs are immutable authorized fixture snapshots. */
     public Optional<Intent> tick(Snapshot s,List<Candidate> candidates){
         thread();SpeciesProfile p=profile(s);if(s.tick()<=lastTick||s.revision()<lastRevision)throw new IllegalArgumentException("stale tick/revision");
+        // Authoritative death is processed even if optional candidate data is unavailable.
+        if(s.bio().stage()!=LifeStage.DEAD&&machine.state()!=State.TERMINAL)BrainContracts.validateCandidates(s,candidates);
         lastTick=s.tick();
         if(s.bio().stage()==LifeStage.DEAD){clear();machine.transition(s.tick(),State.TERMINAL,true,false);lastRevision=s.revision();return Optional.empty();}
         if(machine.state()==State.TERMINAL)return Optional.empty();
@@ -105,8 +107,8 @@ public final class MechanicalBrain {
     /** Only confirms a fixture outcome. No arbitrary effect callback. */
     public Optional<Receipt> accept(Snapshot s,Intent intent,Result result){
         thread();SpeciesProfile p=profile(s);Objects.requireNonNull(result);
-        if(!intent.equals(pending)||s.tick()<intent.tick||s.tick()<lastTick||s.revision()!=intent.revision||
-            !s.scope().equals(intent.scope)||!eligible(s,p,intent.goal)||!Objects.equals(profileVersion,s.profileVersion()))return Optional.empty();
+        if(!intent.equals(pending)||s.tick()<intent.tick||s.tick()!=lastTick||s.revision()!=lastRevision||s.revision()!=intent.revision||
+            !s.scope().equals(scope)||!s.scope().equals(intent.scope)||!eligible(s,p,intent.goal)||!Objects.equals(profileVersion,s.profileVersion()))return Optional.empty();
         if(s.tick()-intent.tick>=40)return Optional.empty();
         if(result==Result.RUNNING)return Optional.of(new Receipt(intent,result));
         long rev=ledger.currentRevision();

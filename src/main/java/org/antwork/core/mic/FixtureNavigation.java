@@ -10,7 +10,12 @@ public final class FixtureNavigation {
     private final Map<AntId,Request> pending=new HashMap<>();
     private long sequence;
     public Optional<Request> request(Snapshot s,String target){
-        if(pending.size()>=128||pending.containsKey(s.bio().id())||s.validTarget(target).isEmpty())return Optional.empty();
+        // Adapter must enforce lifecycle/fidelity even when invoked directly.
+        if(s.bio().stage()!=org.antwork.core.biology.LifeStage.ADULT
+            ||s.fidelity()!=org.antwork.core.simulation.FidelityTier.INDIVIDUAL)return Optional.empty();
+        var observed=s.validTarget(target);
+        if(pending.size()>=128||pending.containsKey(s.bio().id())||observed.isEmpty()
+            ||(s.emergency()&&observed.get().kind()!=Kind.SAFE))return Optional.empty();
         long deadline=Math.addExact(s.tick(),40);
         long id=Math.incrementExact(sequence);sequence=id;
         Request r=new Request(id,s.bio().id(),s.scope(),target,s.revision(),s.tick(),deadline);pending.put(r.ant,r);return Optional.of(r);
