@@ -1,0 +1,192 @@
+name: Install owner-authorized README HQ preview once
+on:
+  push:
+    branches: ['readme-hq-install/2026-12-25']
+    paths: ['.github/workflows/install-readme-hq-preview.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      candidate: ${{ steps.prepare.outputs.candidate }}
+      tree: ${{ steps.prepare.outputs.tree }}
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12'
+      - id: prepare
+        name: Build parentless exact package tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = vixttha/Antwork
+          test "$GITHUB_ACTOR" = vixttha
+          test "$GITHUB_REF" = refs/heads/readme-hq-install/2026-12-25
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          git init -q "$RUNNER_TEMP/preview"
+          cd "$RUNNER_TEMP/preview"
+          git config core.autocrlf false
+          git fetch -q --depth=1 https://github.com/vixttha/README-HQ.git 471938794058f70e931227cfb8acae3ac673327a
+          test "$(git rev-parse FETCH_HEAD:distribution)" = 80eaf9a7473c66b708ae305164562d63747ea1b2
+          git read-tree "80eaf9a7473c66b708ae305164562d63747ea1b2"
+          cat > INSTALLATION-PREVIEW.json <<'JSON'
+          {
+            "schema_version": 1,
+            "product": "README HQ",
+            "development_revision": "v0.0.7.9",
+            "intended_release": "v0.0.7",
+            "status": "OWNER_AUTHORIZED_UNPUBLISHED_PREVIEW",
+            "source_repository": "vixttha/README-HQ",
+            "source_commit": "471938794058f70e931227cfb8acae3ac673327a",
+            "source_distribution_tree": "80eaf9a7473c66b708ae305164562d63747ea1b2",
+            "target_repository": "vixttha/Antwork",
+            "target_branch": "readme-hq",
+            "target_candidate_at_approval": "85e2d5dce3beb1fb4d7c481895e2d20e22d55c26",
+            "owner_authorization": "2026-12-25 13:39 ET: exact development preview in Antwork public branch, no README HQ release",
+            "scope": "34 package files unchanged, plus this adopter-owned receipt; no change to source notices, no official publication, no homepage update or broader redistribution permission."
+          }
+          JSON
+          git add INSTALLATION-PREVIEW.json
+          export GIT_AUTHOR_NAME="Antwork README HQ" GIT_AUTHOR_EMAIL="41898282+github-actions[bot]@users.noreply.github.com"
+          export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+          export GIT_AUTHOR_DATE="2026-12-25T18:39:48Z" GIT_COMMITTER_DATE="$GIT_AUTHOR_DATE"
+          tree=$(git write-tree)
+          candidate=$(printf '%s\n' 'Install owner-authorized README HQ v0.0.7.9 preview (unpublished)' | git commit-tree "$tree")
+          git update-ref refs/heads/readme-hq "$candidate"
+          git symbolic-ref HEAD refs/heads/readme-hq
+          git reset --hard -q "$candidate"
+          test "$(git rev-list --count HEAD)" = 1
+          python - <<'PY'
+          import subprocess,json
+          def files(tree):
+              result={}
+              for line in subprocess.check_output(['git','ls-tree','-r',tree],text=True).splitlines():
+                  meta,p=line.split('\t'); mode,kind,sha=meta.split()
+                  assert kind=='blob'
+                  result[p]=(mode,sha)
+              return result
+          src=files('80eaf9a7473c66b708ae305164562d63747ea1b2')
+          dst=files('HEAD')
+          assert len(src)==34 and set(dst)==set(src)|{'INSTALLATION-PREVIEW.json'}
+          assert all(dst[p]==v for p,v in src.items())
+          m=json.load(open('DISTRIBUTION.json'))
+          assert set(src)=={f['path'] for f in m['files']}|{'DISTRIBUTION.json'}
+          assert all(src[f['path']][0]==f['mode'] and ('source_blob' not in f or src[f['path']][1]==f['source_blob']) for f in m['files'])
+          print('Exact preview: 34 package blobs and modes; one adopter receipt; no inherited product files')
+          PY
+          echo "candidate=$candidate" >> "$GITHUB_OUTPUT"
+          echo "tree=$tree" >> "$GITHUB_OUTPUT"
+      - name: Exercise portable reader and archive checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/preview"
+          python -m pip install --require-hashes -r tools/requirements.txt
+          python examples/first_action_demo.py "$RUNNER_TEMP/preview-receipts"
+          python tools/check_readme_hq.py --repo . --profile reference --receipt "$RUNNER_TEMP/navigation.json"
+          python learning/intake.py --help
+          python -m unittest discover -s tests -p 'test_archive.py' -v
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: antwork-readme-hq-preview-verification
+          path: |
+            ${{ runner.temp }}/preview-receipts/*.json
+            ${{ runner.temp }}/navigation.json
+          if-no-files-found: error
+  publish:
+    if: github.event.repository.private == false
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - id: prepare
+        name: Rebuild and independently compare exact tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = vixttha/Antwork
+          test "$GITHUB_ACTOR" = vixttha
+          test "$GITHUB_REF" = refs/heads/readme-hq-install/2026-12-25
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          git init -q "$RUNNER_TEMP/preview"
+          cd "$RUNNER_TEMP/preview"
+          git config core.autocrlf false
+          git fetch -q --depth=1 https://github.com/vixttha/README-HQ.git 471938794058f70e931227cfb8acae3ac673327a
+          test "$(git rev-parse FETCH_HEAD:distribution)" = 80eaf9a7473c66b708ae305164562d63747ea1b2
+          git read-tree "80eaf9a7473c66b708ae305164562d63747ea1b2"
+          cat > INSTALLATION-PREVIEW.json <<'JSON'
+          {
+            "schema_version": 1,
+            "product": "README HQ",
+            "development_revision": "v0.0.7.9",
+            "intended_release": "v0.0.7",
+            "status": "OWNER_AUTHORIZED_UNPUBLISHED_PREVIEW",
+            "source_repository": "vixttha/README-HQ",
+            "source_commit": "471938794058f70e931227cfb8acae3ac673327a",
+            "source_distribution_tree": "80eaf9a7473c66b708ae305164562d63747ea1b2",
+            "target_repository": "vixttha/Antwork",
+            "target_branch": "readme-hq",
+            "target_candidate_at_approval": "85e2d5dce3beb1fb4d7c481895e2d20e22d55c26",
+            "owner_authorization": "2026-12-25 13:39 ET: exact development preview in Antwork public branch, no README HQ release",
+            "scope": "34 package files unchanged, plus this adopter-owned receipt; no change to source notices, no official publication, no homepage update or broader redistribution permission."
+          }
+          JSON
+          git add INSTALLATION-PREVIEW.json
+          export GIT_AUTHOR_NAME="Antwork README HQ" GIT_AUTHOR_EMAIL="41898282+github-actions[bot]@users.noreply.github.com"
+          export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+          export GIT_AUTHOR_DATE="2026-12-25T18:39:48Z" GIT_COMMITTER_DATE="$GIT_AUTHOR_DATE"
+          tree=$(git write-tree)
+          candidate=$(printf '%s\n' 'Install owner-authorized README HQ v0.0.7.9 preview (unpublished)' | git commit-tree "$tree")
+          git update-ref refs/heads/readme-hq "$candidate"
+          git symbolic-ref HEAD refs/heads/readme-hq
+          git reset --hard -q "$candidate"
+          test "$(git rev-list --count HEAD)" = 1
+          python - <<'PY'
+          import subprocess,json
+          def files(tree):
+              result={}
+              for line in subprocess.check_output(['git','ls-tree','-r',tree],text=True).splitlines():
+                  meta,p=line.split('\t'); mode,kind,sha=meta.split()
+                  assert kind=='blob'
+                  result[p]=(mode,sha)
+              return result
+          src=files('80eaf9a7473c66b708ae305164562d63747ea1b2')
+          dst=files('HEAD')
+          assert len(src)==34 and set(dst)==set(src)|{'INSTALLATION-PREVIEW.json'}
+          assert all(dst[p]==v for p,v in src.items())
+          m=json.load(open('DISTRIBUTION.json'))
+          assert set(src)=={f['path'] for f in m['files']}|{'DISTRIBUTION.json'}
+          assert all(src[f['path']][0]==f['mode'] and ('source_blob' not in f or src[f['path']][1]==f['source_blob']) for f in m['files'])
+          print('Exact preview: 34 package blobs and modes; one adopter receipt; no inherited product files')
+          PY
+          echo "candidate=$candidate" >> "$GITHUB_OUTPUT"
+          echo "tree=$tree" >> "$GITHUB_OUTPUT"
+      - name: Publish only the verified new orphan branch
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED: ${{ needs.verify.outputs.candidate }}
+          EXPECTED_TREE: ${{ needs.verify.outputs.tree }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/preview"
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
+          test "$(git rev-parse HEAD^{tree})" = "$EXPECTED_TREE"
+          test "$(git rev-list --count HEAD)" = 1
+          git remote add antwork https://github.com/vixttha/Antwork.git
+          test "$(git ls-remote antwork refs/heads/main | cut -f1)" = 0a92c26b647db83bc7d9739eca50c62f67354451
+          test -z "$(git ls-remote antwork refs/heads/readme-hq)"
+          git -c credential.helper= -c 'credential.helper=!f() { echo username=x-access-token; echo password="$GH_TOKEN"; }; f' push antwork HEAD:refs/heads/readme-hq
+          test "$(git ls-remote antwork refs/heads/readme-hq | cut -f1)" = "$EXPECTED"
+          test "$(git ls-remote antwork refs/heads/main | cut -f1)" = 0a92c26b647db83bc7d9739eca50c62f67354451
+          echo "README_HQ_PREVIEW_PUBLISHED $EXPECTED $EXPECTED_TREE"
