@@ -153,6 +153,50 @@ public final class MicFixtureSuite {
         }
         check(!seen.isEmpty(),"scheduled progress");
     }
+    public static void plannerAlternatives(){
+        // One-hop cost 9 vs a prerequisite-respecting three-hop cost 6.
+        var steps=List.of(new BoundedPlanner.Step(Action.SCAN_LOCAL,0,1,0,1),
+          new BoundedPlanner.Step(Action.CLAIM_TASK,1,2,0,2),
+          new BoundedPlanner.Step(Action.INSPECT_TASK,3,4,0,3),
+          new BoundedPlanner.Step(Action.WAIT_SAFE,0,4,0,9));
+        var a=new BoundedPlanner(0,4,steps,0,1);
+        var reversed=new ArrayList<>(steps);Collections.reverse(reversed);
+        var b=new BoundedPlanner(0,4,reversed,0,1);
+        check(a.advance(0,1,16)==BoundedPlanner.Status.SUCCESS&&b.advance(0,1,16)==BoundedPlanner.Status.SUCCESS,"alternative plans");
+        check(a.plan().equals(List.of(Action.SCAN_LOCAL,Action.CLAIM_TASK,Action.INSPECT_TASK))&&a.plan().equals(b.plan())&&a.expanded()==b.expanded(),"lower cost alternative canonical");
+        var unreachable=new BoundedPlanner(0,1,List.of(),0,1);
+        check(unreachable.advance(20,1,1)==BoundedPlanner.Status.EXHAUSTED,"deadline exact");
+        reject(()->new BoundedPlanner.Step(Action.WAIT_SAFE,0,1,0,-1),"negative cost");
+        reject(()->new BoundedPlanner(0,4,steps,0,1).advance(0,1,17),"planner slice cap");
+        for(int count:new int[]{8,9}){
+            var chain=new ArrayList<BoundedPlanner.Step>();
+            for(int i=0;i<count;i++)chain.add(new BoundedPlanner.Step(Action.values()[i],(1L<<i)-1,1L<<i,0,1));
+            var planner=new BoundedPlanner(0,(1L<<count)-1,chain,0,1);
+            var status=planner.advance(0,1,16);
+            check(count==8?status==BoundedPlanner.Status.SUCCESS&&planner.plan().size()==8:status==BoundedPlanner.Status.IMPOSSIBLE,"plan length "+count);
+        }
+        var selector=new Cursor(new Node(NodeType.SELECTOR,null,List.of(Node.leaf(Action.SCAN_LOCAL),Node.leaf(Action.WAIT_SAFE),Node.leaf(Action.REPORT_DISCOVERY))));
+        check(selector.next(32).orElseThrow()==Action.SCAN_LOCAL,"selector first");selector.complete(Result.FAILURE);
+        check(selector.next(32).orElseThrow()==Action.WAIT_SAFE,"selector fallback");selector.complete(Result.SUCCESS);
+        check(selector.result().orElseThrow()==Result.SUCCESS&&selector.next(32).isEmpty(),"selector stops");
+        // Advance an integrated plan directly to its deadline, then allow safe fallback only via the selector.
+        for(boolean eligible:new boolean[]{true,false}){
+            var brain=new MechanicalBrain(new AntId(1,1),SpeciesRegistry.withDefaults(),42,false);
+            var food=target("food",Kind.FOOD,1,1,1,100);
+            Snapshot start=snapshot(0,1,1,false,LifeStage.ADULT,Caste.WORKER,List.of(food));
+            brain.tick(start,List.of(candidate(start,Goal.FORAGE,"food",10000)));
+            Snapshot expired=snapshot(20,1,1,false,LifeStage.ADULT,Caste.WORKER,List.of(food));
+            check(brain.tick(expired,List.of(candidate(expired,Goal.FORAGE,"food",10000))).isEmpty()&&brain.state()==State.RECOVERING,"deadline recovery");
+            boolean safe=false;
+            for(int tick=21;tick<45;tick++){
+                Snapshot s=snapshot(tick,1,1,false,LifeStage.ADULT,Caste.WORKER,List.of(food));
+                List<Candidate> input=eligible?List.of(candidate(s,Goal.MAINTAIN,null,0),candidate(s,Goal.FORAGE,"food",10000)):List.of(candidate(s,Goal.FORAGE,"food",10000));
+                var intent=brain.tick(s,input);
+                if(intent.isPresent()){check(intent.get().action()==Action.WAIT_SAFE,"safe fallback only");safe=true;break;}
+            }
+            check(safe==eligible,"fallback eligibility");
+        }
+    }
     public static void resilience(){
         Scope scope=new Scope("fixture","overworld",new ColonyId(1));
         var w=new RetryWindow();var choice=new Choice(Goal.FORAGE,"food");
@@ -177,6 +221,7 @@ public final class MicFixtureSuite {
         check(scheduler.tick(21).charged()==1&&scheduler.accounting().cleanupCommits()==1&&work.activeClaims()==0,"critical drain");
         check(!work.releaseHolder(new AntId(1,1)),"duplicate holder release");
         check(changing(1200)==changing(1200),"changing fixture deterministic");
+        check(changing(72000)==changing(72000),"changing endurance replay");
     }
     public static long changing(int ticks){
         var runtime=new HeadlessMicRuntime(SpeciesRegistry.withDefaults(),42);
@@ -221,7 +266,7 @@ public final class MicFixtureSuite {
     }
     public static void main(String[] args){
         if(args.length==1&&args[0].equals("endurance")){endurance();return;}
-        contracts();behavior();coordination();integrated();scheduler();resilience();check(cycle(1200,true)==cycle(1200,false),"diagnostic isolation");
+        contracts();behavior();coordination();integrated();scheduler();plannerAlternatives();resilience();check(cycle(1200,true)==cycle(1200,false),"diagnostic isolation");
         check(cycle(12000,false)==cycle(12000,false),"replay");
         check(cycle(72000,false)==cycle(72000,false),"long replay");
         System.out.println("[ANTWORK_MIC_FIXTURE_CHECKS_PASSED] total="+checks);

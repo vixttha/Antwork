@@ -20,7 +20,7 @@ public final class MechanicalBrain {
     private final IdempotentLedger ledger=new IdempotentLedger(64);
     private Choice active,previous;private long committedAt,lastDecision=-1,previousUntil,lastTick=-1,lastRevision=-1,sequence,lastProgress;
     private Scope scope;private String profileVersion;
-    private Cursor cursor;private BoundedPlanner planner;private Intent pending;private boolean failed;
+    private Cursor cursor;private BoundedPlanner planner;private Intent pending;private boolean failed, safeFallback;
     private final ArrayDeque<Inspector> trace=new ArrayDeque<>();private final boolean diagnostics;
     public MechanicalBrain(AntId id,SpeciesRegistry registry,long seed,boolean diagnostics){
         this.id=Objects.requireNonNull(id);this.registry=Objects.requireNonNull(registry);if(!registry.isFrozen())throw new IllegalArgumentException("freeze registry");
@@ -73,7 +73,8 @@ public final class MechanicalBrain {
         if(machine.state()==State.RECOVERING){machine.transition(s.tick(),State.IDLE,false,false);return Optional.empty();}
         if(pending!=null)return Optional.empty();
         if(lastDecision<0||s.tick()-lastDecision>=20||s.emergency()){
-            var allowed=candidates.stream().filter(c->s.emergency()||retries.permitted(c.choice(),s.tick(),s.revision())&&(!c.choice().equals(previous)||s.tick()>=previousUntil)).toList();
+            var allowed=candidates.stream().filter(c->(!safeFallback||c.choice().target()==null)&& (s.emergency()||retries.permitted(c.choice(),s.tick(),s.revision())&&(!c.choice().equals(previous)||s.tick()>=previousUntil))).toList();
+            safeFallback=false;
             var selected=BrainContracts.select(s,p,allowed,seed);lastDecision=s.tick();
             Choice winner=selected.selectedAction().orElse(null);
             int winScore=selected.evaluations().stream().filter(e->e.action().equals(winner)).mapToInt(e->e.finalScoreBp()).findFirst().orElse(0);
@@ -91,7 +92,7 @@ public final class MechanicalBrain {
             var r=planner.advance(s.tick(),s.revision(),1);
             if(r==BoundedPlanner.Status.RUNNING)return Optional.empty();
             if(r!=BoundedPlanner.Status.SUCCESS){
-                retries.fail(active,null,s.tick(),s.revision());recover(s.tick(),"no_plan");return Optional.empty();
+                retries.fail(active,null,s.tick(),s.revision());safeFallback=true;recover(s.tick(),"no_plan");return Optional.empty();
             }
             List<Action> actions=planner.plan();if(actions.isEmpty()){recover(s.tick(),"empty_plan");return Optional.empty();}
             cursor=new Cursor(Node.seq(actions.toArray(Action[]::new)));planner=null;
