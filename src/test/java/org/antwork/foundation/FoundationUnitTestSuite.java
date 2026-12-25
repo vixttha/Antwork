@@ -51,7 +51,16 @@ public final class FoundationUnitTestSuite {
         run("testClaustralFoundingConservesNutrientsAndRequiresNoExternalFood", FoundationUnitTestSuite::testClaustralFoundingConservesNutrientsAndRequiresNoExternalFood);
         run("testTemperatureDependentDevelopmentAndLarvalDiapause", FoundationUnitTestSuite::testTemperatureDependentDevelopmentAndLarvalDiapause);
         run("testPermanentDeathIsIrreversible", FoundationUnitTestSuite::testPermanentDeathIsIrreversible);
+        run("testPheromoneExtremeArithmetic", FoundationUnitTestSuite::testPheromoneExtremeArithmetic);
+        if (passed != 13) throw new AssertionError("Expected 13 unit tests, got " + passed);
         System.out.println("[ANTWORK_V001_UNIT_TESTS_PASSED] total=" + passed);
+    }
+
+    private static void testPheromoneExtremeArithmetic() {
+        SparsePheromoneField field = new SparsePheromoneField(1, Integer.MAX_VALUE);
+        CellPos pos = new CellPos(0, 64, 0);
+        assertEquals(10_000, field.depositRecruitment(PheromoneChannel.FORAGING_TRAIL, pos, Integer.MAX_VALUE, 10_000, 0, 0), "large deposit saturates without overflow");
+        assertEquals(10_000, field.sample(PheromoneChannel.FORAGING_TRAIL, pos), "bounded intensity");
     }
 
     private static void run(String name, Runnable test) {
