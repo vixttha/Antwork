@@ -32,6 +32,7 @@ public final class TickBudgetScheduler {
             int optionalDropped
     ) {}
 
+    public static final int MAX_CRITICAL_QUEUE = 4096;
     private final int maxOptionalQueueSize;
     private final Deque<ScheduledTask> criticalQueue = new ArrayDeque<>();
     private final Deque<ScheduledTask> optionalQueue = new ArrayDeque<>();
@@ -46,6 +47,7 @@ public final class TickBudgetScheduler {
     }
 
     public void enqueueCritical(String label, Runnable task) {
+        if (criticalQueue.size() >= MAX_CRITICAL_QUEUE) throw new IllegalStateException("Critical queue full; producer must retry");
         criticalQueue.addLast(new ScheduledTask(label, task));
     }
 

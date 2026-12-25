@@ -52,7 +52,8 @@ public final class FoundationUnitTestSuite {
         run("testTemperatureDependentDevelopmentAndLarvalDiapause", FoundationUnitTestSuite::testTemperatureDependentDevelopmentAndLarvalDiapause);
         run("testPermanentDeathIsIrreversible", FoundationUnitTestSuite::testPermanentDeathIsIrreversible);
         run("testPheromoneExtremeArithmetic", FoundationUnitTestSuite::testPheromoneExtremeArithmetic);
-        if (passed != 13) throw new AssertionError("Expected 13 unit tests, got " + passed);
+        run("testWorkloadBounds", FoundationUnitTestSuite::testWorkloadBounds);
+        if (passed != 14) throw new AssertionError("Expected 14 unit tests, got " + passed);
         System.out.println("[ANTWORK_V001_UNIT_TESTS_PASSED] total=" + passed);
     }
 
@@ -61,6 +62,16 @@ public final class FoundationUnitTestSuite {
         CellPos pos = new CellPos(0, 64, 0);
         assertEquals(10_000, field.depositRecruitment(PheromoneChannel.FORAGING_TRAIL, pos, Integer.MAX_VALUE, 10_000, 0, 0), "large deposit saturates without overflow");
         assertEquals(10_000, field.sample(PheromoneChannel.FORAGING_TRAIL, pos), "bounded intensity");
+    }
+
+    private static void testWorkloadBounds() {
+        TickBudgetScheduler scheduler = new TickBudgetScheduler(0);
+        for (int i = 0; i < TickBudgetScheduler.MAX_CRITICAL_QUEUE; i++) scheduler.enqueueCritical("task", () -> {});
+        assertThrows(IllegalStateException.class, () -> scheduler.enqueueCritical("overflow", () -> {}), "critical admission bounded");
+        assertEquals(TickBudgetScheduler.MAX_CRITICAL_QUEUE, scheduler.pendingCriticalCount(), "accepted tasks retained");
+        MechanicalDecisionEngine engine = new MechanicalDecisionEngine();
+        DecisionCandidate<String, Integer> candidate = new DecisionCandidate<>("A", 0, x -> true, x -> 1);
+        assertThrows(IllegalArgumentException.class, () -> engine.select(1L, 1, java.util.Collections.nCopies(MechanicalDecisionEngine.MAX_CANDIDATES + 1, candidate), DeterministicRng.forContext(1L, 1L, 1L, 1L), 0), "candidate bound");
     }
 
     private static void run(String name, Runnable test) {
