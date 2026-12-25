@@ -8,7 +8,7 @@
       "language": "Java",
       "reason": "Owner approved existing Java Minecraft/Fabric gameplay and mechanical simulation implementation; no language migration.",
       "role": "jvm",
-      "status": "current"
+      "status": "review-needed"
     },
     {
       "action": "defer",
@@ -18,7 +18,7 @@
       "language": "Kotlin",
       "reason": "Owner approved deferring Kotlin; no unmet requirement warrants another JVM language.",
       "role": "jvm",
-      "status": "current"
+      "status": "review-needed"
     },
     {
       "action": "keep",
@@ -28,7 +28,7 @@
       "language": "Batch",
       "reason": "Owner approved retaining existing Batch automation for Windows, not gameplay.",
       "role": "unknown",
-      "status": "current"
+      "status": "review-needed"
     },
     {
       "action": "keep",
@@ -38,7 +38,7 @@
       "language": "Shell",
       "reason": "Owner approved retaining existing Shell automation for Linux and public runners, not gameplay.",
       "role": "unknown",
-      "status": "current"
+      "status": "review-needed"
     }
   ],
   "catalog": {
@@ -115,7 +115,8 @@
   },
   "ci_definitions": [
     ".github/workflows/v0.0.1-foundation-ci.yml",
-    ".github/workflows/v0.0.2-hardening-ci.yml"
+    ".github/workflows/v0.0.2-hardening-ci.yml",
+    ".github/workflows/v0.0.3-mic-ci.yml"
   ],
   "component_intelligence": {
     "components": [
@@ -123,11 +124,11 @@
         "boundary_basis": [
           {
             "evidence": {
-              "blob": "53bfb18c0eed44ebadf8257f82a2a53123e00123",
+              "blob": "9375295e1ccdd70f3350e91d6a9a70e8be946b2b",
               "classification": "observed",
               "locator": "inherited-manifest",
               "path": "build.gradle",
-              "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+              "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
             },
             "goal": null,
             "kind": "manifest-backed"
@@ -138,7 +139,7 @@
               "classification": "observed",
               "locator": "inherited-language-sample",
               "path": "gradlew",
-              "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+              "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
             },
             "goal": null,
             "kind": "source-backed"
@@ -149,7 +150,7 @@
               "classification": "observed",
               "locator": "inherited-language-sample",
               "path": "gradlew.bat",
-              "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+              "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
             },
             "goal": null,
             "kind": "source-backed"
@@ -160,7 +161,7 @@
               "classification": "observed",
               "locator": "inherited-language-sample",
               "path": "src/gametest/java/org/antwork/gametest/AntworkFoundationGameTest.java",
-              "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+              "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
             },
             "goal": null,
             "kind": "source-backed"
@@ -172,11 +173,11 @@
           {
             "classification": "inferred",
             "evidence": {
-              "blob": "53bfb18c0eed44ebadf8257f82a2a53123e00123",
+              "blob": "9375295e1ccdd70f3350e91d6a9a70e8be946b2b",
               "classification": "observed",
               "locator": "inherited-role-signal",
               "path": "build.gradle",
-              "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+              "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
             },
             "goal": null,
             "kind": "ecosystem",
@@ -189,7 +190,7 @@
               "classification": "observed",
               "locator": "inherited-role-signal",
               "path": "gradlew",
-              "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+              "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
             },
             "goal": null,
             "kind": "unresolved",
@@ -202,7 +203,7 @@
               "classification": "observed",
               "locator": "inherited-role-signal",
               "path": "gradlew.bat",
-              "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+              "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
             },
             "goal": null,
             "kind": "unresolved",
@@ -218,12 +219,12 @@
             "dependency_scope": null,
             "evidence": [
               {
-                "blob": "53bfb18c0eed44ebadf8257f82a2a53123e00123",
+                "blob": "9375295e1ccdd70f3350e91d6a9a70e8be946b2b",
                 "classification": "observed",
                 "declared_constraint": null,
                 "locator": "path-marker",
                 "path": "build.gradle",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               }
             ],
             "responsibility": "build-signal",
@@ -240,7 +241,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-formats",
                 "path": ".gitignore",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               }
             ],
             "responsibility": "data-format",
@@ -252,12 +253,28 @@
             "dependency_scope": null,
             "evidence": [
               {
-                "blob": "f91bfd3c0c4b38c10cea664ae37d80df81fc66ff",
+                "blob": "ee393af7c0c3a9cee7d7680d42f9d357e1a92041",
+                "classification": "observed",
+                "declared_constraint": null,
+                "locator": "inherited-formats",
+                "path": "docs/architecture/mic-v0.0.3/MIC-planning-matrix.json",
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+              },
+              {
+                "blob": "bfcc7be0bf0ccb46b3eea94c2fa9ccaa2b761d3d",
+                "classification": "observed",
+                "declared_constraint": null,
+                "locator": "inherited-formats",
+                "path": "docs/readme/v0.0.1/INSTALLATION.json",
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+              },
+              {
+                "blob": "188960414a04c6b0cb88725a2f76d88c4d902ab1",
                 "classification": "observed",
                 "declared_constraint": null,
                 "locator": "inherited-formats",
                 "path": "src/gametest/resources/fabric.mod.json",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "99cf47df4ce5cf00029d2b3a9757220b89b33dc5",
@@ -265,7 +282,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-formats",
                 "path": "src/main/resources/fabric.mod.json",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               }
             ],
             "responsibility": "data-format",
@@ -277,12 +294,12 @@
             "dependency_scope": null,
             "evidence": [
               {
-                "blob": "dd3ed4c89268024c9dd4bc93a4967d06cfddda94",
+                "blob": "48cdd4cdb4a8643f32ea6d16523a58635f3a9cde",
                 "classification": "observed",
                 "declared_constraint": null,
                 "locator": "inherited-formats",
                 "path": "README.md",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "dfba8a008ea92f9b48c1304e337be896418d1c06",
@@ -290,7 +307,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-formats",
                 "path": "docs/architecture/INDEX.md",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "c38c2127a1fe56ee7009e4cb2d941b0bd49991d9",
@@ -298,7 +315,31 @@
                 "declared_constraint": null,
                 "locator": "inherited-formats",
                 "path": "docs/architecture/MASTER-FREEZE-RECORD.md",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+              },
+              {
+                "blob": "e1c6afc406ce80b93ab36c351a1c17ad0e6c439e",
+                "classification": "observed",
+                "declared_constraint": null,
+                "locator": "inherited-formats",
+                "path": "docs/architecture/mic-v0.0.3/RATIFICATION.md",
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+              },
+              {
+                "blob": "8b83093f2a0a1316d66bf6dba733b8c25d0a21f8",
+                "classification": "observed",
+                "declared_constraint": null,
+                "locator": "inherited-formats",
+                "path": "docs/architecture/mic-v0.0.3/rev-0.2-base.md",
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+              },
+              {
+                "blob": "41f187a2af87ee66249cf248aa56d8ded3166850",
+                "classification": "observed",
+                "declared_constraint": null,
+                "locator": "inherited-formats",
+                "path": "docs/architecture/mic-v0.0.3/rev-0.3-addendum.md",
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "2a22de0a2b035f42a3d8806f8f62b6e42a096cc1",
@@ -306,7 +347,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-formats",
                 "path": "docs/architecture/obligation-reconciliation.md",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "dee40b18102a267b01e0f11f9b47497339a1f87d",
@@ -314,7 +355,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-formats",
                 "path": "docs/evidence/final-triple-audit.md",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "c98b5b6a2ca882bc318adac7603e6e0948cca9ac",
@@ -322,7 +363,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-formats",
                 "path": "docs/evidence/gametest-verification-51763121838.md",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "589051fea7c944b521033be2fd5f7aaf93158368",
@@ -330,7 +371,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-formats",
                 "path": "docs/evidence/infrastructure-verification-51761755389.md",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "03cdd7cdc974a080dd5cb7a7336fbd7f48b53447",
@@ -338,7 +379,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-formats",
                 "path": "docs/evidence/phase-0-closure.md",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "eae599556d0468345aac97c24eec9a59de508ee5",
@@ -346,7 +387,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-formats",
                 "path": "docs/evidence/species-001-lasius-niger.md",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "4df8b1b2126f3a4299e6d5b3da940d70cf9f0071",
@@ -354,7 +395,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-formats",
                 "path": "docs/evidence/toolchain-verification-51759519497.md",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "fbd77e1b185c15b3527b31dc58705c66eda03206",
@@ -362,7 +403,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-formats",
                 "path": "docs/evidence/v0.0.1-foundation-verification.md",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "2c07542fd0cd69991b625b268a804019b1a8f44a",
@@ -370,15 +411,15 @@
                 "declared_constraint": null,
                 "locator": "inherited-formats",
                 "path": "docs/evidence/v0.0.2-initial-audit.md",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
-                "blob": "4f69273d9264a79d812205a80cf7d1d5a2b7f348",
+                "blob": "f5c069d455877e2d75c32028ee2d21dcb255dc67",
                 "classification": "observed",
                 "declared_constraint": null,
                 "locator": "inherited-formats",
                 "path": "docs/evidence/v0.0.2-release-candidate.md",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "ad8e3f64a84a54122208065080cd0b814f747144",
@@ -386,7 +427,71 @@
                 "declared_constraint": null,
                 "locator": "inherited-formats",
                 "path": "docs/evidence/v0.0.2-workload-checkpoint.md",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+              },
+              {
+                "blob": "e9dae85cc998d8d587958f16d6d3e179eb3de4bc",
+                "classification": "observed",
+                "declared_constraint": null,
+                "locator": "inherited-formats",
+                "path": "docs/evidence/v0.0.3-gate-witness-index.md",
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+              },
+              {
+                "blob": "1d49da51a8b03b917ef848fef8bf8b6c0c3fd896",
+                "classification": "observed",
+                "declared_constraint": null,
+                "locator": "inherited-formats",
+                "path": "docs/evidence/v0.0.3-implementation-checkpoint.md",
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+              },
+              {
+                "blob": "4e745c6e7a2b81002ea7bbfbd7253300183072f4",
+                "classification": "observed",
+                "declared_constraint": null,
+                "locator": "inherited-formats",
+                "path": "docs/evidence/v0.0.3-six-boundary-fixes.md",
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+              },
+              {
+                "blob": "382e2af472d67c60039563870a15ba9de41e092c",
+                "classification": "observed",
+                "declared_constraint": null,
+                "locator": "inherited-formats",
+                "path": "docs/readme/v0.0.1/CHANGELOG.md",
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+              },
+              {
+                "blob": "150a067e73a74379f60c992c67dd6d867ffaf3c6",
+                "classification": "observed",
+                "declared_constraint": null,
+                "locator": "inherited-formats",
+                "path": "docs/readme/v0.0.1/DEVELOPMENT.md",
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+              },
+              {
+                "blob": "7d2d34a3968990166459e36b5b87b8695c3834be",
+                "classification": "observed",
+                "declared_constraint": null,
+                "locator": "inherited-formats",
+                "path": "docs/readme/v0.0.1/EVIDENCE.md",
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+              },
+              {
+                "blob": "263eda981ca20d446a7052c17d9daa7c894f3f59",
+                "classification": "observed",
+                "declared_constraint": null,
+                "locator": "inherited-formats",
+                "path": "docs/readme/v0.0.1/MECHANICAL-CORE.md",
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+              },
+              {
+                "blob": "b2833ae84759b15c321b38e380f6871a68723153",
+                "classification": "observed",
+                "declared_constraint": null,
+                "locator": "inherited-formats",
+                "path": "docs/readme/v0.0.1/WORKSPACES.md",
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               }
             ],
             "responsibility": "data-format",
@@ -398,20 +503,28 @@
             "dependency_scope": null,
             "evidence": [
               {
-                "blob": "2111b3590ac5f59349ca08aaf7a9dc2d7351cb9f",
+                "blob": "8078304b58afb298c3812bc8a4dcd3488019221c",
                 "classification": "observed",
                 "declared_constraint": null,
                 "locator": "inherited-formats",
                 "path": ".github/workflows/v0.0.1-foundation-ci.yml",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
-                "blob": "a521a3d18966710aa3c5cfa40ca5967faa64cf05",
+                "blob": "5a00946ced6e0ddf2b632d6b53a6bc7da70b46cd",
                 "classification": "observed",
                 "declared_constraint": null,
                 "locator": "inherited-formats",
                 "path": ".github/workflows/v0.0.2-hardening-ci.yml",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+              },
+              {
+                "blob": "30978f5446f7bda307e19fad634fa9871f0ce97d",
+                "classification": "observed",
+                "declared_constraint": null,
+                "locator": "inherited-formats",
+                "path": ".github/workflows/v0.0.3-mic-ci.yml",
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               }
             ],
             "responsibility": "data-format",
@@ -428,7 +541,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "gradlew.bat",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               }
             ],
             "responsibility": "source-language",
@@ -445,15 +558,23 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/gametest/java/org/antwork/gametest/AntworkFoundationGameTest.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
-                "blob": "fae3726aaa45750e6b5f4c558d9bfb00978ce871",
+                "blob": "57ef4f1bd5f1b4fc1a64174071300f6c883704fd",
+                "classification": "observed",
+                "declared_constraint": null,
+                "locator": "inherited-languages",
+                "path": "src/gametest/java/org/antwork/gametest/MicHeadlessGameTest.java",
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+              },
+              {
+                "blob": "60b542b8fd5a38ce1192bc670509a0837d4c898c",
                 "classification": "observed",
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/main/java/org/antwork/core/biology/AntBiologicalState.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "8290bc36838aa944a7a3ef1fa2e2e90c86759ec9",
@@ -461,7 +582,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/main/java/org/antwork/core/biology/ColonyMaturityStage.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "55b95d853e1a58574e3f780d74d6b8b6dce20344",
@@ -469,7 +590,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/main/java/org/antwork/core/biology/DeathCause.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "136b936065254f3b7754c5bda7ee4cecdde29be9",
@@ -477,7 +598,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/main/java/org/antwork/core/biology/LifeStage.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "50448274254576d174a187949820a84ba83d06a2",
@@ -485,7 +606,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/main/java/org/antwork/core/biology/LifecycleRules.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "67ea77093a0777a4c427877d75613f4c5a816f64",
@@ -493,7 +614,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/main/java/org/antwork/core/decision/BasisPoints.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "7303d78744edf94fc7b549093f6c07a4088a7053",
@@ -501,7 +622,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/main/java/org/antwork/core/decision/DecisionCandidate.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "c74a9eca3a41ab229a38038f3ebd1a36164d9c71",
@@ -509,7 +630,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/main/java/org/antwork/core/decision/DecisionTrace.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "8ae7d77f2ac40fb63eaef1d27a6cbd1da07891c5",
@@ -517,7 +638,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/main/java/org/antwork/core/decision/MechanicalDecisionEngine.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "da5091b92a1e5d473c39d0506e0468f154f3c7fa",
@@ -525,7 +646,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/main/java/org/antwork/core/governance/FoundationManifest.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "2892f63d668d9c496546beb497eac5bab583c32b",
@@ -533,7 +654,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/main/java/org/antwork/core/governance/LawId.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "a1d28df1f28de10838a080ffc5e967624fa256e0",
@@ -541,7 +662,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/main/java/org/antwork/core/governance/ObligationTrace.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "b7946ebfc5f762415191f0878a2ffb251fc8bcb5",
@@ -549,7 +670,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/main/java/org/antwork/core/identity/AntId.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "42afa58652f585fd65e2e66b252c80239580995c",
@@ -557,7 +678,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/main/java/org/antwork/core/identity/ColonyId.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "1255dd1c263ee40eb41672e8cc997d9afaf3c83b",
@@ -565,7 +686,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/main/java/org/antwork/core/identity/ExclusiveReservationTable.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "eeed7c841adfb7f5b01ffb6a4617d52e3dfa7fb1",
@@ -573,7 +694,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/main/java/org/antwork/core/identity/IdempotentLedger.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "21eb90e12f146c7659bc698069af7b5625098975",
@@ -581,7 +702,103 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/main/java/org/antwork/core/identity/TransactionId.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+              },
+              {
+                "blob": "002350bb87d667e569d47ad521a4ed0b78bf1dfc",
+                "classification": "observed",
+                "declared_constraint": null,
+                "locator": "inherited-languages",
+                "path": "src/main/java/org/antwork/core/mic/BehaviorMachine.java",
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+              },
+              {
+                "blob": "377f39a95fc5837734b63ca60d51b6e390eee456",
+                "classification": "observed",
+                "declared_constraint": null,
+                "locator": "inherited-languages",
+                "path": "src/main/java/org/antwork/core/mic/BoundedPlanner.java",
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+              },
+              {
+                "blob": "f5c221b464022f16f127f1fde147f27e386e25b4",
+                "classification": "observed",
+                "declared_constraint": null,
+                "locator": "inherited-languages",
+                "path": "src/main/java/org/antwork/core/mic/BrainContracts.java",
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+              },
+              {
+                "blob": "5c730f28be7149d3dd79256c99954e743b4cef81",
+                "classification": "observed",
+                "declared_constraint": null,
+                "locator": "inherited-languages",
+                "path": "src/main/java/org/antwork/core/mic/ColonyWork.java",
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+              },
+              {
+                "blob": "9584c3d36b22343167a86996d726c03bff62fae6",
+                "classification": "observed",
+                "declared_constraint": null,
+                "locator": "inherited-languages",
+                "path": "src/main/java/org/antwork/core/mic/FixtureNavigation.java",
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+              },
+              {
+                "blob": "ca941035fe7ac44a98dd89e22921f25a36ca2fb3",
+                "classification": "observed",
+                "declared_constraint": null,
+                "locator": "inherited-languages",
+                "path": "src/main/java/org/antwork/core/mic/FixtureScheduler.java",
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+              },
+              {
+                "blob": "18c02d8c5c48080ef2c37608e21fb006060f6eb4",
+                "classification": "observed",
+                "declared_constraint": null,
+                "locator": "inherited-languages",
+                "path": "src/main/java/org/antwork/core/mic/HeadlessMicRuntime.java",
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+              },
+              {
+                "blob": "91f4238f36372e450c4ec2a772455c1fb3fb0af4",
+                "classification": "observed",
+                "declared_constraint": null,
+                "locator": "inherited-languages",
+                "path": "src/main/java/org/antwork/core/mic/MechanicalBrain.java",
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+              },
+              {
+                "blob": "3268c481b92b43bc8d4c1ea6ba3ffa69303aa045",
+                "classification": "observed",
+                "declared_constraint": null,
+                "locator": "inherited-languages",
+                "path": "src/main/java/org/antwork/core/mic/MechanicalMemory.java",
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+              },
+              {
+                "blob": "e20151c3c6e54c76e950f983472cd463e2291f59",
+                "classification": "observed",
+                "declared_constraint": null,
+                "locator": "inherited-languages",
+                "path": "src/main/java/org/antwork/core/mic/RetryWindow.java",
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+              },
+              {
+                "blob": "fd33eb68d469c163f74bedd1a9e0b3dc82defc57",
+                "classification": "observed",
+                "declared_constraint": null,
+                "locator": "inherited-languages",
+                "path": "src/main/java/org/antwork/core/mic/RouteNetwork.java",
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+              },
+              {
+                "blob": "d2d35c09257719badaba2c31180e263bf268a53a",
+                "classification": "observed",
+                "declared_constraint": null,
+                "locator": "inherited-languages",
+                "path": "src/main/java/org/antwork/core/mic/ScopedSignals.java",
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "8b58c4b45deb69fcba749adea438f3b6414e34fa",
@@ -589,7 +806,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/main/java/org/antwork/core/pheromone/CellPos.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "a1f84f125edf92830ff3f063c1d423218e5e717b",
@@ -597,7 +814,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/main/java/org/antwork/core/pheromone/PheromoneChannel.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "44a432cb3c4e0727c192914f48a77b64cd562903",
@@ -605,7 +822,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/main/java/org/antwork/core/pheromone/SparsePheromoneField.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "f2da0e43bd1ab5093a230a447d03b663a54b53ca",
@@ -613,7 +830,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/main/java/org/antwork/core/simulation/DeterministicRng.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "45e15702f3effa85eeeb3233645ab903bbdd2afc",
@@ -621,7 +838,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/main/java/org/antwork/core/simulation/FidelityTier.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "4df3fa30ff736c0bbfe0ab5c8c0f3a583b412d0c",
@@ -629,7 +846,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/main/java/org/antwork/core/simulation/PopulationAccount.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "e557c11292f9c1c7fb27a1ef53f28b116b87e8d1",
@@ -637,7 +854,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/main/java/org/antwork/core/simulation/TickBudgetScheduler.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "e61a18f8d59a79d8e3b746092c853074c75258ee",
@@ -645,7 +862,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/main/java/org/antwork/core/species/BiogeographicRegion.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "d786ad29deaae14a69be8bbb03f386bb7ed9bf3c",
@@ -653,7 +870,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/main/java/org/antwork/core/species/CalibrationStatus.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "157f036da09f95c4750fe8c440a39ff038277381",
@@ -661,7 +878,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/main/java/org/antwork/core/species/Caste.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "7b011145307f0e769e5e63bb9d15c0ce7ffd8eb0",
@@ -669,7 +886,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/main/java/org/antwork/core/species/FoundingMode.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "7739a3193e9718b23f2e5008c1236b8259337313",
@@ -677,7 +894,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/main/java/org/antwork/core/species/LasiusNigerProfile.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "191a088c733afc56015af68c80fc6fae6f3bb80d",
@@ -685,7 +902,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/main/java/org/antwork/core/species/SpeciesId.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "9ed966695741fa3f8d8eb305807840fbb5a91b27",
@@ -693,7 +910,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/main/java/org/antwork/core/species/SpeciesProfile.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "c474fdf594cdb44e7ce7fecacac0551af425187b",
@@ -701,7 +918,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/main/java/org/antwork/core/species/SpeciesRegistry.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "9cd1d6f38e348d67f639ceadf4f58ed9d5d93ab4",
@@ -709,7 +926,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/main/java/org/antwork/fabric/AntworkMod.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
                 "blob": "03e8afb2a9c5156a670e687f9b575a221d0dc269",
@@ -717,15 +934,39 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/main/java/org/antwork/fabric/AntworkServerRuntime.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
-                "blob": "abe69cb9c8279a1ac6e928401901ccde060d99dd",
+                "blob": "1808bfba974cd638f5925bfae668252b7aa60dcf",
                 "classification": "observed",
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+              },
+              {
+                "blob": "7157232a5f99b107301cd75975f200c3567c0afb",
+                "classification": "observed",
+                "declared_constraint": null,
+                "locator": "inherited-languages",
+                "path": "src/test/java/org/antwork/mic/MicBoundaryRegressionSuite.java",
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+              },
+              {
+                "blob": "de727bd390009d66510851c23dc920e7b348f229",
+                "classification": "observed",
+                "declared_constraint": null,
+                "locator": "inherited-languages",
+                "path": "src/test/java/org/antwork/mic/MicFixtureSuite.java",
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+              },
+              {
+                "blob": "e17bda32546379417287642ab46ec5322d82699e",
+                "classification": "observed",
+                "declared_constraint": null,
+                "locator": "inherited-languages",
+                "path": "src/test/java/org/antwork/mic/MicGateWitnessSuite.java",
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               }
             ],
             "responsibility": "source-language",
@@ -742,7 +983,7 @@
                 "declared_constraint": null,
                 "locator": "inherited-languages",
                 "path": "gradlew",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               }
             ],
             "responsibility": "source-language",
@@ -754,20 +995,28 @@
             "dependency_scope": null,
             "evidence": [
               {
-                "blob": "2111b3590ac5f59349ca08aaf7a9dc2d7351cb9f",
+                "blob": "8078304b58afb298c3812bc8a4dcd3488019221c",
                 "classification": "observed",
                 "declared_constraint": null,
                 "locator": "path-marker",
                 "path": ".github/workflows/v0.0.1-foundation-ci.yml",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               },
               {
-                "blob": "a521a3d18966710aa3c5cfa40ca5967faa64cf05",
+                "blob": "5a00946ced6e0ddf2b632d6b53a6bc7da70b46cd",
                 "classification": "observed",
                 "declared_constraint": null,
                 "locator": "path-marker",
                 "path": ".github/workflows/v0.0.2-hardening-ci.yml",
-                "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+              },
+              {
+                "blob": "30978f5446f7bda307e19fad634fa9871f0ce97d",
+                "classification": "observed",
+                "declared_constraint": null,
+                "locator": "path-marker",
+                "path": ".github/workflows/v0.0.3-mic-ci.yml",
+                "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
               }
             ],
             "responsibility": "development-signal",
@@ -778,7 +1027,7 @@
       }
     ],
     "coverage": {
-      "association_units": 101,
+      "association_units": 132,
       "discovery": [
         {
           "category": "programming_language",
@@ -989,7 +1238,7 @@
       },
       "languages": {
         "Batch": 1,
-        "Java": 36,
+        "Java": 52,
         "Shell": 1
       },
       "manifests": [
@@ -1013,294 +1262,444 @@
   ],
   "evidence": {
     ".github/workflows/v0.0.1-foundation-ci.yml": {
-      "blob": "2111b3590ac5f59349ca08aaf7a9dc2d7351cb9f",
+      "blob": "8078304b58afb298c3812bc8a4dcd3488019221c",
       "path": ".github/workflows/v0.0.1-foundation-ci.yml",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/.github/workflows/v0.0.1-foundation-ci.yml"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/.github/workflows/v0.0.1-foundation-ci.yml"
     },
     ".github/workflows/v0.0.2-hardening-ci.yml": {
-      "blob": "a521a3d18966710aa3c5cfa40ca5967faa64cf05",
+      "blob": "5a00946ced6e0ddf2b632d6b53a6bc7da70b46cd",
       "path": ".github/workflows/v0.0.2-hardening-ci.yml",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/.github/workflows/v0.0.2-hardening-ci.yml"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/.github/workflows/v0.0.2-hardening-ci.yml"
+    },
+    ".github/workflows/v0.0.3-mic-ci.yml": {
+      "blob": "30978f5446f7bda307e19fad634fa9871f0ce97d",
+      "path": ".github/workflows/v0.0.3-mic-ci.yml",
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/.github/workflows/v0.0.3-mic-ci.yml"
     },
     ".gitignore": {
       "blob": "2516739901cb99a61a17a7c075d86cb983a71f1d",
       "path": ".gitignore",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/.gitignore"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/.gitignore"
     },
     "README.md": {
-      "blob": "dd3ed4c89268024c9dd4bc93a4967d06cfddda94",
+      "blob": "48cdd4cdb4a8643f32ea6d16523a58635f3a9cde",
       "path": "README.md",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/README.md"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/README.md"
     },
     "build.gradle": {
-      "blob": "53bfb18c0eed44ebadf8257f82a2a53123e00123",
+      "blob": "9375295e1ccdd70f3350e91d6a9a70e8be946b2b",
       "path": "build.gradle",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/build.gradle"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/build.gradle"
     },
     "docs/architecture/INDEX.md": {
       "blob": "dfba8a008ea92f9b48c1304e337be896418d1c06",
       "path": "docs/architecture/INDEX.md",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/docs/architecture/INDEX.md"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/docs/architecture/INDEX.md"
     },
     "docs/architecture/MASTER-FREEZE-RECORD.md": {
       "blob": "c38c2127a1fe56ee7009e4cb2d941b0bd49991d9",
       "path": "docs/architecture/MASTER-FREEZE-RECORD.md",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/docs/architecture/MASTER-FREEZE-RECORD.md"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/docs/architecture/MASTER-FREEZE-RECORD.md"
+    },
+    "docs/architecture/mic-v0.0.3/MIC-planning-matrix.json": {
+      "blob": "ee393af7c0c3a9cee7d7680d42f9d357e1a92041",
+      "path": "docs/architecture/mic-v0.0.3/MIC-planning-matrix.json",
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/docs/architecture/mic-v0.0.3/MIC-planning-matrix.json"
+    },
+    "docs/architecture/mic-v0.0.3/RATIFICATION.md": {
+      "blob": "e1c6afc406ce80b93ab36c351a1c17ad0e6c439e",
+      "path": "docs/architecture/mic-v0.0.3/RATIFICATION.md",
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/docs/architecture/mic-v0.0.3/RATIFICATION.md"
+    },
+    "docs/architecture/mic-v0.0.3/rev-0.2-base.md": {
+      "blob": "8b83093f2a0a1316d66bf6dba733b8c25d0a21f8",
+      "path": "docs/architecture/mic-v0.0.3/rev-0.2-base.md",
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/docs/architecture/mic-v0.0.3/rev-0.2-base.md"
+    },
+    "docs/architecture/mic-v0.0.3/rev-0.3-addendum.md": {
+      "blob": "41f187a2af87ee66249cf248aa56d8ded3166850",
+      "path": "docs/architecture/mic-v0.0.3/rev-0.3-addendum.md",
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/docs/architecture/mic-v0.0.3/rev-0.3-addendum.md"
     },
     "docs/architecture/obligation-reconciliation.md": {
       "blob": "2a22de0a2b035f42a3d8806f8f62b6e42a096cc1",
       "path": "docs/architecture/obligation-reconciliation.md",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/docs/architecture/obligation-reconciliation.md"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/docs/architecture/obligation-reconciliation.md"
     },
     "docs/evidence/final-triple-audit.md": {
       "blob": "dee40b18102a267b01e0f11f9b47497339a1f87d",
       "path": "docs/evidence/final-triple-audit.md",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/docs/evidence/final-triple-audit.md"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/docs/evidence/final-triple-audit.md"
     },
     "docs/evidence/gametest-verification-51763121838.md": {
       "blob": "c98b5b6a2ca882bc318adac7603e6e0948cca9ac",
       "path": "docs/evidence/gametest-verification-51763121838.md",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/docs/evidence/gametest-verification-51763121838.md"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/docs/evidence/gametest-verification-51763121838.md"
     },
     "docs/evidence/infrastructure-verification-51761755389.md": {
       "blob": "589051fea7c944b521033be2fd5f7aaf93158368",
       "path": "docs/evidence/infrastructure-verification-51761755389.md",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/docs/evidence/infrastructure-verification-51761755389.md"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/docs/evidence/infrastructure-verification-51761755389.md"
     },
     "docs/evidence/phase-0-closure.md": {
       "blob": "03cdd7cdc974a080dd5cb7a7336fbd7f48b53447",
       "path": "docs/evidence/phase-0-closure.md",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/docs/evidence/phase-0-closure.md"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/docs/evidence/phase-0-closure.md"
     },
     "docs/evidence/species-001-lasius-niger.md": {
       "blob": "eae599556d0468345aac97c24eec9a59de508ee5",
       "path": "docs/evidence/species-001-lasius-niger.md",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/docs/evidence/species-001-lasius-niger.md"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/docs/evidence/species-001-lasius-niger.md"
     },
     "docs/evidence/toolchain-verification-51759519497.md": {
       "blob": "4df8b1b2126f3a4299e6d5b3da940d70cf9f0071",
       "path": "docs/evidence/toolchain-verification-51759519497.md",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/docs/evidence/toolchain-verification-51759519497.md"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/docs/evidence/toolchain-verification-51759519497.md"
     },
     "docs/evidence/v0.0.1-foundation-verification.md": {
       "blob": "fbd77e1b185c15b3527b31dc58705c66eda03206",
       "path": "docs/evidence/v0.0.1-foundation-verification.md",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/docs/evidence/v0.0.1-foundation-verification.md"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/docs/evidence/v0.0.1-foundation-verification.md"
     },
     "docs/evidence/v0.0.2-initial-audit.md": {
       "blob": "2c07542fd0cd69991b625b268a804019b1a8f44a",
       "path": "docs/evidence/v0.0.2-initial-audit.md",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/docs/evidence/v0.0.2-initial-audit.md"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/docs/evidence/v0.0.2-initial-audit.md"
     },
     "docs/evidence/v0.0.2-release-candidate.md": {
-      "blob": "4f69273d9264a79d812205a80cf7d1d5a2b7f348",
+      "blob": "f5c069d455877e2d75c32028ee2d21dcb255dc67",
       "path": "docs/evidence/v0.0.2-release-candidate.md",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/docs/evidence/v0.0.2-release-candidate.md"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/docs/evidence/v0.0.2-release-candidate.md"
     },
     "docs/evidence/v0.0.2-workload-checkpoint.md": {
       "blob": "ad8e3f64a84a54122208065080cd0b814f747144",
       "path": "docs/evidence/v0.0.2-workload-checkpoint.md",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/docs/evidence/v0.0.2-workload-checkpoint.md"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/docs/evidence/v0.0.2-workload-checkpoint.md"
+    },
+    "docs/evidence/v0.0.3-gate-witness-index.md": {
+      "blob": "e9dae85cc998d8d587958f16d6d3e179eb3de4bc",
+      "path": "docs/evidence/v0.0.3-gate-witness-index.md",
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/docs/evidence/v0.0.3-gate-witness-index.md"
+    },
+    "docs/evidence/v0.0.3-implementation-checkpoint.md": {
+      "blob": "1d49da51a8b03b917ef848fef8bf8b6c0c3fd896",
+      "path": "docs/evidence/v0.0.3-implementation-checkpoint.md",
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/docs/evidence/v0.0.3-implementation-checkpoint.md"
+    },
+    "docs/evidence/v0.0.3-six-boundary-fixes.md": {
+      "blob": "4e745c6e7a2b81002ea7bbfbd7253300183072f4",
+      "path": "docs/evidence/v0.0.3-six-boundary-fixes.md",
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/docs/evidence/v0.0.3-six-boundary-fixes.md"
+    },
+    "docs/readme/v0.0.1/CHANGELOG.md": {
+      "blob": "382e2af472d67c60039563870a15ba9de41e092c",
+      "path": "docs/readme/v0.0.1/CHANGELOG.md",
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/docs/readme/v0.0.1/CHANGELOG.md"
+    },
+    "docs/readme/v0.0.1/DEVELOPMENT.md": {
+      "blob": "150a067e73a74379f60c992c67dd6d867ffaf3c6",
+      "path": "docs/readme/v0.0.1/DEVELOPMENT.md",
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/docs/readme/v0.0.1/DEVELOPMENT.md"
+    },
+    "docs/readme/v0.0.1/EVIDENCE.md": {
+      "blob": "7d2d34a3968990166459e36b5b87b8695c3834be",
+      "path": "docs/readme/v0.0.1/EVIDENCE.md",
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/docs/readme/v0.0.1/EVIDENCE.md"
+    },
+    "docs/readme/v0.0.1/INSTALLATION.json": {
+      "blob": "bfcc7be0bf0ccb46b3eea94c2fa9ccaa2b761d3d",
+      "path": "docs/readme/v0.0.1/INSTALLATION.json",
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/docs/readme/v0.0.1/INSTALLATION.json"
+    },
+    "docs/readme/v0.0.1/MECHANICAL-CORE.md": {
+      "blob": "263eda981ca20d446a7052c17d9daa7c894f3f59",
+      "path": "docs/readme/v0.0.1/MECHANICAL-CORE.md",
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/docs/readme/v0.0.1/MECHANICAL-CORE.md"
+    },
+    "docs/readme/v0.0.1/WORKSPACES.md": {
+      "blob": "b2833ae84759b15c321b38e380f6871a68723153",
+      "path": "docs/readme/v0.0.1/WORKSPACES.md",
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/docs/readme/v0.0.1/WORKSPACES.md"
     },
     "gradlew": {
       "blob": "249efbb032ce46a80c687c0723eb172e85f6a136",
       "path": "gradlew",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/gradlew"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/gradlew"
     },
     "gradlew.bat": {
       "blob": "03754c4c3d9206f5c9ef69e41990dfe26a05251e",
       "path": "gradlew.bat",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/gradlew.bat"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/gradlew.bat"
     },
     "src/gametest/java/org/antwork/gametest/AntworkFoundationGameTest.java": {
       "blob": "217f0393b2ac25ae442f3899801e6f521160bbf9",
       "path": "src/gametest/java/org/antwork/gametest/AntworkFoundationGameTest.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/gametest/java/org/antwork/gametest/AntworkFoundationGameTest.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/gametest/java/org/antwork/gametest/AntworkFoundationGameTest.java"
+    },
+    "src/gametest/java/org/antwork/gametest/MicHeadlessGameTest.java": {
+      "blob": "57ef4f1bd5f1b4fc1a64174071300f6c883704fd",
+      "path": "src/gametest/java/org/antwork/gametest/MicHeadlessGameTest.java",
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/gametest/java/org/antwork/gametest/MicHeadlessGameTest.java"
     },
     "src/gametest/resources/fabric.mod.json": {
-      "blob": "f91bfd3c0c4b38c10cea664ae37d80df81fc66ff",
+      "blob": "188960414a04c6b0cb88725a2f76d88c4d902ab1",
       "path": "src/gametest/resources/fabric.mod.json",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/gametest/resources/fabric.mod.json"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/gametest/resources/fabric.mod.json"
     },
     "src/main/java/org/antwork/core/biology/AntBiologicalState.java": {
-      "blob": "fae3726aaa45750e6b5f4c558d9bfb00978ce871",
+      "blob": "60b542b8fd5a38ce1192bc670509a0837d4c898c",
       "path": "src/main/java/org/antwork/core/biology/AntBiologicalState.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/java/org/antwork/core/biology/AntBiologicalState.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/biology/AntBiologicalState.java"
     },
     "src/main/java/org/antwork/core/biology/ColonyMaturityStage.java": {
       "blob": "8290bc36838aa944a7a3ef1fa2e2e90c86759ec9",
       "path": "src/main/java/org/antwork/core/biology/ColonyMaturityStage.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/java/org/antwork/core/biology/ColonyMaturityStage.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/biology/ColonyMaturityStage.java"
     },
     "src/main/java/org/antwork/core/biology/DeathCause.java": {
       "blob": "55b95d853e1a58574e3f780d74d6b8b6dce20344",
       "path": "src/main/java/org/antwork/core/biology/DeathCause.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/java/org/antwork/core/biology/DeathCause.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/biology/DeathCause.java"
     },
     "src/main/java/org/antwork/core/biology/LifeStage.java": {
       "blob": "136b936065254f3b7754c5bda7ee4cecdde29be9",
       "path": "src/main/java/org/antwork/core/biology/LifeStage.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/java/org/antwork/core/biology/LifeStage.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/biology/LifeStage.java"
     },
     "src/main/java/org/antwork/core/biology/LifecycleRules.java": {
       "blob": "50448274254576d174a187949820a84ba83d06a2",
       "path": "src/main/java/org/antwork/core/biology/LifecycleRules.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/java/org/antwork/core/biology/LifecycleRules.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/biology/LifecycleRules.java"
     },
     "src/main/java/org/antwork/core/decision/BasisPoints.java": {
       "blob": "67ea77093a0777a4c427877d75613f4c5a816f64",
       "path": "src/main/java/org/antwork/core/decision/BasisPoints.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/java/org/antwork/core/decision/BasisPoints.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/decision/BasisPoints.java"
     },
     "src/main/java/org/antwork/core/decision/DecisionCandidate.java": {
       "blob": "7303d78744edf94fc7b549093f6c07a4088a7053",
       "path": "src/main/java/org/antwork/core/decision/DecisionCandidate.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/java/org/antwork/core/decision/DecisionCandidate.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/decision/DecisionCandidate.java"
     },
     "src/main/java/org/antwork/core/decision/DecisionTrace.java": {
       "blob": "c74a9eca3a41ab229a38038f3ebd1a36164d9c71",
       "path": "src/main/java/org/antwork/core/decision/DecisionTrace.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/java/org/antwork/core/decision/DecisionTrace.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/decision/DecisionTrace.java"
     },
     "src/main/java/org/antwork/core/decision/MechanicalDecisionEngine.java": {
       "blob": "8ae7d77f2ac40fb63eaef1d27a6cbd1da07891c5",
       "path": "src/main/java/org/antwork/core/decision/MechanicalDecisionEngine.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/java/org/antwork/core/decision/MechanicalDecisionEngine.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/decision/MechanicalDecisionEngine.java"
     },
     "src/main/java/org/antwork/core/governance/FoundationManifest.java": {
       "blob": "da5091b92a1e5d473c39d0506e0468f154f3c7fa",
       "path": "src/main/java/org/antwork/core/governance/FoundationManifest.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/java/org/antwork/core/governance/FoundationManifest.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/governance/FoundationManifest.java"
     },
     "src/main/java/org/antwork/core/governance/LawId.java": {
       "blob": "2892f63d668d9c496546beb497eac5bab583c32b",
       "path": "src/main/java/org/antwork/core/governance/LawId.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/java/org/antwork/core/governance/LawId.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/governance/LawId.java"
     },
     "src/main/java/org/antwork/core/governance/ObligationTrace.java": {
       "blob": "a1d28df1f28de10838a080ffc5e967624fa256e0",
       "path": "src/main/java/org/antwork/core/governance/ObligationTrace.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/java/org/antwork/core/governance/ObligationTrace.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/governance/ObligationTrace.java"
     },
     "src/main/java/org/antwork/core/identity/AntId.java": {
       "blob": "b7946ebfc5f762415191f0878a2ffb251fc8bcb5",
       "path": "src/main/java/org/antwork/core/identity/AntId.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/java/org/antwork/core/identity/AntId.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/identity/AntId.java"
     },
     "src/main/java/org/antwork/core/identity/ColonyId.java": {
       "blob": "42afa58652f585fd65e2e66b252c80239580995c",
       "path": "src/main/java/org/antwork/core/identity/ColonyId.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/java/org/antwork/core/identity/ColonyId.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/identity/ColonyId.java"
     },
     "src/main/java/org/antwork/core/identity/ExclusiveReservationTable.java": {
       "blob": "1255dd1c263ee40eb41672e8cc997d9afaf3c83b",
       "path": "src/main/java/org/antwork/core/identity/ExclusiveReservationTable.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/java/org/antwork/core/identity/ExclusiveReservationTable.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/identity/ExclusiveReservationTable.java"
     },
     "src/main/java/org/antwork/core/identity/IdempotentLedger.java": {
       "blob": "eeed7c841adfb7f5b01ffb6a4617d52e3dfa7fb1",
       "path": "src/main/java/org/antwork/core/identity/IdempotentLedger.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/java/org/antwork/core/identity/IdempotentLedger.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/identity/IdempotentLedger.java"
     },
     "src/main/java/org/antwork/core/identity/TransactionId.java": {
       "blob": "21eb90e12f146c7659bc698069af7b5625098975",
       "path": "src/main/java/org/antwork/core/identity/TransactionId.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/java/org/antwork/core/identity/TransactionId.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/identity/TransactionId.java"
+    },
+    "src/main/java/org/antwork/core/mic/BehaviorMachine.java": {
+      "blob": "002350bb87d667e569d47ad521a4ed0b78bf1dfc",
+      "path": "src/main/java/org/antwork/core/mic/BehaviorMachine.java",
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/mic/BehaviorMachine.java"
+    },
+    "src/main/java/org/antwork/core/mic/BoundedPlanner.java": {
+      "blob": "377f39a95fc5837734b63ca60d51b6e390eee456",
+      "path": "src/main/java/org/antwork/core/mic/BoundedPlanner.java",
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/mic/BoundedPlanner.java"
+    },
+    "src/main/java/org/antwork/core/mic/BrainContracts.java": {
+      "blob": "f5c221b464022f16f127f1fde147f27e386e25b4",
+      "path": "src/main/java/org/antwork/core/mic/BrainContracts.java",
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/mic/BrainContracts.java"
+    },
+    "src/main/java/org/antwork/core/mic/ColonyWork.java": {
+      "blob": "5c730f28be7149d3dd79256c99954e743b4cef81",
+      "path": "src/main/java/org/antwork/core/mic/ColonyWork.java",
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/mic/ColonyWork.java"
+    },
+    "src/main/java/org/antwork/core/mic/FixtureNavigation.java": {
+      "blob": "9584c3d36b22343167a86996d726c03bff62fae6",
+      "path": "src/main/java/org/antwork/core/mic/FixtureNavigation.java",
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/mic/FixtureNavigation.java"
+    },
+    "src/main/java/org/antwork/core/mic/FixtureScheduler.java": {
+      "blob": "ca941035fe7ac44a98dd89e22921f25a36ca2fb3",
+      "path": "src/main/java/org/antwork/core/mic/FixtureScheduler.java",
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/mic/FixtureScheduler.java"
+    },
+    "src/main/java/org/antwork/core/mic/HeadlessMicRuntime.java": {
+      "blob": "18c02d8c5c48080ef2c37608e21fb006060f6eb4",
+      "path": "src/main/java/org/antwork/core/mic/HeadlessMicRuntime.java",
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/mic/HeadlessMicRuntime.java"
+    },
+    "src/main/java/org/antwork/core/mic/MechanicalBrain.java": {
+      "blob": "91f4238f36372e450c4ec2a772455c1fb3fb0af4",
+      "path": "src/main/java/org/antwork/core/mic/MechanicalBrain.java",
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/mic/MechanicalBrain.java"
+    },
+    "src/main/java/org/antwork/core/mic/MechanicalMemory.java": {
+      "blob": "3268c481b92b43bc8d4c1ea6ba3ffa69303aa045",
+      "path": "src/main/java/org/antwork/core/mic/MechanicalMemory.java",
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/mic/MechanicalMemory.java"
+    },
+    "src/main/java/org/antwork/core/mic/RetryWindow.java": {
+      "blob": "e20151c3c6e54c76e950f983472cd463e2291f59",
+      "path": "src/main/java/org/antwork/core/mic/RetryWindow.java",
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/mic/RetryWindow.java"
+    },
+    "src/main/java/org/antwork/core/mic/RouteNetwork.java": {
+      "blob": "fd33eb68d469c163f74bedd1a9e0b3dc82defc57",
+      "path": "src/main/java/org/antwork/core/mic/RouteNetwork.java",
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/mic/RouteNetwork.java"
+    },
+    "src/main/java/org/antwork/core/mic/ScopedSignals.java": {
+      "blob": "d2d35c09257719badaba2c31180e263bf268a53a",
+      "path": "src/main/java/org/antwork/core/mic/ScopedSignals.java",
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/mic/ScopedSignals.java"
     },
     "src/main/java/org/antwork/core/pheromone/CellPos.java": {
       "blob": "8b58c4b45deb69fcba749adea438f3b6414e34fa",
       "path": "src/main/java/org/antwork/core/pheromone/CellPos.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/java/org/antwork/core/pheromone/CellPos.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/pheromone/CellPos.java"
     },
     "src/main/java/org/antwork/core/pheromone/PheromoneChannel.java": {
       "blob": "a1f84f125edf92830ff3f063c1d423218e5e717b",
       "path": "src/main/java/org/antwork/core/pheromone/PheromoneChannel.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/java/org/antwork/core/pheromone/PheromoneChannel.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/pheromone/PheromoneChannel.java"
     },
     "src/main/java/org/antwork/core/pheromone/SparsePheromoneField.java": {
       "blob": "44a432cb3c4e0727c192914f48a77b64cd562903",
       "path": "src/main/java/org/antwork/core/pheromone/SparsePheromoneField.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/java/org/antwork/core/pheromone/SparsePheromoneField.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/pheromone/SparsePheromoneField.java"
     },
     "src/main/java/org/antwork/core/simulation/DeterministicRng.java": {
       "blob": "f2da0e43bd1ab5093a230a447d03b663a54b53ca",
       "path": "src/main/java/org/antwork/core/simulation/DeterministicRng.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/java/org/antwork/core/simulation/DeterministicRng.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/simulation/DeterministicRng.java"
     },
     "src/main/java/org/antwork/core/simulation/FidelityTier.java": {
       "blob": "45e15702f3effa85eeeb3233645ab903bbdd2afc",
       "path": "src/main/java/org/antwork/core/simulation/FidelityTier.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/java/org/antwork/core/simulation/FidelityTier.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/simulation/FidelityTier.java"
     },
     "src/main/java/org/antwork/core/simulation/PopulationAccount.java": {
       "blob": "4df3fa30ff736c0bbfe0ab5c8c0f3a583b412d0c",
       "path": "src/main/java/org/antwork/core/simulation/PopulationAccount.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/java/org/antwork/core/simulation/PopulationAccount.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/simulation/PopulationAccount.java"
     },
     "src/main/java/org/antwork/core/simulation/TickBudgetScheduler.java": {
       "blob": "e557c11292f9c1c7fb27a1ef53f28b116b87e8d1",
       "path": "src/main/java/org/antwork/core/simulation/TickBudgetScheduler.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/java/org/antwork/core/simulation/TickBudgetScheduler.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/simulation/TickBudgetScheduler.java"
     },
     "src/main/java/org/antwork/core/species/BiogeographicRegion.java": {
       "blob": "e61a18f8d59a79d8e3b746092c853074c75258ee",
       "path": "src/main/java/org/antwork/core/species/BiogeographicRegion.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/java/org/antwork/core/species/BiogeographicRegion.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/species/BiogeographicRegion.java"
     },
     "src/main/java/org/antwork/core/species/CalibrationStatus.java": {
       "blob": "d786ad29deaae14a69be8bbb03f386bb7ed9bf3c",
       "path": "src/main/java/org/antwork/core/species/CalibrationStatus.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/java/org/antwork/core/species/CalibrationStatus.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/species/CalibrationStatus.java"
     },
     "src/main/java/org/antwork/core/species/Caste.java": {
       "blob": "157f036da09f95c4750fe8c440a39ff038277381",
       "path": "src/main/java/org/antwork/core/species/Caste.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/java/org/antwork/core/species/Caste.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/species/Caste.java"
     },
     "src/main/java/org/antwork/core/species/FoundingMode.java": {
       "blob": "7b011145307f0e769e5e63bb9d15c0ce7ffd8eb0",
       "path": "src/main/java/org/antwork/core/species/FoundingMode.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/java/org/antwork/core/species/FoundingMode.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/species/FoundingMode.java"
     },
     "src/main/java/org/antwork/core/species/LasiusNigerProfile.java": {
       "blob": "7739a3193e9718b23f2e5008c1236b8259337313",
       "path": "src/main/java/org/antwork/core/species/LasiusNigerProfile.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/java/org/antwork/core/species/LasiusNigerProfile.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/species/LasiusNigerProfile.java"
     },
     "src/main/java/org/antwork/core/species/SpeciesId.java": {
       "blob": "191a088c733afc56015af68c80fc6fae6f3bb80d",
       "path": "src/main/java/org/antwork/core/species/SpeciesId.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/java/org/antwork/core/species/SpeciesId.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/species/SpeciesId.java"
     },
     "src/main/java/org/antwork/core/species/SpeciesProfile.java": {
       "blob": "9ed966695741fa3f8d8eb305807840fbb5a91b27",
       "path": "src/main/java/org/antwork/core/species/SpeciesProfile.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/java/org/antwork/core/species/SpeciesProfile.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/species/SpeciesProfile.java"
     },
     "src/main/java/org/antwork/core/species/SpeciesRegistry.java": {
       "blob": "c474fdf594cdb44e7ce7fecacac0551af425187b",
       "path": "src/main/java/org/antwork/core/species/SpeciesRegistry.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/java/org/antwork/core/species/SpeciesRegistry.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/core/species/SpeciesRegistry.java"
     },
     "src/main/java/org/antwork/fabric/AntworkMod.java": {
       "blob": "9cd1d6f38e348d67f639ceadf4f58ed9d5d93ab4",
       "path": "src/main/java/org/antwork/fabric/AntworkMod.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/java/org/antwork/fabric/AntworkMod.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/fabric/AntworkMod.java"
     },
     "src/main/java/org/antwork/fabric/AntworkServerRuntime.java": {
       "blob": "03e8afb2a9c5156a670e687f9b575a221d0dc269",
       "path": "src/main/java/org/antwork/fabric/AntworkServerRuntime.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/java/org/antwork/fabric/AntworkServerRuntime.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/java/org/antwork/fabric/AntworkServerRuntime.java"
     },
     "src/main/resources/fabric.mod.json": {
       "blob": "99cf47df4ce5cf00029d2b3a9757220b89b33dc5",
       "path": "src/main/resources/fabric.mod.json",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/main/resources/fabric.mod.json"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/main/resources/fabric.mod.json"
     },
     "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java": {
-      "blob": "abe69cb9c8279a1ac6e928401901ccde060d99dd",
+      "blob": "1808bfba974cd638f5925bfae668252b7aa60dcf",
       "path": "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java",
-      "url": "https://github.com/vixttha/Antwork/blob/8358867bcbc51e72f168d1bf198bc07d3a43116e/src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+    },
+    "src/test/java/org/antwork/mic/MicBoundaryRegressionSuite.java": {
+      "blob": "7157232a5f99b107301cd75975f200c3567c0afb",
+      "path": "src/test/java/org/antwork/mic/MicBoundaryRegressionSuite.java",
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/test/java/org/antwork/mic/MicBoundaryRegressionSuite.java"
+    },
+    "src/test/java/org/antwork/mic/MicFixtureSuite.java": {
+      "blob": "de727bd390009d66510851c23dc920e7b348f229",
+      "path": "src/test/java/org/antwork/mic/MicFixtureSuite.java",
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/test/java/org/antwork/mic/MicFixtureSuite.java"
+    },
+    "src/test/java/org/antwork/mic/MicGateWitnessSuite.java": {
+      "blob": "e17bda32546379417287642ab46ec5322d82699e",
+      "path": "src/test/java/org/antwork/mic/MicGateWitnessSuite.java",
+      "url": "https://github.com/vixttha/Antwork/blob/7dae47d10b1057bc495452e080b1b07e1dde2a84/src/test/java/org/antwork/mic/MicGateWitnessSuite.java"
     }
   },
   "goals": [],
@@ -1311,6 +1710,8 @@
         ".gitignore"
       ],
       "JSON": [
+        "docs/architecture/mic-v0.0.3/MIC-planning-matrix.json",
+        "docs/readme/v0.0.1/INSTALLATION.json",
         "src/gametest/resources/fabric.mod.json",
         "src/main/resources/fabric.mod.json"
       ],
@@ -1318,6 +1719,9 @@
         "README.md",
         "docs/architecture/INDEX.md",
         "docs/architecture/MASTER-FREEZE-RECORD.md",
+        "docs/architecture/mic-v0.0.3/RATIFICATION.md",
+        "docs/architecture/mic-v0.0.3/rev-0.2-base.md",
+        "docs/architecture/mic-v0.0.3/rev-0.3-addendum.md",
         "docs/architecture/obligation-reconciliation.md",
         "docs/evidence/final-triple-audit.md",
         "docs/evidence/gametest-verification-51763121838.md",
@@ -1328,11 +1732,20 @@
         "docs/evidence/v0.0.1-foundation-verification.md",
         "docs/evidence/v0.0.2-initial-audit.md",
         "docs/evidence/v0.0.2-release-candidate.md",
-        "docs/evidence/v0.0.2-workload-checkpoint.md"
+        "docs/evidence/v0.0.2-workload-checkpoint.md",
+        "docs/evidence/v0.0.3-gate-witness-index.md",
+        "docs/evidence/v0.0.3-implementation-checkpoint.md",
+        "docs/evidence/v0.0.3-six-boundary-fixes.md",
+        "docs/readme/v0.0.1/CHANGELOG.md",
+        "docs/readme/v0.0.1/DEVELOPMENT.md",
+        "docs/readme/v0.0.1/EVIDENCE.md",
+        "docs/readme/v0.0.1/MECHANICAL-CORE.md",
+        "docs/readme/v0.0.1/WORKSPACES.md"
       ],
       "YAML": [
         ".github/workflows/v0.0.1-foundation-ci.yml",
-        ".github/workflows/v0.0.2-hardening-ci.yml"
+        ".github/workflows/v0.0.2-hardening-ci.yml",
+        ".github/workflows/v0.0.3-mic-ci.yml"
       ]
     },
     "generated": [],
@@ -1342,6 +1755,7 @@
       ],
       "Java": [
         "src/gametest/java/org/antwork/gametest/AntworkFoundationGameTest.java",
+        "src/gametest/java/org/antwork/gametest/MicHeadlessGameTest.java",
         "src/main/java/org/antwork/core/biology/AntBiologicalState.java",
         "src/main/java/org/antwork/core/biology/ColonyMaturityStage.java",
         "src/main/java/org/antwork/core/biology/DeathCause.java",
@@ -1359,6 +1773,18 @@
         "src/main/java/org/antwork/core/identity/ExclusiveReservationTable.java",
         "src/main/java/org/antwork/core/identity/IdempotentLedger.java",
         "src/main/java/org/antwork/core/identity/TransactionId.java",
+        "src/main/java/org/antwork/core/mic/BehaviorMachine.java",
+        "src/main/java/org/antwork/core/mic/BoundedPlanner.java",
+        "src/main/java/org/antwork/core/mic/BrainContracts.java",
+        "src/main/java/org/antwork/core/mic/ColonyWork.java",
+        "src/main/java/org/antwork/core/mic/FixtureNavigation.java",
+        "src/main/java/org/antwork/core/mic/FixtureScheduler.java",
+        "src/main/java/org/antwork/core/mic/HeadlessMicRuntime.java",
+        "src/main/java/org/antwork/core/mic/MechanicalBrain.java",
+        "src/main/java/org/antwork/core/mic/MechanicalMemory.java",
+        "src/main/java/org/antwork/core/mic/RetryWindow.java",
+        "src/main/java/org/antwork/core/mic/RouteNetwork.java",
+        "src/main/java/org/antwork/core/mic/ScopedSignals.java",
         "src/main/java/org/antwork/core/pheromone/CellPos.java",
         "src/main/java/org/antwork/core/pheromone/PheromoneChannel.java",
         "src/main/java/org/antwork/core/pheromone/SparsePheromoneField.java",
@@ -1376,7 +1802,10 @@
         "src/main/java/org/antwork/core/species/SpeciesRegistry.java",
         "src/main/java/org/antwork/fabric/AntworkMod.java",
         "src/main/java/org/antwork/fabric/AntworkServerRuntime.java",
-        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java"
+        "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java",
+        "src/test/java/org/antwork/mic/MicBoundaryRegressionSuite.java",
+        "src/test/java/org/antwork/mic/MicFixtureSuite.java",
+        "src/test/java/org/antwork/mic/MicGateWitnessSuite.java"
       ],
       "Shell": [
         "gradlew"
@@ -1400,7 +1829,7 @@
       "benefit": "Fits an existing JVM build and library ecosystem.",
       "component": ".",
       "cost": "A new JVM distribution and process boundary carry deployment and integration costs.",
-      "evidence_fingerprint": "692f0dce15d662a9e38605ba9bb6f0f7251e86da87ebd66b00da74ba3150d8b0",
+      "evidence_fingerprint": "69dc3478395cea548b928b2b176c756c2486e8d601b950f75440a0cc19204a10",
       "evidence_paths": [
         "build.gradle",
         "src/gametest/java/org/antwork/gametest/AntworkFoundationGameTest.java"
@@ -1418,7 +1847,7 @@
       "benefit": "JVM interoperability can preserve an existing Java ecosystem.",
       "component": ".",
       "cost": "Adding a second JVM language still changes compilation and maintenance.",
-      "evidence_fingerprint": "959fb285241ca3f3f93a9b8130f2ae99fd2b7c6dedcdfc6178340ccd1ec655c4",
+      "evidence_fingerprint": "7fdafd56580141f780aa8352ab1158f43467b2342b903284126cc443c12e5072",
       "evidence_paths": [
         "build.gradle",
         "src/gametest/java/org/antwork/gametest/AntworkFoundationGameTest.java"
@@ -1436,7 +1865,7 @@
       "benefit": "Retains the current implementation.",
       "component": ".",
       "cost": "No reviewed tradeoff profile exists in this template.",
-      "evidence_fingerprint": "794dd2f075ffdf87c537c1e4c94f18cc30b94c65ffc595fc860e1ec35ea03e40",
+      "evidence_fingerprint": "8e72fb6d816ba04e4119f027e4a2a7a8bce19b7e6d4397bbaa9ec3dc535fa7f0",
       "evidence_paths": [
         "gradlew.bat"
       ],
@@ -1450,7 +1879,7 @@
       "benefit": "Retains the current implementation.",
       "component": ".",
       "cost": "No reviewed tradeoff profile exists in this template.",
-      "evidence_fingerprint": "8b07ceab99a5f9fdb0effd29c85ab8eb1baac3f9cee95f7bc593c146783a0694",
+      "evidence_fingerprint": "760cf0da7b5bfcde194da3237ef00583e7cdf87869443b163b96257fd10ec8fd",
       "evidence_paths": [
         "gradlew"
       ],
@@ -1462,14 +1891,82 @@
     }
   ],
   "refresh": {
-    "changed_paths": [],
+    "changed_paths": [
+      ".github/workflows/v0.0.1-foundation-ci.yml",
+      ".github/workflows/v0.0.2-hardening-ci.yml",
+      ".github/workflows/v0.0.3-mic-ci.yml",
+      "README.md",
+      "build.gradle",
+      "docs/architecture/mic-v0.0.3/MIC-planning-matrix.json",
+      "docs/architecture/mic-v0.0.3/RATIFICATION.md",
+      "docs/architecture/mic-v0.0.3/rev-0.2-base.md",
+      "docs/architecture/mic-v0.0.3/rev-0.3-addendum.md",
+      "docs/evidence/v0.0.2-release-candidate.md",
+      "docs/evidence/v0.0.3-gate-witness-index.md",
+      "docs/evidence/v0.0.3-implementation-checkpoint.md",
+      "docs/evidence/v0.0.3-six-boundary-fixes.md",
+      "docs/readme/v0.0.1/CHANGELOG.md",
+      "docs/readme/v0.0.1/DEVELOPMENT.md",
+      "docs/readme/v0.0.1/EVIDENCE.md",
+      "docs/readme/v0.0.1/INSTALLATION.json",
+      "docs/readme/v0.0.1/MECHANICAL-CORE.md",
+      "docs/readme/v0.0.1/WORKSPACES.md",
+      "src/gametest/java/org/antwork/gametest/MicHeadlessGameTest.java",
+      "src/gametest/resources/fabric.mod.json",
+      "src/main/java/org/antwork/core/biology/AntBiologicalState.java",
+      "src/main/java/org/antwork/core/mic/BehaviorMachine.java",
+      "src/main/java/org/antwork/core/mic/BoundedPlanner.java",
+      "src/main/java/org/antwork/core/mic/BrainContracts.java",
+      "src/main/java/org/antwork/core/mic/ColonyWork.java",
+      "src/main/java/org/antwork/core/mic/FixtureNavigation.java",
+      "src/main/java/org/antwork/core/mic/FixtureScheduler.java",
+      "src/main/java/org/antwork/core/mic/HeadlessMicRuntime.java",
+      "src/main/java/org/antwork/core/mic/MechanicalBrain.java",
+      "src/main/java/org/antwork/core/mic/MechanicalMemory.java",
+      "src/main/java/org/antwork/core/mic/RetryWindow.java",
+      "src/main/java/org/antwork/core/mic/RouteNetwork.java",
+      "src/main/java/org/antwork/core/mic/ScopedSignals.java",
+      "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java",
+      "src/test/java/org/antwork/mic/MicBoundaryRegressionSuite.java",
+      "src/test/java/org/antwork/mic/MicFixtureSuite.java",
+      "src/test/java/org/antwork/mic/MicGateWitnessSuite.java"
+    ],
     "previous_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e",
-    "recommendations_for_review": [],
-    "state": "same-commit"
+    "recommendations_for_review": [
+      {
+        "after": "keep",
+        "before": "keep",
+        "component": ".",
+        "language": "Java",
+        "role": "jvm"
+      },
+      {
+        "after": "defer",
+        "before": "defer",
+        "component": ".",
+        "language": "Kotlin",
+        "role": "jvm"
+      },
+      {
+        "after": "keep",
+        "before": "keep",
+        "component": ".",
+        "language": "Batch",
+        "role": "unknown"
+      },
+      {
+        "after": "keep",
+        "before": "keep",
+        "component": ".",
+        "language": "Shell",
+        "role": "unknown"
+      }
+    ],
+    "state": "compared"
   },
   "schema_version": 3,
-  "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e",
-  "source_ref": "8358867bcbc51e72f168d1bf198bc07d3a43116e",
+  "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+  "source_ref": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
   "source_repository": "vixttha/Antwork",
   "technology_discovery": {
     "coverage": [
@@ -1592,12 +2089,12 @@
         "ecosystem": null,
         "evidence": [
           {
-            "blob": "53bfb18c0eed44ebadf8257f82a2a53123e00123",
+            "blob": "9375295e1ccdd70f3350e91d6a9a70e8be946b2b",
             "classification": "observed",
             "declared_constraint": null,
             "locator": "path-marker",
             "path": "build.gradle",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           }
         ],
         "installed_version": null,
@@ -1618,7 +2115,7 @@
             "declared_constraint": null,
             "locator": "inherited-formats",
             "path": ".gitignore",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           }
         ],
         "installed_version": null,
@@ -1634,12 +2131,28 @@
         "ecosystem": null,
         "evidence": [
           {
-            "blob": "f91bfd3c0c4b38c10cea664ae37d80df81fc66ff",
+            "blob": "ee393af7c0c3a9cee7d7680d42f9d357e1a92041",
+            "classification": "observed",
+            "declared_constraint": null,
+            "locator": "inherited-formats",
+            "path": "docs/architecture/mic-v0.0.3/MIC-planning-matrix.json",
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+          },
+          {
+            "blob": "bfcc7be0bf0ccb46b3eea94c2fa9ccaa2b761d3d",
+            "classification": "observed",
+            "declared_constraint": null,
+            "locator": "inherited-formats",
+            "path": "docs/readme/v0.0.1/INSTALLATION.json",
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+          },
+          {
+            "blob": "188960414a04c6b0cb88725a2f76d88c4d902ab1",
             "classification": "observed",
             "declared_constraint": null,
             "locator": "inherited-formats",
             "path": "src/gametest/resources/fabric.mod.json",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "99cf47df4ce5cf00029d2b3a9757220b89b33dc5",
@@ -1647,7 +2160,7 @@
             "declared_constraint": null,
             "locator": "inherited-formats",
             "path": "src/main/resources/fabric.mod.json",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           }
         ],
         "installed_version": null,
@@ -1663,12 +2176,12 @@
         "ecosystem": null,
         "evidence": [
           {
-            "blob": "dd3ed4c89268024c9dd4bc93a4967d06cfddda94",
+            "blob": "48cdd4cdb4a8643f32ea6d16523a58635f3a9cde",
             "classification": "observed",
             "declared_constraint": null,
             "locator": "inherited-formats",
             "path": "README.md",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "dfba8a008ea92f9b48c1304e337be896418d1c06",
@@ -1676,7 +2189,7 @@
             "declared_constraint": null,
             "locator": "inherited-formats",
             "path": "docs/architecture/INDEX.md",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "c38c2127a1fe56ee7009e4cb2d941b0bd49991d9",
@@ -1684,7 +2197,31 @@
             "declared_constraint": null,
             "locator": "inherited-formats",
             "path": "docs/architecture/MASTER-FREEZE-RECORD.md",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+          },
+          {
+            "blob": "e1c6afc406ce80b93ab36c351a1c17ad0e6c439e",
+            "classification": "observed",
+            "declared_constraint": null,
+            "locator": "inherited-formats",
+            "path": "docs/architecture/mic-v0.0.3/RATIFICATION.md",
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+          },
+          {
+            "blob": "8b83093f2a0a1316d66bf6dba733b8c25d0a21f8",
+            "classification": "observed",
+            "declared_constraint": null,
+            "locator": "inherited-formats",
+            "path": "docs/architecture/mic-v0.0.3/rev-0.2-base.md",
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+          },
+          {
+            "blob": "41f187a2af87ee66249cf248aa56d8ded3166850",
+            "classification": "observed",
+            "declared_constraint": null,
+            "locator": "inherited-formats",
+            "path": "docs/architecture/mic-v0.0.3/rev-0.3-addendum.md",
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "2a22de0a2b035f42a3d8806f8f62b6e42a096cc1",
@@ -1692,7 +2229,7 @@
             "declared_constraint": null,
             "locator": "inherited-formats",
             "path": "docs/architecture/obligation-reconciliation.md",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "dee40b18102a267b01e0f11f9b47497339a1f87d",
@@ -1700,7 +2237,7 @@
             "declared_constraint": null,
             "locator": "inherited-formats",
             "path": "docs/evidence/final-triple-audit.md",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "c98b5b6a2ca882bc318adac7603e6e0948cca9ac",
@@ -1708,7 +2245,7 @@
             "declared_constraint": null,
             "locator": "inherited-formats",
             "path": "docs/evidence/gametest-verification-51763121838.md",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "589051fea7c944b521033be2fd5f7aaf93158368",
@@ -1716,7 +2253,7 @@
             "declared_constraint": null,
             "locator": "inherited-formats",
             "path": "docs/evidence/infrastructure-verification-51761755389.md",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "03cdd7cdc974a080dd5cb7a7336fbd7f48b53447",
@@ -1724,7 +2261,7 @@
             "declared_constraint": null,
             "locator": "inherited-formats",
             "path": "docs/evidence/phase-0-closure.md",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "eae599556d0468345aac97c24eec9a59de508ee5",
@@ -1732,7 +2269,7 @@
             "declared_constraint": null,
             "locator": "inherited-formats",
             "path": "docs/evidence/species-001-lasius-niger.md",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "4df8b1b2126f3a4299e6d5b3da940d70cf9f0071",
@@ -1740,7 +2277,7 @@
             "declared_constraint": null,
             "locator": "inherited-formats",
             "path": "docs/evidence/toolchain-verification-51759519497.md",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "fbd77e1b185c15b3527b31dc58705c66eda03206",
@@ -1748,7 +2285,7 @@
             "declared_constraint": null,
             "locator": "inherited-formats",
             "path": "docs/evidence/v0.0.1-foundation-verification.md",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "2c07542fd0cd69991b625b268a804019b1a8f44a",
@@ -1756,15 +2293,15 @@
             "declared_constraint": null,
             "locator": "inherited-formats",
             "path": "docs/evidence/v0.0.2-initial-audit.md",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
-            "blob": "4f69273d9264a79d812205a80cf7d1d5a2b7f348",
+            "blob": "f5c069d455877e2d75c32028ee2d21dcb255dc67",
             "classification": "observed",
             "declared_constraint": null,
             "locator": "inherited-formats",
             "path": "docs/evidence/v0.0.2-release-candidate.md",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "ad8e3f64a84a54122208065080cd0b814f747144",
@@ -1772,7 +2309,71 @@
             "declared_constraint": null,
             "locator": "inherited-formats",
             "path": "docs/evidence/v0.0.2-workload-checkpoint.md",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+          },
+          {
+            "blob": "e9dae85cc998d8d587958f16d6d3e179eb3de4bc",
+            "classification": "observed",
+            "declared_constraint": null,
+            "locator": "inherited-formats",
+            "path": "docs/evidence/v0.0.3-gate-witness-index.md",
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+          },
+          {
+            "blob": "1d49da51a8b03b917ef848fef8bf8b6c0c3fd896",
+            "classification": "observed",
+            "declared_constraint": null,
+            "locator": "inherited-formats",
+            "path": "docs/evidence/v0.0.3-implementation-checkpoint.md",
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+          },
+          {
+            "blob": "4e745c6e7a2b81002ea7bbfbd7253300183072f4",
+            "classification": "observed",
+            "declared_constraint": null,
+            "locator": "inherited-formats",
+            "path": "docs/evidence/v0.0.3-six-boundary-fixes.md",
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+          },
+          {
+            "blob": "382e2af472d67c60039563870a15ba9de41e092c",
+            "classification": "observed",
+            "declared_constraint": null,
+            "locator": "inherited-formats",
+            "path": "docs/readme/v0.0.1/CHANGELOG.md",
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+          },
+          {
+            "blob": "150a067e73a74379f60c992c67dd6d867ffaf3c6",
+            "classification": "observed",
+            "declared_constraint": null,
+            "locator": "inherited-formats",
+            "path": "docs/readme/v0.0.1/DEVELOPMENT.md",
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+          },
+          {
+            "blob": "7d2d34a3968990166459e36b5b87b8695c3834be",
+            "classification": "observed",
+            "declared_constraint": null,
+            "locator": "inherited-formats",
+            "path": "docs/readme/v0.0.1/EVIDENCE.md",
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+          },
+          {
+            "blob": "263eda981ca20d446a7052c17d9daa7c894f3f59",
+            "classification": "observed",
+            "declared_constraint": null,
+            "locator": "inherited-formats",
+            "path": "docs/readme/v0.0.1/MECHANICAL-CORE.md",
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+          },
+          {
+            "blob": "b2833ae84759b15c321b38e380f6871a68723153",
+            "classification": "observed",
+            "declared_constraint": null,
+            "locator": "inherited-formats",
+            "path": "docs/readme/v0.0.1/WORKSPACES.md",
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           }
         ],
         "installed_version": null,
@@ -1788,20 +2389,28 @@
         "ecosystem": null,
         "evidence": [
           {
-            "blob": "2111b3590ac5f59349ca08aaf7a9dc2d7351cb9f",
+            "blob": "8078304b58afb298c3812bc8a4dcd3488019221c",
             "classification": "observed",
             "declared_constraint": null,
             "locator": "inherited-formats",
             "path": ".github/workflows/v0.0.1-foundation-ci.yml",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
-            "blob": "a521a3d18966710aa3c5cfa40ca5967faa64cf05",
+            "blob": "5a00946ced6e0ddf2b632d6b53a6bc7da70b46cd",
             "classification": "observed",
             "declared_constraint": null,
             "locator": "inherited-formats",
             "path": ".github/workflows/v0.0.2-hardening-ci.yml",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+          },
+          {
+            "blob": "30978f5446f7bda307e19fad634fa9871f0ce97d",
+            "classification": "observed",
+            "declared_constraint": null,
+            "locator": "inherited-formats",
+            "path": ".github/workflows/v0.0.3-mic-ci.yml",
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           }
         ],
         "installed_version": null,
@@ -1822,7 +2431,7 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "gradlew.bat",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           }
         ],
         "installed_version": null,
@@ -1843,15 +2452,23 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/gametest/java/org/antwork/gametest/AntworkFoundationGameTest.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
-            "blob": "fae3726aaa45750e6b5f4c558d9bfb00978ce871",
+            "blob": "57ef4f1bd5f1b4fc1a64174071300f6c883704fd",
+            "classification": "observed",
+            "declared_constraint": null,
+            "locator": "inherited-languages",
+            "path": "src/gametest/java/org/antwork/gametest/MicHeadlessGameTest.java",
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+          },
+          {
+            "blob": "60b542b8fd5a38ce1192bc670509a0837d4c898c",
             "classification": "observed",
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/main/java/org/antwork/core/biology/AntBiologicalState.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "8290bc36838aa944a7a3ef1fa2e2e90c86759ec9",
@@ -1859,7 +2476,7 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/main/java/org/antwork/core/biology/ColonyMaturityStage.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "55b95d853e1a58574e3f780d74d6b8b6dce20344",
@@ -1867,7 +2484,7 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/main/java/org/antwork/core/biology/DeathCause.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "136b936065254f3b7754c5bda7ee4cecdde29be9",
@@ -1875,7 +2492,7 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/main/java/org/antwork/core/biology/LifeStage.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "50448274254576d174a187949820a84ba83d06a2",
@@ -1883,7 +2500,7 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/main/java/org/antwork/core/biology/LifecycleRules.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "67ea77093a0777a4c427877d75613f4c5a816f64",
@@ -1891,7 +2508,7 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/main/java/org/antwork/core/decision/BasisPoints.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "7303d78744edf94fc7b549093f6c07a4088a7053",
@@ -1899,7 +2516,7 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/main/java/org/antwork/core/decision/DecisionCandidate.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "c74a9eca3a41ab229a38038f3ebd1a36164d9c71",
@@ -1907,7 +2524,7 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/main/java/org/antwork/core/decision/DecisionTrace.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "8ae7d77f2ac40fb63eaef1d27a6cbd1da07891c5",
@@ -1915,7 +2532,7 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/main/java/org/antwork/core/decision/MechanicalDecisionEngine.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "da5091b92a1e5d473c39d0506e0468f154f3c7fa",
@@ -1923,7 +2540,7 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/main/java/org/antwork/core/governance/FoundationManifest.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "2892f63d668d9c496546beb497eac5bab583c32b",
@@ -1931,7 +2548,7 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/main/java/org/antwork/core/governance/LawId.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "a1d28df1f28de10838a080ffc5e967624fa256e0",
@@ -1939,7 +2556,7 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/main/java/org/antwork/core/governance/ObligationTrace.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "b7946ebfc5f762415191f0878a2ffb251fc8bcb5",
@@ -1947,7 +2564,7 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/main/java/org/antwork/core/identity/AntId.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "42afa58652f585fd65e2e66b252c80239580995c",
@@ -1955,7 +2572,7 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/main/java/org/antwork/core/identity/ColonyId.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "1255dd1c263ee40eb41672e8cc997d9afaf3c83b",
@@ -1963,7 +2580,7 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/main/java/org/antwork/core/identity/ExclusiveReservationTable.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "eeed7c841adfb7f5b01ffb6a4617d52e3dfa7fb1",
@@ -1971,7 +2588,7 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/main/java/org/antwork/core/identity/IdempotentLedger.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "21eb90e12f146c7659bc698069af7b5625098975",
@@ -1979,7 +2596,103 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/main/java/org/antwork/core/identity/TransactionId.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+          },
+          {
+            "blob": "002350bb87d667e569d47ad521a4ed0b78bf1dfc",
+            "classification": "observed",
+            "declared_constraint": null,
+            "locator": "inherited-languages",
+            "path": "src/main/java/org/antwork/core/mic/BehaviorMachine.java",
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+          },
+          {
+            "blob": "377f39a95fc5837734b63ca60d51b6e390eee456",
+            "classification": "observed",
+            "declared_constraint": null,
+            "locator": "inherited-languages",
+            "path": "src/main/java/org/antwork/core/mic/BoundedPlanner.java",
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+          },
+          {
+            "blob": "f5c221b464022f16f127f1fde147f27e386e25b4",
+            "classification": "observed",
+            "declared_constraint": null,
+            "locator": "inherited-languages",
+            "path": "src/main/java/org/antwork/core/mic/BrainContracts.java",
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+          },
+          {
+            "blob": "5c730f28be7149d3dd79256c99954e743b4cef81",
+            "classification": "observed",
+            "declared_constraint": null,
+            "locator": "inherited-languages",
+            "path": "src/main/java/org/antwork/core/mic/ColonyWork.java",
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+          },
+          {
+            "blob": "9584c3d36b22343167a86996d726c03bff62fae6",
+            "classification": "observed",
+            "declared_constraint": null,
+            "locator": "inherited-languages",
+            "path": "src/main/java/org/antwork/core/mic/FixtureNavigation.java",
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+          },
+          {
+            "blob": "ca941035fe7ac44a98dd89e22921f25a36ca2fb3",
+            "classification": "observed",
+            "declared_constraint": null,
+            "locator": "inherited-languages",
+            "path": "src/main/java/org/antwork/core/mic/FixtureScheduler.java",
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+          },
+          {
+            "blob": "18c02d8c5c48080ef2c37608e21fb006060f6eb4",
+            "classification": "observed",
+            "declared_constraint": null,
+            "locator": "inherited-languages",
+            "path": "src/main/java/org/antwork/core/mic/HeadlessMicRuntime.java",
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+          },
+          {
+            "blob": "91f4238f36372e450c4ec2a772455c1fb3fb0af4",
+            "classification": "observed",
+            "declared_constraint": null,
+            "locator": "inherited-languages",
+            "path": "src/main/java/org/antwork/core/mic/MechanicalBrain.java",
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+          },
+          {
+            "blob": "3268c481b92b43bc8d4c1ea6ba3ffa69303aa045",
+            "classification": "observed",
+            "declared_constraint": null,
+            "locator": "inherited-languages",
+            "path": "src/main/java/org/antwork/core/mic/MechanicalMemory.java",
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+          },
+          {
+            "blob": "e20151c3c6e54c76e950f983472cd463e2291f59",
+            "classification": "observed",
+            "declared_constraint": null,
+            "locator": "inherited-languages",
+            "path": "src/main/java/org/antwork/core/mic/RetryWindow.java",
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+          },
+          {
+            "blob": "fd33eb68d469c163f74bedd1a9e0b3dc82defc57",
+            "classification": "observed",
+            "declared_constraint": null,
+            "locator": "inherited-languages",
+            "path": "src/main/java/org/antwork/core/mic/RouteNetwork.java",
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+          },
+          {
+            "blob": "d2d35c09257719badaba2c31180e263bf268a53a",
+            "classification": "observed",
+            "declared_constraint": null,
+            "locator": "inherited-languages",
+            "path": "src/main/java/org/antwork/core/mic/ScopedSignals.java",
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "8b58c4b45deb69fcba749adea438f3b6414e34fa",
@@ -1987,7 +2700,7 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/main/java/org/antwork/core/pheromone/CellPos.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "a1f84f125edf92830ff3f063c1d423218e5e717b",
@@ -1995,7 +2708,7 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/main/java/org/antwork/core/pheromone/PheromoneChannel.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "44a432cb3c4e0727c192914f48a77b64cd562903",
@@ -2003,7 +2716,7 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/main/java/org/antwork/core/pheromone/SparsePheromoneField.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "f2da0e43bd1ab5093a230a447d03b663a54b53ca",
@@ -2011,7 +2724,7 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/main/java/org/antwork/core/simulation/DeterministicRng.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "45e15702f3effa85eeeb3233645ab903bbdd2afc",
@@ -2019,7 +2732,7 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/main/java/org/antwork/core/simulation/FidelityTier.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "4df3fa30ff736c0bbfe0ab5c8c0f3a583b412d0c",
@@ -2027,7 +2740,7 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/main/java/org/antwork/core/simulation/PopulationAccount.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "e557c11292f9c1c7fb27a1ef53f28b116b87e8d1",
@@ -2035,7 +2748,7 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/main/java/org/antwork/core/simulation/TickBudgetScheduler.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "e61a18f8d59a79d8e3b746092c853074c75258ee",
@@ -2043,7 +2756,7 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/main/java/org/antwork/core/species/BiogeographicRegion.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "d786ad29deaae14a69be8bbb03f386bb7ed9bf3c",
@@ -2051,7 +2764,7 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/main/java/org/antwork/core/species/CalibrationStatus.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "157f036da09f95c4750fe8c440a39ff038277381",
@@ -2059,7 +2772,7 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/main/java/org/antwork/core/species/Caste.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "7b011145307f0e769e5e63bb9d15c0ce7ffd8eb0",
@@ -2067,7 +2780,7 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/main/java/org/antwork/core/species/FoundingMode.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "7739a3193e9718b23f2e5008c1236b8259337313",
@@ -2075,7 +2788,7 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/main/java/org/antwork/core/species/LasiusNigerProfile.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "191a088c733afc56015af68c80fc6fae6f3bb80d",
@@ -2083,7 +2796,7 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/main/java/org/antwork/core/species/SpeciesId.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "9ed966695741fa3f8d8eb305807840fbb5a91b27",
@@ -2091,7 +2804,7 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/main/java/org/antwork/core/species/SpeciesProfile.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "c474fdf594cdb44e7ce7fecacac0551af425187b",
@@ -2099,7 +2812,7 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/main/java/org/antwork/core/species/SpeciesRegistry.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "9cd1d6f38e348d67f639ceadf4f58ed9d5d93ab4",
@@ -2107,7 +2820,7 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/main/java/org/antwork/fabric/AntworkMod.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
             "blob": "03e8afb2a9c5156a670e687f9b575a221d0dc269",
@@ -2115,15 +2828,39 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/main/java/org/antwork/fabric/AntworkServerRuntime.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
-            "blob": "abe69cb9c8279a1ac6e928401901ccde060d99dd",
+            "blob": "1808bfba974cd638f5925bfae668252b7aa60dcf",
             "classification": "observed",
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+          },
+          {
+            "blob": "7157232a5f99b107301cd75975f200c3567c0afb",
+            "classification": "observed",
+            "declared_constraint": null,
+            "locator": "inherited-languages",
+            "path": "src/test/java/org/antwork/mic/MicBoundaryRegressionSuite.java",
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+          },
+          {
+            "blob": "de727bd390009d66510851c23dc920e7b348f229",
+            "classification": "observed",
+            "declared_constraint": null,
+            "locator": "inherited-languages",
+            "path": "src/test/java/org/antwork/mic/MicFixtureSuite.java",
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+          },
+          {
+            "blob": "e17bda32546379417287642ab46ec5322d82699e",
+            "classification": "observed",
+            "declared_constraint": null,
+            "locator": "inherited-languages",
+            "path": "src/test/java/org/antwork/mic/MicGateWitnessSuite.java",
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           }
         ],
         "installed_version": null,
@@ -2144,7 +2881,7 @@
             "declared_constraint": null,
             "locator": "inherited-languages",
             "path": "gradlew",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           }
         ],
         "installed_version": null,
@@ -2160,20 +2897,28 @@
         "ecosystem": null,
         "evidence": [
           {
-            "blob": "2111b3590ac5f59349ca08aaf7a9dc2d7351cb9f",
+            "blob": "8078304b58afb298c3812bc8a4dcd3488019221c",
             "classification": "observed",
             "declared_constraint": null,
             "locator": "path-marker",
             "path": ".github/workflows/v0.0.1-foundation-ci.yml",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           },
           {
-            "blob": "a521a3d18966710aa3c5cfa40ca5967faa64cf05",
+            "blob": "5a00946ced6e0ddf2b632d6b53a6bc7da70b46cd",
             "classification": "observed",
             "declared_constraint": null,
             "locator": "path-marker",
             "path": ".github/workflows/v0.0.2-hardening-ci.yml",
-            "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
+          },
+          {
+            "blob": "30978f5446f7bda307e19fad634fa9871f0ce97d",
+            "classification": "observed",
+            "declared_constraint": null,
+            "locator": "path-marker",
+            "path": ".github/workflows/v0.0.3-mic-ci.yml",
+            "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84"
           }
         ],
         "installed_version": null,
@@ -2186,5 +2931,5 @@
   },
   "template_version": "v0.0.3",
   "tooling": [],
-  "tracked_entries": 64
+  "tracked_entries": 94
 }

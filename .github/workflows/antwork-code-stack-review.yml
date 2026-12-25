@@ -2,7 +2,12 @@ name: One-time Antwork Code Stack MIC checkpoint review
 on:
   push:
     branches: ['Code-Stack']
-    paths: ['.github/workflows/antwork-code-stack-review.yml']
+    paths:
+      - '.github/workflows/antwork-code-stack-review.yml'
+      - 'state/REPORT.md'
+      - 'state/code-stack.json'
+      - 'state/receipt.json'
+      - 'state/handoff.json'
 permissions: {}
 jobs:
   review:
@@ -17,6 +22,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
+          fetch-depth: 2
       - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
         with:
           python-version: '3.12'
@@ -30,7 +36,7 @@ jobs:
           test "$GITHUB_ACTOR" = vixttha
           test "$GITHUB_RUN_ATTEMPT" = 1
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          source=8fff714facf4a61698ac0232d1f05551452ab9cb
+          source=7dae47d10b1057bc495452e080b1b07e1dde2a84
           template=60546fa78456211b94df660683b11e0e529e7b24
           work="$RUNNER_TEMP/code-stack-review"
           mkdir -p "$work"
@@ -46,28 +52,34 @@ jobs:
               assert mode==v["mode"] and typ=="blob" and blob==v["blob"],p
           print("CODE_STACK_INSTALLATION_VERIFIED 35/35")
           PY
+          git show c00c5a28bf9697f29da4e1dc2e1b1baca4dd2651:state/code-stack.json > "$work/previous.json"
           git clone --no-checkout --single-branch --branch v0.0.3-mechanical-intelligence-core https://github.com/vixttha/Antwork.git "$work/project"
           test "$(git -C "$work/project" rev-parse refs/remotes/origin/v0.0.3-mechanical-intelligence-core)" = "$source"
-          python3 tools/stack.py --repo "$work/project" --ref "$source" --project Antwork --template-commit "$template" --out "$work/state"
-          python3 tools/stack.py --repo "$work/project" --ref "$source" --project Antwork --template-commit "$template" --out "$work/repeat"
-          for file in code-stack.json REPORT.md receipt.json; do cmp "$work/state/$file" "$work/repeat/$file"; done
+          python3 tools/stack.py --repo "$work/project" --ref "$source" --project Antwork --template-commit "$template" --previous "$work/previous.json" --out "$work/state"
+          python3 tools/stack.py --repo "$work/project" --ref "$source" --project Antwork --template-commit "$template" --previous "$work/previous.json" --out "$work/repeat"
+          for file in code-stack.json REPORT.md receipt.json; do
+            cmp "$work/state/$file" "$work/repeat/$file"
+            cmp "$work/state/$file" "state/$file"
+          done
           python3 - "$work" <<'PY'
           import hashlib,json,pathlib,subprocess,sys
           work=pathlib.Path(sys.argv[1]); state=work/"state"
           r=json.loads((state/"receipt.json").read_text()); g=json.loads((state/"code-stack.json").read_text())
-          assert r["result"]=="pass" and r["source_commit"]=="8fff714facf4a61698ac0232d1f05551452ab9cb" and r["template_commit"]=="60546fa78456211b94df660683b11e0e529e7b24" and r["package_version"]=="v0.0.3.4" and r["runtime_validated"] is False
+          assert r["result"]=="pass" and r["source_commit"]=="7dae47d10b1057bc495452e080b1b07e1dde2a84" and r["template_commit"]=="60546fa78456211b94df660683b11e0e529e7b24" and r["package_version"]=="v0.0.3.4" and r["runtime_validated"] is False
           assert g["source_commit"]==r["source_commit"] and g["source_repository"]=="vixttha/Antwork" and g["schema_version"]==3
-          assert not g["approved_decisions"], "No new technology decisions were explicitly approved; recommendations remain advisory"
+          assert len(g["approved_decisions"])==4 and {(d["language"],d["action"]) for d in g["approved_decisions"]}=={("Java","keep"),("Kotlin","defer"),("Batch","keep"),("Shell","keep")}
+          assert all(d["approved_at_source"]=="8358867bcbc51e72f168d1bf198bc07d3a43116e" and d["status"]=="review-needed" for d in g["approved_decisions"])
           for p,d in r["outputs_sha256"].items(): assert hashlib.sha256((state/p).read_bytes()).hexdigest()==d
-          entries=subprocess.check_output(["git","-C",str(work/"project"),"ls-tree","-r","-z","8fff714facf4a61698ac0232d1f05551452ab9cb"]).decode().split("\0")
+          entries=subprocess.check_output(["git","-C",str(work/"project"),"ls-tree","-r","-z","7dae47d10b1057bc495452e080b1b07e1dde2a84"]).decode().split("\0")
           blobs={p.split("\t",1)[1]:p.split("\t",1)[0].split()[2] for p in entries if p}
           assert len(blobs)==g["tracked_entries"]==r["tracked_entries"]
           assert len(g["evidence"])==r["evidence_paths_bound"]
           for p,e in g["evidence"].items(): assert blobs.get(p)==e["blob"], p
-          handoff={"schema_version":1,"target_repository":"vixttha/Antwork","target_branch":"v0.0.3-mechanical-intelligence-core","target_sha":"8fff714facf4a61698ac0232d1f05551452ab9cb","package_source_sha":"60546fa78456211b94df660683b11e0e529e7b24","status":"idle","next_action":"Use revision-bound static recommendations for the MIC checkpoint; no acceptance pass implied. Refresh when the candidate changes; obtain explicit owner decisions only for technology changes. Runtime CI evidence is separate. No new dependency or migration approved.","evidence_refs":["https://github.com/vixttha/Antwork/pull/1","https://github.com/vixttha/Antwork/actions/runs/51836316714","https://github.com/vixttha/Antwork/actions/runs/51836316714"]}
+          handoff={"schema_version":1,"target_repository":"vixttha/Antwork","target_branch":"v0.0.3-mechanical-intelligence-core","target_sha":"7dae47d10b1057bc495452e080b1b07e1dde2a84","package_source_sha":"60546fa78456211b94df660683b11e0e529e7b24","status":"idle","next_action":"Retain the 4 owner-approved technology decisions from 8358867/81bd29e (Java keep, Kotlin defer, Batch keep, Shell keep; marked review-needed on refreshed MIC source delta). No new language adoption or migration approved. Runtime CI evidence is recorded separately in run 51856030587.","evidence_refs":["https://github.com/vixttha/Antwork/issues/3","https://github.com/vixttha/Antwork/actions/runs/51856030587"]}
           (state/"handoff.json").write_text(json.dumps(handoff,indent=2)+"\n")
           print("CODE_STACK_VERIFIED",r["tracked_entries"],r["evidence_paths_bound"],r["recommendations"],json.dumps([(x["language"],x["verdict"]) for x in g["recommendations"]]))
           PY
+          cmp "$work/state/handoff.json" "state/handoff.json"
           (cd "$work/state" && sha256sum REPORT.md code-stack.json receipt.json handoff.json > "$work/SHA256SUMS")
           cp "$work/SHA256SUMS" "$work/state/SHA256SUMS"
           echo "manifest_sha=$(sha256sum "$work/state/SHA256SUMS" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"

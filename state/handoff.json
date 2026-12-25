@@ -1,14 +1,13 @@
 {
   "schema_version": 1,
   "target_repository": "vixttha/Antwork",
-  "target_branch": "v0.0.2-foundation-hardening",
-  "target_sha": "8358867bcbc51e72f168d1bf198bc07d3a43116e",
+  "target_branch": "v0.0.3-mechanical-intelligence-core",
+  "target_sha": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
   "package_source_sha": "60546fa78456211b94df660683b11e0e529e7b24",
   "status": "idle",
-  "next_action": "Owner locked Java for gameplay, Shell and Batch for automation, Kotlin deferred on 2026-12-25. Retain existing Gradle build, JSON and YAML configuration; supporting verification scripts are not gameplay languages. No other language adoption or migration approved. Refresh when candidate changes; retain the owner decisions and review only on material evidence changes.",
+  "next_action": "Retain the 4 owner-approved technology decisions from 8358867/81bd29e (Java keep, Kotlin defer, Batch keep, Shell keep; marked review-needed on refreshed MIC source delta). No new language adoption or migration approved. Runtime CI evidence is recorded separately in run 51856030587.",
   "evidence_refs": [
-    "https://github.com/vixttha/Antwork/pull/1",
-    "https://github.com/vixttha/Antwork/actions/runs/51774766213",
-    "https://github.com/vixttha/Antwork/actions/runs/51775365137"
+    "https://github.com/vixttha/Antwork/issues/3",
+    "https://github.com/vixttha/Antwork/actions/runs/51856030587"
   ]
 }
