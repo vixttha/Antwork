@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "source_commit": "5f69b78137b3831bdca918c8f0f34d1a4f39b39e",
+  "probe_commit": "6d2e526027374b811c36ef2c7c8ad867689ebf9a",
+  "run": 51835098657,
+  "job": 160252633194,
+  "scope": "exact initial pure-Java fixture checkpoint, not qualification",
+  "results": [
+    [
+      "QA-MIC-PROBE-01",
+      "OBSERVED_CONTRACT_GAP",
+      "dead individual navigation request accepted=true; pending=1"
+    ],
+    [
+      "QA-MIC-PROBE-02",
+      "OBSERVED_CONTRACT_GAP",
+      "future input tick=10; after tick9 deferred=0; tick10 decisions=0"
+    ],
+    [
+      "QA-MIC-PROBE-03",
+      "OBSERVED_CONTRACT_GAP",
+      "duplicate rejected=true; corrected same-tick input rejected=true"
+    ],
+    [
+      "QA-MIC-PROBE-04",
+      "OBSERVED_CONTRACT_GAP",
+      "sample from negative tick after deposit at tick10=1000"
+    ]
+  ],
+  "latest_at_report": "70f457dfbb1cc978999d9de729fb655cb5c1bfde",
+  "latest_execution": "NOT RETESTED; builder active",
+  "notes": "The probe job passed as a reproduction harness; four contract gaps observed, not acceptance passes. The newer scheduler patch adds a stale count/charges discarded inputs but still discards future ticks as of source inspection, actual latest replay pending."
+}
