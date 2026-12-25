@@ -1,0 +1,56 @@
+{
+  "candidate": "8d0ba7899d7bf43f6fc1220b677487e0634fbd10",
+  "probeCommit": "41c1657857a6a81c00246dd53f4d986ec382bf2f",
+  "run": 51838742092,
+  "job": 160264313827,
+  "decision": "HOLD, not qualification",
+  "probeResults": [
+    "MR-01 OBSERVED future_charge=128 future_decisions=0 due_charge=128 due_decisions=1",
+    "MR-01-ACCOUNTING | OBSERVED",
+    "MR-02-ADMISSION-RECOVERY | FAIL | AssertionError: accepted malformed input removed before exception with no pending or stale accounting",
+    "MR-03-RETRO-DEPOSIT | FAIL | AssertionError: retroactive deposit mutates current intensity",
+    "MR-03-RETRO-EPOCH | FAIL | AssertionError: maintenance epoch 20 admitted after publication at 40",
+    "MR-03-NEGATIVE-ADVANCE | FAIL | AssertionError: negative advance committed decay",
+    "MR-04-FUTURE-CLAIM | FAIL | AssertionError: claim obtained at 100 validates against prior tick 99",
+    "MR-04-RETRO-ROUTE | FAIL | AssertionError: stale route replaced newer observation",
+    "MR-05-RETRY-BOUNDARY-CONTROL | PASS",
+    "MR_PROBES_EXECUTED=8",
+    "MR_PROBES_EXECUTED=8"
+  ],
+  "MR01": "The reported charge is the same for a future-only entry and execution; source explicitly reserves a constant 128, so exact nested accounting not certified.",
+  "MR02": "Accepted malformed identity input is removed before exception; no pending/stale accounting. Repair requires pre-admission rejection or explicit recovery evidence, and fail-stop handling of unknown effects.",
+  "MR03": "Three independently reproduced clock defects.",
+  "MR04": "Two independently reproduced temporal route/claim defects. Other lifecycle cases remain open.",
+  "MR05": "20/40/80 retry boundary positive control passed only; no full planner or fresh-observation qualification.",
+  "MR06": "Existing 90 + 12 witness inventory retained; not all executed.",
+  "MR07": "Postmerge external receipt recorded; final native reconciliation waits for stable qualified candidate.",
+  "MR08": {
+    "status": "Open on development source: checkout/setup-java/upload-artifact use v4. Official signed tag commits and action metadata declare node24; candidate pins, not tested migration.",
+    "versions": [
+      {
+        "n": "checkout",
+        "tag": "v7.0.1",
+        "sha": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "verified": true,
+        "url": "https://github.com/actions/checkout/releases/tag/v7.0.1",
+        "runtime": "using: node24"
+      },
+      {
+        "n": "setup-java",
+        "tag": "v6.3.0",
+        "sha": "d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+        "verified": true,
+        "url": "https://github.com/actions/setup-java/releases/tag/v6.3.0",
+        "runtime": "using: 'node24"
+      },
+      {
+        "n": "upload-artifact",
+        "tag": "v7.0.2",
+        "sha": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+        "verified": true,
+        "url": "https://github.com/actions/upload-artifact/releases/tag/v7.0.2",
+        "runtime": "using: 'node24"
+      }
+    ]
+  }
+}
