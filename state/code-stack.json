@@ -1,5 +1,46 @@
 {
-  "approved_decisions": [],
+  "approved_decisions": [
+    {
+      "action": "keep",
+      "approved_at_source": "8358867bcbc51e72f168d1bf198bc07d3a43116e",
+      "approved_evidence": "692f0dce15d662a9e38605ba9bb6f0f7251e86da87ebd66b00da74ba3150d8b0",
+      "component": ".",
+      "language": "Java",
+      "reason": "Owner approved existing Java Minecraft/Fabric gameplay and mechanical simulation implementation; no language migration.",
+      "role": "jvm",
+      "status": "current"
+    },
+    {
+      "action": "defer",
+      "approved_at_source": "8358867bcbc51e72f168d1bf198bc07d3a43116e",
+      "approved_evidence": "959fb285241ca3f3f93a9b8130f2ae99fd2b7c6dedcdfc6178340ccd1ec655c4",
+      "component": ".",
+      "language": "Kotlin",
+      "reason": "Owner approved deferring Kotlin; no unmet requirement warrants another JVM language.",
+      "role": "jvm",
+      "status": "current"
+    },
+    {
+      "action": "keep",
+      "approved_at_source": "8358867bcbc51e72f168d1bf198bc07d3a43116e",
+      "approved_evidence": "794dd2f075ffdf87c537c1e4c94f18cc30b94c65ffc595fc860e1ec35ea03e40",
+      "component": ".",
+      "language": "Batch",
+      "reason": "Owner approved retaining existing Batch automation for Windows, not gameplay.",
+      "role": "unknown",
+      "status": "current"
+    },
+    {
+      "action": "keep",
+      "approved_at_source": "8358867bcbc51e72f168d1bf198bc07d3a43116e",
+      "approved_evidence": "8b07ceab99a5f9fdb0effd29c85ab8eb1baac3f9cee95f7bc593c146783a0694",
+      "component": ".",
+      "language": "Shell",
+      "reason": "Owner approved retaining existing Shell automation for Linux and public runners, not gameplay.",
+      "role": "unknown",
+      "status": "current"
+    }
+  ],
   "catalog": {
     "compared_profiles": [
       "Java",
@@ -1422,9 +1463,9 @@
   ],
   "refresh": {
     "changed_paths": [],
-    "previous_commit": null,
+    "previous_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e",
     "recommendations_for_review": [],
-    "state": "initial"
+    "state": "same-commit"
   },
   "schema_version": 3,
   "source_commit": "8358867bcbc51e72f168d1bf198bc07d3a43116e",

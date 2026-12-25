@@ -34,10 +34,14 @@ Profiles screened out by component role · C#, C++, Cython, Go, JavaScript, PHP,
 
 ## Refresh and owner decisions
 
-Comparison · initial
+Comparison · same-commit
 Changed tracked paths · 0
 Recommendations to revisit · 0
 
+- . · Java · keep · current · Owner approved existing Java Minecraft/Fabric gameplay and mechanical simulation implementation; no language migration.
+- . · Kotlin · defer · current · Owner approved deferring Kotlin; no unmet requirement warrants another JVM language.
+- . · Batch · keep · current · Owner approved retaining existing Batch automation for Windows, not gameplay.
+- . · Shell · keep · current · Owner approved retaining existing Shell automation for Linux and public runners, not gameplay.
 
 ## Technology discovery
 

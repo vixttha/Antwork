@@ -5,7 +5,7 @@
   "target_sha": "8358867bcbc51e72f168d1bf198bc07d3a43116e",
   "package_source_sha": "60546fa78456211b94df660683b11e0e529e7b24",
   "status": "idle",
-  "next_action": "Use revision-bound static recommendations for the existing foundation. Refresh when the candidate changes; obtain explicit owner decisions only for technology changes. Runtime CI evidence is separate. No new dependency or migration approved.",
+  "next_action": "Owner locked Java for gameplay, Shell and Batch for automation, Kotlin deferred on 2026-12-25. Retain existing Gradle build, JSON and YAML configuration; supporting verification scripts are not gameplay languages. No other language adoption or migration approved. Refresh when candidate changes; retain the owner decisions and review only on material evidence changes.",
   "evidence_refs": [
     "https://github.com/vixttha/Antwork/pull/1",
     "https://github.com/vixttha/Antwork/actions/runs/51774766213",
