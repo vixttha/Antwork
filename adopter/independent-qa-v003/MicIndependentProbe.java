@@ -70,7 +70,7 @@ public final class MicIndependentProbe {
         }
         if(pending==null)throw new AssertionError("fixture never staged intent");
         var future=snapshot(t+5,1,1,false,LifeStage.ADULT,Caste.WORKER,List.of());
-        boolean accepted=brain.accept(future,pending,Result.SUCCESS).isPresent();
+        boolean accepted=brain.accept(future,pending,BehaviorMachine.Result.SUCCESS).isPresent();
         boolean nextRejected=false;
         var due=snapshot(t,1,1,false,LifeStage.ADULT,Caste.WORKER,List.of());
         try{brain.tick(due,List.of(candidate(due,Goal.MAINTAIN,null,5000)));}catch(IllegalArgumentException|IllegalStateException ex){nextRejected=true;}
