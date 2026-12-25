@@ -69,27 +69,47 @@
           "path": "history/events/evt_8762f2e7d64b463d8facc7ce218aaa98.json",
           "recorded_at": "2026-12-25T18:28:28.058146+00:00",
           "source": "github:rest"
+        },
+        {
+          "after": {
+            "name": "A.R.C.H",
+            "presence": "present",
+            "tip": "d5c9f739789c9f1107a9018e3ae6a947017a5eae"
+          },
+          "before": {
+            "name": "A.R.C.H",
+            "presence": "present",
+            "tip": "140c767b509ae1da4a9f7419b358157fb49811eb"
+          },
+          "chronology": "occurrence_unavailable",
+          "id": "evt_39b4026dc9f942a48d2e925bd97dee9b",
+          "kind": "tip_changed",
+          "observation_path": "observations/runs/obs_96c9fab696dd4952b82cdd47facaa307.json",
+          "occurred_at": null,
+          "path": "history/events/evt_39b4026dc9f942a48d2e925bd97dee9b.json",
+          "recorded_at": "2026-12-25T19:03:03.852294+00:00",
+          "source": "github:rest"
         }
       ],
       "id": "br_ee4c590b493e487f9ad750b6fdc851de",
       "identity_state": "observed",
       "integration": "Unknown",
-      "last_observation": "obs_32357b6e5f554d6f95e4e992c87d832b",
-      "last_observed_tip_change_at": "2026-12-25T18:28:28.058146+00:00",
-      "last_seen": "2026-12-25T18:28:28.058146+00:00",
+      "last_observation": "obs_96c9fab696dd4952b82cdd47facaa307",
+      "last_observed_tip_change_at": "2026-12-25T19:03:03.852294+00:00",
+      "last_seen": "2026-12-25T19:03:03.852294+00:00",
       "name": "A.R.C.H",
       "observation_coverage": "complete",
       "observation_limitations": [],
-      "observation_path": "observations/runs/obs_32357b6e5f554d6f95e4e992c87d832b.json",
-      "observation_recorded_at": "2026-12-25T18:28:28.058146+00:00",
+      "observation_path": "observations/runs/obs_96c9fab696dd4952b82cdd47facaa307.json",
+      "observation_recorded_at": "2026-12-25T19:03:03.852294+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 19513,
-        "committed_at": "2026-12-25T13:03:15Z",
-        "observation_id": "obs_32357b6e5f554d6f95e4e992c87d832b",
+        "age_seconds": 2040,
+        "committed_at": "2026-12-25T18:29:03Z",
+        "observation_id": "obs_96c9fab696dd4952b82cdd47facaa307",
         "source": "github:rest",
         "status": "commit_timestamp_claim",
-        "tip": "140c767b509ae1da4a9f7419b358157fb49811eb"
+        "tip": "d5c9f739789c9f1107a9018e3ae6a947017a5eae"
       },
       "possible_predecessors": [],
       "presence": "present",
@@ -102,12 +122,12 @@
       "restrictions": "Unknown",
       "schema_version": 1,
       "source_reference": {
-        "commit": "140c767b509ae1da4a9f7419b358157fb49811eb",
+        "commit": "d5c9f739789c9f1107a9018e3ae6a947017a5eae",
         "reachability": "unverified",
         "repository": "vixttha/Antwork"
       },
       "system_branch": true,
-      "tip": "140c767b509ae1da4a9f7419b358157fb49811eb"
+      "tip": "d5c9f739789c9f1107a9018e3ae6a947017a5eae"
     },
     {
       "activity": "Unknown",
@@ -143,19 +163,19 @@
       "id": "br_4a37bf50c265491ca7bdfe16b2f256d4",
       "identity_state": "observed",
       "integration": "Unknown",
-      "last_observation": "obs_32357b6e5f554d6f95e4e992c87d832b",
+      "last_observation": "obs_96c9fab696dd4952b82cdd47facaa307",
       "last_observed_tip_change_at": "2026-12-25T11:54:47.059352+00:00",
-      "last_seen": "2026-12-25T18:28:28.058146+00:00",
+      "last_seen": "2026-12-25T19:03:03.852294+00:00",
       "name": "A.R.C.H-canonical",
       "observation_coverage": "complete",
       "observation_limitations": [],
-      "observation_path": "observations/runs/obs_32357b6e5f554d6f95e4e992c87d832b.json",
-      "observation_recorded_at": "2026-12-25T18:28:28.058146+00:00",
+      "observation_path": "observations/runs/obs_96c9fab696dd4952b82cdd47facaa307.json",
+      "observation_recorded_at": "2026-12-25T19:03:03.852294+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 31812,
+        "age_seconds": 33887,
         "committed_at": "2026-12-25T09:38:16Z",
-        "observation_id": "obs_32357b6e5f554d6f95e4e992c87d832b",
+        "observation_id": "obs_96c9fab696dd4952b82cdd47facaa307",
         "source": "github:rest",
         "status": "commit_timestamp_claim",
         "tip": "ae859cf9ef76963b22ae53563afb0939b072c008"
@@ -247,27 +267,47 @@
           "path": "history/events/evt_f706f7109d2e49acb56b33b1d7e1b4c7.json",
           "recorded_at": "2026-12-25T18:28:28.058146+00:00",
           "source": "github:rest"
+        },
+        {
+          "after": {
+            "name": "arch-observation/2026-12-25",
+            "presence": "present",
+            "tip": "3e99b04ecd89556c8b7effcd29e994382f969a76"
+          },
+          "before": {
+            "name": "arch-observation/2026-12-25",
+            "presence": "present",
+            "tip": "bd87dc37d2b61c8fedd4df82440ae9f8b383bbce"
+          },
+          "chronology": "occurrence_unavailable",
+          "id": "evt_385aed3bf8ac48f8b3232164170ef191",
+          "kind": "tip_changed",
+          "observation_path": "observations/runs/obs_96c9fab696dd4952b82cdd47facaa307.json",
+          "occurred_at": null,
+          "path": "history/events/evt_385aed3bf8ac48f8b3232164170ef191.json",
+          "recorded_at": "2026-12-25T19:03:03.852294+00:00",
+          "source": "github:rest"
         }
       ],
       "id": "br_f9abbfd1a0cd4d0c8c06f7c38604a0db",
       "identity_state": "observed",
       "integration": "Unknown",
-      "last_observation": "obs_32357b6e5f554d6f95e4e992c87d832b",
-      "last_observed_tip_change_at": "2026-12-25T18:28:28.058146+00:00",
-      "last_seen": "2026-12-25T18:28:28.058146+00:00",
+      "last_observation": "obs_96c9fab696dd4952b82cdd47facaa307",
+      "last_observed_tip_change_at": "2026-12-25T19:03:03.852294+00:00",
+      "last_seen": "2026-12-25T19:03:03.852294+00:00",
       "name": "arch-observation/2026-12-25",
       "observation_coverage": "complete",
       "observation_limitations": [],
-      "observation_path": "observations/runs/obs_32357b6e5f554d6f95e4e992c87d832b.json",
-      "observation_recorded_at": "2026-12-25T18:28:28.058146+00:00",
+      "observation_path": "observations/runs/obs_96c9fab696dd4952b82cdd47facaa307.json",
+      "observation_recorded_at": "2026-12-25T19:03:03.852294+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 14,
-        "committed_at": "2026-12-25T18:28:14Z",
-        "observation_id": "obs_32357b6e5f554d6f95e4e992c87d832b",
+        "age_seconds": 12,
+        "committed_at": "2026-12-25T19:02:51Z",
+        "observation_id": "obs_96c9fab696dd4952b82cdd47facaa307",
         "source": "github:rest",
         "status": "commit_timestamp_claim",
-        "tip": "bd87dc37d2b61c8fedd4df82440ae9f8b383bbce"
+        "tip": "3e99b04ecd89556c8b7effcd29e994382f969a76"
       },
       "possible_predecessors": [],
       "presence": "present",
@@ -280,12 +320,12 @@
       "restrictions": "Unknown",
       "schema_version": 1,
       "source_reference": {
-        "commit": "bd87dc37d2b61c8fedd4df82440ae9f8b383bbce",
+        "commit": "3e99b04ecd89556c8b7effcd29e994382f969a76",
         "reachability": "unverified",
         "repository": "vixttha/Antwork"
       },
       "system_branch": false,
-      "tip": "bd87dc37d2b61c8fedd4df82440ae9f8b383bbce"
+      "tip": "3e99b04ecd89556c8b7effcd29e994382f969a76"
     },
     {
       "activity": "Unknown",
@@ -321,19 +361,19 @@
       "id": "br_6ddc0c26690f48418251c455541b7cd9",
       "identity_state": "observed",
       "integration": "Unknown",
-      "last_observation": "obs_32357b6e5f554d6f95e4e992c87d832b",
+      "last_observation": "obs_96c9fab696dd4952b82cdd47facaa307",
       "last_observed_tip_change_at": "2026-12-25T11:54:47.059352+00:00",
-      "last_seen": "2026-12-25T18:28:28.058146+00:00",
+      "last_seen": "2026-12-25T19:03:03.852294+00:00",
       "name": "arch-preserved/distribution-9e66bba",
       "observation_coverage": "complete",
       "observation_limitations": [],
-      "observation_path": "observations/runs/obs_32357b6e5f554d6f95e4e992c87d832b.json",
-      "observation_recorded_at": "2026-12-25T18:28:28.058146+00:00",
+      "observation_path": "observations/runs/obs_96c9fab696dd4952b82cdd47facaa307.json",
+      "observation_recorded_at": "2026-12-25T19:03:03.852294+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 38662,
+        "age_seconds": 40737,
         "committed_at": "2026-12-25T07:44:06Z",
-        "observation_id": "obs_32357b6e5f554d6f95e4e992c87d832b",
+        "observation_id": "obs_96c9fab696dd4952b82cdd47facaa307",
         "source": "github:rest",
         "status": "commit_timestamp_claim",
         "tip": "9e66bba87b17c284b44f2db30aa2d86e43bf8ac9"
@@ -405,27 +445,47 @@
           "path": "history/events/evt_397de9d6a7a34c949743f19387cbfe20.json",
           "recorded_at": "2026-12-25T13:02:48.297610+00:00",
           "source": "github:rest"
+        },
+        {
+          "after": {
+            "name": "Code-Stack",
+            "presence": "present",
+            "tip": "141863fca1c141e8cedfb12dec6364411b623b7e"
+          },
+          "before": {
+            "name": "Code-Stack",
+            "presence": "present",
+            "tip": "81bd29e9a76ff0a94abe9b8e5e1b28fb01fb99bd"
+          },
+          "chronology": "occurrence_unavailable",
+          "id": "evt_ab1d403f00c34498936a4ac9fb62c317",
+          "kind": "tip_changed",
+          "observation_path": "observations/runs/obs_96c9fab696dd4952b82cdd47facaa307.json",
+          "occurred_at": null,
+          "path": "history/events/evt_ab1d403f00c34498936a4ac9fb62c317.json",
+          "recorded_at": "2026-12-25T19:03:03.852294+00:00",
+          "source": "github:rest"
         }
       ],
       "id": "br_b4b9d86e91f84f42940d0e73d007b134",
       "identity_state": "observed",
       "integration": "Unknown",
-      "last_observation": "obs_32357b6e5f554d6f95e4e992c87d832b",
-      "last_observed_tip_change_at": "2026-12-25T13:02:48.297610+00:00",
-      "last_seen": "2026-12-25T18:28:28.058146+00:00",
+      "last_observation": "obs_96c9fab696dd4952b82cdd47facaa307",
+      "last_observed_tip_change_at": "2026-12-25T19:03:03.852294+00:00",
+      "last_seen": "2026-12-25T19:03:03.852294+00:00",
       "name": "Code-Stack",
       "observation_coverage": "complete",
       "observation_limitations": [],
-      "observation_path": "observations/runs/obs_32357b6e5f554d6f95e4e992c87d832b.json",
-      "observation_recorded_at": "2026-12-25T18:28:28.058146+00:00",
+      "observation_path": "observations/runs/obs_96c9fab696dd4952b82cdd47facaa307.json",
+      "observation_recorded_at": "2026-12-25T19:03:03.852294+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 22847,
-        "committed_at": "2026-12-25T12:07:41Z",
-        "observation_id": "obs_32357b6e5f554d6f95e4e992c87d832b",
+        "age_seconds": 115,
+        "committed_at": "2026-12-25T19:01:08Z",
+        "observation_id": "obs_96c9fab696dd4952b82cdd47facaa307",
         "source": "github:rest",
         "status": "commit_timestamp_claim",
-        "tip": "81bd29e9a76ff0a94abe9b8e5e1b28fb01fb99bd"
+        "tip": "141863fca1c141e8cedfb12dec6364411b623b7e"
       },
       "possible_predecessors": [],
       "presence": "present",
@@ -438,12 +498,12 @@
       "restrictions": "Unknown",
       "schema_version": 1,
       "source_reference": {
-        "commit": "81bd29e9a76ff0a94abe9b8e5e1b28fb01fb99bd",
+        "commit": "141863fca1c141e8cedfb12dec6364411b623b7e",
         "reachability": "unverified",
         "repository": "vixttha/Antwork"
       },
       "system_branch": false,
-      "tip": "81bd29e9a76ff0a94abe9b8e5e1b28fb01fb99bd"
+      "tip": "141863fca1c141e8cedfb12dec6364411b623b7e"
     },
     {
       "activity": "Unknown",
@@ -474,27 +534,47 @@
           "path": "history/events/evt_dc67a87091d34933b7c1576633944583.json",
           "recorded_at": "2026-12-25T13:02:48.297610+00:00",
           "source": "github:rest"
+        },
+        {
+          "after": {
+            "name": "Lydite-Test-Vault",
+            "presence": "present",
+            "tip": "b5c2c13deea458c2dd2d830433bffa1ed40800e0"
+          },
+          "before": {
+            "name": "Lydite-Test-Vault",
+            "presence": "present",
+            "tip": "7cb832534376429886f4255870d523a8a1542c61"
+          },
+          "chronology": "occurrence_unavailable",
+          "id": "evt_70ddf64ce0584eed838bcdffd6172752",
+          "kind": "tip_changed",
+          "observation_path": "observations/runs/obs_96c9fab696dd4952b82cdd47facaa307.json",
+          "occurred_at": null,
+          "path": "history/events/evt_70ddf64ce0584eed838bcdffd6172752.json",
+          "recorded_at": "2026-12-25T19:03:03.852294+00:00",
+          "source": "github:rest"
         }
       ],
       "id": "br_8357d7b709504e779a45e3d95e5f56c0",
       "identity_state": "observed",
       "integration": "Unknown",
-      "last_observation": "obs_32357b6e5f554d6f95e4e992c87d832b",
-      "last_observed_tip_change_at": "2026-12-25T13:02:48.297610+00:00",
-      "last_seen": "2026-12-25T18:28:28.058146+00:00",
+      "last_observation": "obs_96c9fab696dd4952b82cdd47facaa307",
+      "last_observed_tip_change_at": "2026-12-25T19:03:03.852294+00:00",
+      "last_seen": "2026-12-25T19:03:03.852294+00:00",
       "name": "Lydite-Test-Vault",
       "observation_coverage": "complete",
       "observation_limitations": [],
-      "observation_path": "observations/runs/obs_32357b6e5f554d6f95e4e992c87d832b.json",
-      "observation_recorded_at": "2026-12-25T18:28:28.058146+00:00",
+      "observation_path": "observations/runs/obs_96c9fab696dd4952b82cdd47facaa307.json",
+      "observation_recorded_at": "2026-12-25T19:03:03.852294+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 19564,
-        "committed_at": "2026-12-25T13:02:24Z",
-        "observation_id": "obs_32357b6e5f554d6f95e4e992c87d832b",
+        "age_seconds": 75,
+        "committed_at": "2026-12-25T19:01:48Z",
+        "observation_id": "obs_96c9fab696dd4952b82cdd47facaa307",
         "source": "github:rest",
         "status": "commit_timestamp_claim",
-        "tip": "7cb832534376429886f4255870d523a8a1542c61"
+        "tip": "b5c2c13deea458c2dd2d830433bffa1ed40800e0"
       },
       "possible_predecessors": [],
       "presence": "present",
@@ -507,12 +587,12 @@
       "restrictions": "Unknown",
       "schema_version": 1,
       "source_reference": {
-        "commit": "7cb832534376429886f4255870d523a8a1542c61",
+        "commit": "b5c2c13deea458c2dd2d830433bffa1ed40800e0",
         "reachability": "unverified",
         "repository": "vixttha/Antwork"
       },
       "system_branch": false,
-      "tip": "7cb832534376429886f4255870d523a8a1542c61"
+      "tip": "b5c2c13deea458c2dd2d830433bffa1ed40800e0"
     },
     {
       "activity": "Unknown",
@@ -548,19 +628,19 @@
       "id": "br_3cf4c98cc11a4152abf7c0c6089f46c1",
       "identity_state": "observed",
       "integration": "Unknown",
-      "last_observation": "obs_32357b6e5f554d6f95e4e992c87d832b",
+      "last_observation": "obs_96c9fab696dd4952b82cdd47facaa307",
       "last_observed_tip_change_at": "2026-12-25T11:54:47.059352+00:00",
-      "last_seen": "2026-12-25T18:28:28.058146+00:00",
+      "last_seen": "2026-12-25T19:03:03.852294+00:00",
       "name": "main",
       "observation_coverage": "complete",
       "observation_limitations": [],
-      "observation_path": "observations/runs/obs_32357b6e5f554d6f95e4e992c87d832b.json",
-      "observation_recorded_at": "2026-12-25T18:28:28.058146+00:00",
+      "observation_path": "observations/runs/obs_96c9fab696dd4952b82cdd47facaa307.json",
+      "observation_recorded_at": "2026-12-25T19:03:03.852294+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 47332,
+        "age_seconds": 49407,
         "committed_at": "2026-12-25T05:19:36Z",
-        "observation_id": "obs_32357b6e5f554d6f95e4e992c87d832b",
+        "observation_id": "obs_96c9fab696dd4952b82cdd47facaa307",
         "source": "github:rest",
         "status": "commit_timestamp_claim",
         "tip": "0a92c26b647db83bc7d9739eca50c62f67354451"
@@ -617,19 +697,19 @@
       "id": "br_70deff398d9d47ecb35284dd72705aae",
       "identity_state": "observed",
       "integration": "Unknown",
-      "last_observation": "obs_32357b6e5f554d6f95e4e992c87d832b",
+      "last_observation": "obs_96c9fab696dd4952b82cdd47facaa307",
       "last_observed_tip_change_at": "2026-12-25T11:54:47.059352+00:00",
-      "last_seen": "2026-12-25T18:28:28.058146+00:00",
+      "last_seen": "2026-12-25T19:03:03.852294+00:00",
       "name": "phase-0-closure",
       "observation_coverage": "complete",
       "observation_limitations": [],
-      "observation_path": "observations/runs/obs_32357b6e5f554d6f95e4e992c87d832b.json",
-      "observation_recorded_at": "2026-12-25T18:28:28.058146+00:00",
+      "observation_path": "observations/runs/obs_96c9fab696dd4952b82cdd47facaa307.json",
+      "observation_recorded_at": "2026-12-25T19:03:03.852294+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 25058,
+        "age_seconds": 27133,
         "committed_at": "2026-12-25T11:30:50Z",
-        "observation_id": "obs_32357b6e5f554d6f95e4e992c87d832b",
+        "observation_id": "obs_96c9fab696dd4952b82cdd47facaa307",
         "source": "github:rest",
         "status": "commit_timestamp_claim",
         "tip": "a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6"
@@ -721,27 +801,47 @@
           "path": "history/events/evt_400e352d478a40bc888d2354db3ef27d.json",
           "recorded_at": "2026-12-25T18:28:28.058146+00:00",
           "source": "github:rest"
+        },
+        {
+          "after": {
+            "name": "Provenistem",
+            "presence": "present",
+            "tip": "c0618111fc0e05fa261a0309b76c55953baca278"
+          },
+          "before": {
+            "name": "Provenistem",
+            "presence": "present",
+            "tip": "a601151d2e93c7303e79ddb1ce68bbe233f0c1d8"
+          },
+          "chronology": "occurrence_unavailable",
+          "id": "evt_5a8731b4a827462e8fe3f6809b12d87e",
+          "kind": "tip_changed",
+          "observation_path": "observations/runs/obs_96c9fab696dd4952b82cdd47facaa307.json",
+          "occurred_at": null,
+          "path": "history/events/evt_5a8731b4a827462e8fe3f6809b12d87e.json",
+          "recorded_at": "2026-12-25T19:03:03.852294+00:00",
+          "source": "github:rest"
         }
       ],
       "id": "br_fa00bb64a1f84a628041095238036d26",
       "identity_state": "observed",
       "integration": "Unknown",
-      "last_observation": "obs_32357b6e5f554d6f95e4e992c87d832b",
-      "last_observed_tip_change_at": "2026-12-25T18:28:28.058146+00:00",
-      "last_seen": "2026-12-25T18:28:28.058146+00:00",
+      "last_observation": "obs_96c9fab696dd4952b82cdd47facaa307",
+      "last_observed_tip_change_at": "2026-12-25T19:03:03.852294+00:00",
+      "last_seen": "2026-12-25T19:03:03.852294+00:00",
       "name": "Provenistem",
       "observation_coverage": "complete",
       "observation_limitations": [],
-      "observation_path": "observations/runs/obs_32357b6e5f554d6f95e4e992c87d832b.json",
-      "observation_recorded_at": "2026-12-25T18:28:28.058146+00:00",
+      "observation_path": "observations/runs/obs_96c9fab696dd4952b82cdd47facaa307.json",
+      "observation_recorded_at": "2026-12-25T19:03:03.852294+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 44,
-        "committed_at": "2026-12-25T18:27:44Z",
-        "observation_id": "obs_32357b6e5f554d6f95e4e992c87d832b",
+        "age_seconds": 91,
+        "committed_at": "2026-12-25T19:01:32Z",
+        "observation_id": "obs_96c9fab696dd4952b82cdd47facaa307",
         "source": "github:rest",
         "status": "commit_timestamp_claim",
-        "tip": "a601151d2e93c7303e79ddb1ce68bbe233f0c1d8"
+        "tip": "c0618111fc0e05fa261a0309b76c55953baca278"
       },
       "possible_predecessors": [],
       "presence": "present",
@@ -754,12 +854,150 @@
       "restrictions": "Unknown",
       "schema_version": 1,
       "source_reference": {
-        "commit": "a601151d2e93c7303e79ddb1ce68bbe233f0c1d8",
+        "commit": "c0618111fc0e05fa261a0309b76c55953baca278",
         "reachability": "unverified",
         "repository": "vixttha/Antwork"
       },
       "system_branch": false,
-      "tip": "a601151d2e93c7303e79ddb1ce68bbe233f0c1d8"
+      "tip": "c0618111fc0e05fa261a0309b76c55953baca278"
+    },
+    {
+      "activity": "Unknown",
+      "attention": [],
+      "bound_default_name": false,
+      "classification_provenance": "recorded_not_authenticated",
+      "completion": "Unknown",
+      "context_status": "not_recorded",
+      "current_presence": "present",
+      "default_branch": false,
+      "disposition": "Unknown",
+      "first_seen": "2026-12-25T19:03:03.852294+00:00",
+      "freshness": "fresh",
+      "historical_role": "Unknown",
+      "history": [
+        {
+          "after": {
+            "name": "readme-hq",
+            "presence": "present",
+            "tip": "559b13b2888a2274b3fbcebadca7b5c5bc22033b"
+          },
+          "before": null,
+          "chronology": "occurrence_unavailable",
+          "id": "evt_c3e401f96a204a5c8aef51030665d285",
+          "kind": "discovered",
+          "observation_path": "observations/runs/obs_96c9fab696dd4952b82cdd47facaa307.json",
+          "occurred_at": null,
+          "path": "history/events/evt_c3e401f96a204a5c8aef51030665d285.json",
+          "recorded_at": "2026-12-25T19:03:03.852294+00:00",
+          "source": "github:rest"
+        }
+      ],
+      "id": "br_bed853b66a5a4cf49d1949658ecaefa0",
+      "identity_state": "observed",
+      "integration": "Unknown",
+      "last_observation": "obs_96c9fab696dd4952b82cdd47facaa307",
+      "last_observed_tip_change_at": "2026-12-25T19:03:03.852294+00:00",
+      "last_seen": "2026-12-25T19:03:03.852294+00:00",
+      "name": "readme-hq",
+      "observation_coverage": "complete",
+      "observation_limitations": [],
+      "observation_path": "observations/runs/obs_96c9fab696dd4952b82cdd47facaa307.json",
+      "observation_recorded_at": "2026-12-25T19:03:03.852294+00:00",
+      "observation_source": "github:rest",
+      "observed_activity": {
+        "age_seconds": 138,
+        "committed_at": "2026-12-25T19:00:45Z",
+        "observation_id": "obs_96c9fab696dd4952b82cdd47facaa307",
+        "source": "github:rest",
+        "status": "commit_timestamp_claim",
+        "tip": "559b13b2888a2274b3fbcebadca7b5c5bc22033b"
+      },
+      "possible_predecessors": [],
+      "presence": "present",
+      "previous_names": [],
+      "purpose": "Unknown",
+      "record_path": "branches/records/br_bed853b66a5a4cf49d1949658ecaefa0.json",
+      "relationship_status": "not_evaluated",
+      "reports": [],
+      "repository_id": "repo_9f6597c2cc964b1fb0a1d43b3e849a4b",
+      "restrictions": "Unknown",
+      "schema_version": 1,
+      "source_reference": {
+        "commit": "559b13b2888a2274b3fbcebadca7b5c5bc22033b",
+        "reachability": "unverified",
+        "repository": "vixttha/Antwork"
+      },
+      "system_branch": false,
+      "tip": "559b13b2888a2274b3fbcebadca7b5c5bc22033b"
+    },
+    {
+      "activity": "Unknown",
+      "attention": [],
+      "bound_default_name": false,
+      "classification_provenance": "recorded_not_authenticated",
+      "completion": "Unknown",
+      "context_status": "not_recorded",
+      "current_presence": "present",
+      "default_branch": false,
+      "disposition": "Unknown",
+      "first_seen": "2026-12-25T19:03:03.852294+00:00",
+      "freshness": "fresh",
+      "historical_role": "Unknown",
+      "history": [
+        {
+          "after": {
+            "name": "readme-hq-install/2026-12-25",
+            "presence": "present",
+            "tip": "38b8c9ea13e4414cc73044e5594bf44781305267"
+          },
+          "before": null,
+          "chronology": "occurrence_unavailable",
+          "id": "evt_29a58f426ddc4ceea5911ef38004df39",
+          "kind": "discovered",
+          "observation_path": "observations/runs/obs_96c9fab696dd4952b82cdd47facaa307.json",
+          "occurred_at": null,
+          "path": "history/events/evt_29a58f426ddc4ceea5911ef38004df39.json",
+          "recorded_at": "2026-12-25T19:03:03.852294+00:00",
+          "source": "github:rest"
+        }
+      ],
+      "id": "br_742dd29af7d7401299ecd5a07d4ae886",
+      "identity_state": "observed",
+      "integration": "Unknown",
+      "last_observation": "obs_96c9fab696dd4952b82cdd47facaa307",
+      "last_observed_tip_change_at": "2026-12-25T19:03:03.852294+00:00",
+      "last_seen": "2026-12-25T19:03:03.852294+00:00",
+      "name": "readme-hq-install/2026-12-25",
+      "observation_coverage": "complete",
+      "observation_limitations": [],
+      "observation_path": "observations/runs/obs_96c9fab696dd4952b82cdd47facaa307.json",
+      "observation_recorded_at": "2026-12-25T19:03:03.852294+00:00",
+      "observation_source": "github:rest",
+      "observed_activity": {
+        "age_seconds": 1295,
+        "committed_at": "2026-12-25T18:41:28Z",
+        "observation_id": "obs_96c9fab696dd4952b82cdd47facaa307",
+        "source": "github:rest",
+        "status": "commit_timestamp_claim",
+        "tip": "38b8c9ea13e4414cc73044e5594bf44781305267"
+      },
+      "possible_predecessors": [],
+      "presence": "present",
+      "previous_names": [],
+      "purpose": "Unknown",
+      "record_path": "branches/records/br_742dd29af7d7401299ecd5a07d4ae886.json",
+      "relationship_status": "not_evaluated",
+      "reports": [],
+      "repository_id": "repo_9f6597c2cc964b1fb0a1d43b3e849a4b",
+      "restrictions": "Unknown",
+      "schema_version": 1,
+      "source_reference": {
+        "commit": "38b8c9ea13e4414cc73044e5594bf44781305267",
+        "reachability": "unverified",
+        "repository": "vixttha/Antwork"
+      },
+      "system_branch": false,
+      "tip": "38b8c9ea13e4414cc73044e5594bf44781305267"
     },
     {
       "activity": "Unknown",
@@ -790,27 +1028,47 @@
           "path": "history/events/evt_230c1d8c19d14e5988dbeb609e008885.json",
           "recorded_at": "2026-12-25T11:54:47.059352+00:00",
           "source": "github:rest"
+        },
+        {
+          "after": {
+            "name": "v0.0.1-foundation",
+            "presence": "present",
+            "tip": "0185b0a5ffdc81a410880f8aa3fdaeb8a584c62d"
+          },
+          "before": {
+            "name": "v0.0.1-foundation",
+            "presence": "present",
+            "tip": "d674f3129bea53fdb9970636bebb1adda434e13f"
+          },
+          "chronology": "occurrence_unavailable",
+          "id": "evt_9ac50192c2f84fc199475e6533f0ff73",
+          "kind": "tip_changed",
+          "observation_path": "observations/runs/obs_96c9fab696dd4952b82cdd47facaa307.json",
+          "occurred_at": null,
+          "path": "history/events/evt_9ac50192c2f84fc199475e6533f0ff73.json",
+          "recorded_at": "2026-12-25T19:03:03.852294+00:00",
+          "source": "github:rest"
         }
       ],
       "id": "br_b03b3d17b46c4db6bf083f649fc9c54a",
       "identity_state": "observed",
       "integration": "Unknown",
-      "last_observation": "obs_32357b6e5f554d6f95e4e992c87d832b",
-      "last_observed_tip_change_at": "2026-12-25T11:54:47.059352+00:00",
-      "last_seen": "2026-12-25T18:28:28.058146+00:00",
+      "last_observation": "obs_96c9fab696dd4952b82cdd47facaa307",
+      "last_observed_tip_change_at": "2026-12-25T19:03:03.852294+00:00",
+      "last_seen": "2026-12-25T19:03:03.852294+00:00",
       "name": "v0.0.1-foundation",
       "observation_coverage": "complete",
       "observation_limitations": [],
-      "observation_path": "observations/runs/obs_32357b6e5f554d6f95e4e992c87d832b.json",
-      "observation_recorded_at": "2026-12-25T18:28:28.058146+00:00",
+      "observation_path": "observations/runs/obs_96c9fab696dd4952b82cdd47facaa307.json",
+      "observation_recorded_at": "2026-12-25T19:03:03.852294+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 30557,
-        "committed_at": "2026-12-25T09:59:11Z",
-        "observation_id": "obs_32357b6e5f554d6f95e4e992c87d832b",
+        "age_seconds": 1409,
+        "committed_at": "2026-12-25T18:39:34Z",
+        "observation_id": "obs_96c9fab696dd4952b82cdd47facaa307",
         "source": "github:rest",
         "status": "commit_timestamp_claim",
-        "tip": "d674f3129bea53fdb9970636bebb1adda434e13f"
+        "tip": "0185b0a5ffdc81a410880f8aa3fdaeb8a584c62d"
       },
       "possible_predecessors": [],
       "presence": "present",
@@ -823,12 +1081,12 @@
       "restrictions": "Unknown",
       "schema_version": 1,
       "source_reference": {
-        "commit": "d674f3129bea53fdb9970636bebb1adda434e13f",
+        "commit": "0185b0a5ffdc81a410880f8aa3fdaeb8a584c62d",
         "reachability": "unverified",
         "repository": "vixttha/Antwork"
       },
       "system_branch": false,
-      "tip": "d674f3129bea53fdb9970636bebb1adda434e13f"
+      "tip": "0185b0a5ffdc81a410880f8aa3fdaeb8a584c62d"
     },
     {
       "activity": "Unknown",
@@ -884,19 +1142,19 @@
       "id": "br_1ac1735c8bcc4edeb7ff6c685d330b92",
       "identity_state": "observed",
       "integration": "Unknown",
-      "last_observation": "obs_32357b6e5f554d6f95e4e992c87d832b",
+      "last_observation": "obs_96c9fab696dd4952b82cdd47facaa307",
       "last_observed_tip_change_at": "2026-12-25T18:28:28.058146+00:00",
-      "last_seen": "2026-12-25T18:28:28.058146+00:00",
+      "last_seen": "2026-12-25T19:03:03.852294+00:00",
       "name": "v0.0.2-foundation-hardening",
       "observation_coverage": "complete",
       "observation_limitations": [],
-      "observation_path": "observations/runs/obs_32357b6e5f554d6f95e4e992c87d832b.json",
-      "observation_recorded_at": "2026-12-25T18:28:28.058146+00:00",
+      "observation_path": "observations/runs/obs_96c9fab696dd4952b82cdd47facaa307.json",
+      "observation_recorded_at": "2026-12-25T19:03:03.852294+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 256,
+        "age_seconds": 2331,
         "committed_at": "2026-12-25T18:24:12Z",
-        "observation_id": "obs_32357b6e5f554d6f95e4e992c87d832b",
+        "observation_id": "obs_96c9fab696dd4952b82cdd47facaa307",
         "source": "github:rest",
         "status": "commit_timestamp_claim",
         "tip": "7ceb54835933b8d922f43f7dd4f9cba1229992aa"
@@ -988,27 +1246,47 @@
           "path": "history/events/evt_5e192c586170485cb4b8358c39c06259.json",
           "recorded_at": "2026-12-25T18:28:28.058146+00:00",
           "source": "github:rest"
+        },
+        {
+          "after": {
+            "name": "Veraphify",
+            "presence": "present",
+            "tip": "9a70fd2191e445faa5181dc4ef4b0c09870d3f8a"
+          },
+          "before": {
+            "name": "Veraphify",
+            "presence": "present",
+            "tip": "b8fe71e2c2a3cc230274331dd1622c18b7849e9a"
+          },
+          "chronology": "occurrence_unavailable",
+          "id": "evt_7fd060ce718943558650931d22b2465f",
+          "kind": "tip_changed",
+          "observation_path": "observations/runs/obs_96c9fab696dd4952b82cdd47facaa307.json",
+          "occurred_at": null,
+          "path": "history/events/evt_7fd060ce718943558650931d22b2465f.json",
+          "recorded_at": "2026-12-25T19:03:03.852294+00:00",
+          "source": "github:rest"
         }
       ],
       "id": "br_c190aa61204c44419dad87d8de184458",
       "identity_state": "observed",
       "integration": "Unknown",
-      "last_observation": "obs_32357b6e5f554d6f95e4e992c87d832b",
-      "last_observed_tip_change_at": "2026-12-25T18:28:28.058146+00:00",
-      "last_seen": "2026-12-25T18:28:28.058146+00:00",
+      "last_observation": "obs_96c9fab696dd4952b82cdd47facaa307",
+      "last_observed_tip_change_at": "2026-12-25T19:03:03.852294+00:00",
+      "last_seen": "2026-12-25T19:03:03.852294+00:00",
       "name": "Veraphify",
       "observation_coverage": "complete",
       "observation_limitations": [],
-      "observation_path": "observations/runs/obs_32357b6e5f554d6f95e4e992c87d832b.json",
-      "observation_recorded_at": "2026-12-25T18:28:28.058146+00:00",
+      "observation_path": "observations/runs/obs_96c9fab696dd4952b82cdd47facaa307.json",
+      "observation_recorded_at": "2026-12-25T19:03:03.852294+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 94,
-        "committed_at": "2026-12-25T18:26:54Z",
-        "observation_id": "obs_32357b6e5f554d6f95e4e992c87d832b",
+        "age_seconds": 60,
+        "committed_at": "2026-12-25T19:02:03Z",
+        "observation_id": "obs_96c9fab696dd4952b82cdd47facaa307",
         "source": "github:rest",
         "status": "commit_timestamp_claim",
-        "tip": "b8fe71e2c2a3cc230274331dd1622c18b7849e9a"
+        "tip": "9a70fd2191e445faa5181dc4ef4b0c09870d3f8a"
       },
       "possible_predecessors": [],
       "presence": "present",
@@ -1021,74 +1299,74 @@
       "restrictions": "Unknown",
       "schema_version": 1,
       "source_reference": {
-        "commit": "b8fe71e2c2a3cc230274331dd1622c18b7849e9a",
+        "commit": "9a70fd2191e445faa5181dc4ef4b0c09870d3f8a",
         "reachability": "unverified",
         "repository": "vixttha/Antwork"
       },
       "system_branch": false,
-      "tip": "b8fe71e2c2a3cc230274331dd1622c18b7849e9a"
+      "tip": "9a70fd2191e445faa5181dc4ef4b0c09870d3f8a"
     }
   ],
-  "canonical_digest": "cd7fa1c20c681e1c709ca8384d431b8194ef8063aed4529ab81ce2cde63070a7",
+  "canonical_digest": "b1fc294064e6cb9db78e0591a44f70143127c39de59711a7c6c2e38cabbf0e4f",
   "counts": {
     "absent": 0,
-    "present": 12,
-    "total": 12,
+    "present": 14,
+    "total": 14,
     "unresolved": 0
   },
   "coverage": "complete",
   "freshness": "fresh",
-  "generated_at": "2026-12-25T18:28:28.058146+00:00",
+  "generated_at": "2026-12-25T19:03:03.852294+00:00",
   "installed_source_revision": "9e66bba87b17c284b44f2db30aa2d86e43bf8ac9",
   "investigation": {
-    "history_count": 22,
-    "latest_event_path": "history/events/evt_f706f7109d2e49acb56b33b1d7e1b4c7.json",
+    "history_count": 31,
+    "latest_event_path": "history/events/evt_c3e401f96a204a5c8aef51030665d285.json",
     "latest_receipt_path": null,
     "latest_request_path": null,
     "pending": [],
     "receipt_count": 0,
     "request_count": 0
   },
-  "last_observed_at": "2026-12-25T18:28:28.058146+00:00",
-  "last_successful_observation_at": "2026-12-25T18:28:28.058146+00:00",
-  "last_successful_observation_id": "obs_32357b6e5f554d6f95e4e992c87d832b",
+  "last_observed_at": "2026-12-25T19:03:03.852294+00:00",
+  "last_successful_observation_at": "2026-12-25T19:03:03.852294+00:00",
+  "last_successful_observation_id": "obs_96c9fab696dd4952b82cdd47facaa307",
   "limitations": [],
   "observation_configuration": {
     "host_schedule_activation": "unverified",
     "interval_seconds": null,
     "mode": "manual"
   },
-  "observation_id": "obs_32357b6e5f554d6f95e4e992c87d832b",
-  "observation_path": "observations/runs/obs_32357b6e5f554d6f95e4e992c87d832b.json",
+  "observation_id": "obs_96c9fab696dd4952b82cdd47facaa307",
+  "observation_path": "observations/runs/obs_96c9fab696dd4952b82cdd47facaa307.json",
   "observation_provenance": {
     "activity": {
       "A.R.C.H": {
-        "committed_at": "2026-12-25T13:03:15Z",
-        "tip": "140c767b509ae1da4a9f7419b358157fb49811eb"
+        "committed_at": "2026-12-25T18:29:03Z",
+        "tip": "d5c9f739789c9f1107a9018e3ae6a947017a5eae"
       },
       "A.R.C.H-canonical": {
         "committed_at": "2026-12-25T09:38:16Z",
         "tip": "ae859cf9ef76963b22ae53563afb0939b072c008"
       },
       "Code-Stack": {
-        "committed_at": "2026-12-25T12:07:41Z",
-        "tip": "81bd29e9a76ff0a94abe9b8e5e1b28fb01fb99bd"
+        "committed_at": "2026-12-25T19:01:08Z",
+        "tip": "141863fca1c141e8cedfb12dec6364411b623b7e"
       },
       "Lydite-Test-Vault": {
-        "committed_at": "2026-12-25T13:02:24Z",
-        "tip": "7cb832534376429886f4255870d523a8a1542c61"
+        "committed_at": "2026-12-25T19:01:48Z",
+        "tip": "b5c2c13deea458c2dd2d830433bffa1ed40800e0"
       },
       "Provenistem": {
-        "committed_at": "2026-12-25T18:27:44Z",
-        "tip": "a601151d2e93c7303e79ddb1ce68bbe233f0c1d8"
+        "committed_at": "2026-12-25T19:01:32Z",
+        "tip": "c0618111fc0e05fa261a0309b76c55953baca278"
       },
       "Veraphify": {
-        "committed_at": "2026-12-25T18:26:54Z",
-        "tip": "b8fe71e2c2a3cc230274331dd1622c18b7849e9a"
+        "committed_at": "2026-12-25T19:02:03Z",
+        "tip": "9a70fd2191e445faa5181dc4ef4b0c09870d3f8a"
       },
       "arch-observation/2026-12-25": {
-        "committed_at": "2026-12-25T18:28:14Z",
-        "tip": "bd87dc37d2b61c8fedd4df82440ae9f8b383bbce"
+        "committed_at": "2026-12-25T19:02:51Z",
+        "tip": "3e99b04ecd89556c8b7effcd29e994382f969a76"
       },
       "arch-preserved/distribution-9e66bba": {
         "committed_at": "2026-12-25T07:44:06Z",
@@ -1102,25 +1380,33 @@
         "committed_at": "2026-12-25T11:30:50Z",
         "tip": "a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6"
       },
+      "readme-hq": {
+        "committed_at": "2026-12-25T19:00:45Z",
+        "tip": "559b13b2888a2274b3fbcebadca7b5c5bc22033b"
+      },
+      "readme-hq-install/2026-12-25": {
+        "committed_at": "2026-12-25T18:41:28Z",
+        "tip": "38b8c9ea13e4414cc73044e5594bf44781305267"
+      },
       "v0.0.1-foundation": {
-        "committed_at": "2026-12-25T09:59:11Z",
-        "tip": "d674f3129bea53fdb9970636bebb1adda434e13f"
+        "committed_at": "2026-12-25T18:39:34Z",
+        "tip": "0185b0a5ffdc81a410880f8aa3fdaeb8a584c62d"
       },
       "v0.0.2-foundation-hardening": {
         "committed_at": "2026-12-25T18:24:12Z",
         "tip": "7ceb54835933b8d922f43f7dd4f9cba1229992aa"
       }
     },
-    "completed_at": "2026-12-25T18:28:28.036231+00:00",
+    "completed_at": "2026-12-25T19:03:03.826200+00:00",
     "metadata": {
       "activity": "complete",
       "integration": "not_requested",
       "release": "not_requested"
     },
     "permission_scope": "authorized_visible",
-    "reference": "GitHub REST visible repository branches; authority: Owner-requested MR-006 Antwork manual observation after correction and native catalog refresh, 2026-12-25; verified owner-triggered GitHub Actions run 51829258154/1; actor: vixttha; request digest: c3f78f1fa368295f1ee5f5c11a69051fb737a178068c0df90067f897b589e815",
+    "reference": "GitHub REST visible repository branches; authority: Owner-requested AntWork final post-merge observation after native tool planning reconciliation, 2026-12-25; verified owner-triggered GitHub Actions run 51833432400/1; actor: vixttha; request digest: 771ea1f0bb4bfcb4c77471daa38cf51ea1d329107ff86b9e64b011bfcca0f6d7",
     "scope": "visible_repository_heads",
-    "started_at": "2026-12-25T18:28:23.083324+00:00"
+    "started_at": "2026-12-25T19:02:58.873515+00:00"
   },
   "observation_source": "github:rest",
   "operational_status": {
@@ -1131,7 +1417,7 @@
   },
   "repository": "vixttha/Antwork",
   "repository_id": "repo_9f6597c2cc964b1fb0a1d43b3e849a4b",
-  "source_head": "140c767b509ae1da4a9f7419b358157fb49811eb",
+  "source_head": "d5c9f739789c9f1107a9018e3ae6a947017a5eae",
   "stale_after_seconds": 604800,
   "view_version": 1
 }

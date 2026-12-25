@@ -1,0 +1,19 @@
+{
+  "after": {
+    "name": "Lydite-Test-Vault",
+    "presence": "present",
+    "tip": "b5c2c13deea458c2dd2d830433bffa1ed40800e0"
+  },
+  "before": {
+    "name": "Lydite-Test-Vault",
+    "presence": "present",
+    "tip": "7cb832534376429886f4255870d523a8a1542c61"
+  },
+  "branch_id": "br_8357d7b709504e779a45e3d95e5f56c0",
+  "id": "evt_70ddf64ce0584eed838bcdffd6172752",
+  "kind": "tip_changed",
+  "observation_id": "obs_96c9fab696dd4952b82cdd47facaa307",
+  "recorded_at": "2026-12-25T19:03:03.852294+00:00",
+  "repository_id": "repo_9f6597c2cc964b1fb0a1d43b3e849a4b",
+  "schema_version": 1
+}

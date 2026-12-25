@@ -1,0 +1,97 @@
+{
+  "coverage": "complete",
+  "expected_head": "d5c9f739789c9f1107a9018e3ae6a947017a5eae",
+  "id": "obs_96c9fab696dd4952b82cdd47facaa307",
+  "limitations": [],
+  "pages": 1,
+  "provenance": {
+    "activity": {
+      "A.R.C.H": {
+        "committed_at": "2026-12-25T18:29:03Z",
+        "tip": "d5c9f739789c9f1107a9018e3ae6a947017a5eae"
+      },
+      "A.R.C.H-canonical": {
+        "committed_at": "2026-12-25T09:38:16Z",
+        "tip": "ae859cf9ef76963b22ae53563afb0939b072c008"
+      },
+      "Code-Stack": {
+        "committed_at": "2026-12-25T19:01:08Z",
+        "tip": "141863fca1c141e8cedfb12dec6364411b623b7e"
+      },
+      "Lydite-Test-Vault": {
+        "committed_at": "2026-12-25T19:01:48Z",
+        "tip": "b5c2c13deea458c2dd2d830433bffa1ed40800e0"
+      },
+      "Provenistem": {
+        "committed_at": "2026-12-25T19:01:32Z",
+        "tip": "c0618111fc0e05fa261a0309b76c55953baca278"
+      },
+      "Veraphify": {
+        "committed_at": "2026-12-25T19:02:03Z",
+        "tip": "9a70fd2191e445faa5181dc4ef4b0c09870d3f8a"
+      },
+      "arch-observation/2026-12-25": {
+        "committed_at": "2026-12-25T19:02:51Z",
+        "tip": "3e99b04ecd89556c8b7effcd29e994382f969a76"
+      },
+      "arch-preserved/distribution-9e66bba": {
+        "committed_at": "2026-12-25T07:44:06Z",
+        "tip": "9e66bba87b17c284b44f2db30aa2d86e43bf8ac9"
+      },
+      "main": {
+        "committed_at": "2026-12-25T05:19:36Z",
+        "tip": "0a92c26b647db83bc7d9739eca50c62f67354451"
+      },
+      "phase-0-closure": {
+        "committed_at": "2026-12-25T11:30:50Z",
+        "tip": "a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6"
+      },
+      "readme-hq": {
+        "committed_at": "2026-12-25T19:00:45Z",
+        "tip": "559b13b2888a2274b3fbcebadca7b5c5bc22033b"
+      },
+      "readme-hq-install/2026-12-25": {
+        "committed_at": "2026-12-25T18:41:28Z",
+        "tip": "38b8c9ea13e4414cc73044e5594bf44781305267"
+      },
+      "v0.0.1-foundation": {
+        "committed_at": "2026-12-25T18:39:34Z",
+        "tip": "0185b0a5ffdc81a410880f8aa3fdaeb8a584c62d"
+      },
+      "v0.0.2-foundation-hardening": {
+        "committed_at": "2026-12-25T18:24:12Z",
+        "tip": "7ceb54835933b8d922f43f7dd4f9cba1229992aa"
+      }
+    },
+    "completed_at": "2026-12-25T19:03:03.826200+00:00",
+    "metadata": {
+      "activity": "complete",
+      "integration": "not_requested",
+      "release": "not_requested"
+    },
+    "permission_scope": "authorized_visible",
+    "reference": "GitHub REST visible repository branches; authority: Owner-requested AntWork final post-merge observation after native tool planning reconciliation, 2026-12-25; verified owner-triggered GitHub Actions run 51833432400/1; actor: vixttha; request digest: 771ea1f0bb4bfcb4c77471daa38cf51ea1d329107ff86b9e64b011bfcca0f6d7",
+    "scope": "visible_repository_heads",
+    "started_at": "2026-12-25T19:02:58.873515+00:00"
+  },
+  "recorded_at": "2026-12-25T19:03:03.852294+00:00",
+  "refs": {
+    "A.R.C.H": "d5c9f739789c9f1107a9018e3ae6a947017a5eae",
+    "A.R.C.H-canonical": "ae859cf9ef76963b22ae53563afb0939b072c008",
+    "Code-Stack": "141863fca1c141e8cedfb12dec6364411b623b7e",
+    "Lydite-Test-Vault": "b5c2c13deea458c2dd2d830433bffa1ed40800e0",
+    "Provenistem": "c0618111fc0e05fa261a0309b76c55953baca278",
+    "Veraphify": "9a70fd2191e445faa5181dc4ef4b0c09870d3f8a",
+    "arch-observation/2026-12-25": "3e99b04ecd89556c8b7effcd29e994382f969a76",
+    "arch-preserved/distribution-9e66bba": "9e66bba87b17c284b44f2db30aa2d86e43bf8ac9",
+    "main": "0a92c26b647db83bc7d9739eca50c62f67354451",
+    "phase-0-closure": "a8b61b4e4bb1c7bf56d2d3de42ff2217e1b97cd6",
+    "readme-hq": "559b13b2888a2274b3fbcebadca7b5c5bc22033b",
+    "readme-hq-install/2026-12-25": "38b8c9ea13e4414cc73044e5594bf44781305267",
+    "v0.0.1-foundation": "0185b0a5ffdc81a410880f8aa3fdaeb8a584c62d",
+    "v0.0.2-foundation-hardening": "7ceb54835933b8d922f43f7dd4f9cba1229992aa"
+  },
+  "repository_id": "repo_9f6597c2cc964b1fb0a1d43b3e849a4b",
+  "schema_version": 1,
+  "source": "github:rest"
+}

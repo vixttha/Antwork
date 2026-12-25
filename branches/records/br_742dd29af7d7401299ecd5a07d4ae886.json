@@ -1,0 +1,22 @@
+{
+  "activity": "Unknown",
+  "completion": "Unknown",
+  "disposition": "Unknown",
+  "first_seen": "2026-12-25T19:03:03.852294+00:00",
+  "historical_role": "Unknown",
+  "id": "br_742dd29af7d7401299ecd5a07d4ae886",
+  "identity_state": "observed",
+  "integration": "Unknown",
+  "last_observation": "obs_96c9fab696dd4952b82cdd47facaa307",
+  "last_seen": "2026-12-25T19:03:03.852294+00:00",
+  "name": "readme-hq-install/2026-12-25",
+  "possible_predecessors": [],
+  "presence": "present",
+  "previous_names": [],
+  "purpose": "Unknown",
+  "repository_id": "repo_9f6597c2cc964b1fb0a1d43b3e849a4b",
+  "restrictions": "Unknown",
+  "schema_version": 1,
+  "system_branch": false,
+  "tip": "38b8c9ea13e4414cc73044e5594bf44781305267"
+}

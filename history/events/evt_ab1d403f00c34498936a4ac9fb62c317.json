@@ -1,0 +1,19 @@
+{
+  "after": {
+    "name": "Code-Stack",
+    "presence": "present",
+    "tip": "141863fca1c141e8cedfb12dec6364411b623b7e"
+  },
+  "before": {
+    "name": "Code-Stack",
+    "presence": "present",
+    "tip": "81bd29e9a76ff0a94abe9b8e5e1b28fb01fb99bd"
+  },
+  "branch_id": "br_b4b9d86e91f84f42940d0e73d007b134",
+  "id": "evt_ab1d403f00c34498936a4ac9fb62c317",
+  "kind": "tip_changed",
+  "observation_id": "obs_96c9fab696dd4952b82cdd47facaa307",
+  "recorded_at": "2026-12-25T19:03:03.852294+00:00",
+  "repository_id": "repo_9f6597c2cc964b1fb0a1d43b3e849a4b",
+  "schema_version": 1
+}

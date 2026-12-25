@@ -1,0 +1,15 @@
+{
+  "after": {
+    "name": "readme-hq-install/2026-12-25",
+    "presence": "present",
+    "tip": "38b8c9ea13e4414cc73044e5594bf44781305267"
+  },
+  "before": null,
+  "branch_id": "br_742dd29af7d7401299ecd5a07d4ae886",
+  "id": "evt_29a58f426ddc4ceea5911ef38004df39",
+  "kind": "discovered",
+  "observation_id": "obs_96c9fab696dd4952b82cdd47facaa307",
+  "recorded_at": "2026-12-25T19:03:03.852294+00:00",
+  "repository_id": "repo_9f6597c2cc964b1fb0a1d43b3e849a4b",
+  "schema_version": 1
+}
