@@ -1,0 +1,2 @@
+# Phase 0 compile probe
+This isolated project verifies compilation against Minecraft 26.4.1, Loader 0.20.1, API 0.170.1+26.4.1, Gradle 9.8.0 and Temurin JDK 25. CI selects an exact stable Loom 1.19 version from official Maven metadata and logs it with the installed JDK patch. No snapshot fallback. The result is a compile compatibility check, not server startup, GameTest, reproducibility certification, gameplay implementation or master freeze. The selected versions must be pinned after successful evidence review. No release or deployment.

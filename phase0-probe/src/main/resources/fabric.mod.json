@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "antwork_phase0_probe",
+  "version": "0.0.0-probe",
+  "name": "AntWork Phase 0 compile probe",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "org.antwork.verification.Probe"
+    ]
+  },
+  "depends": {
+    "fabricloader": "0.20.1",
+    "minecraft": "26.4.1",
+    "java": ">=25",
+    "fabric-api": "0.170.1+26.4.1"
+  }
+}
