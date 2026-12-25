@@ -1,0 +1,547 @@
+{
+  "repository": "vixttha/Antwork",
+  "source_commit": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+  "title": "Antwork v0.0.3 candidate \u2014 Mechanical Intelligence Core witnesses",
+  "source_files": [
+    ".github/workflows/v0.0.3-mic-ci.yml",
+    "README.md",
+    "build.gradle",
+    "docs/architecture/mic-v0.0.3/MIC-planning-matrix.json",
+    "docs/evidence/obligation-index.csv",
+    "docs/evidence/v0.0.3-gate-witness-index.md",
+    "src/gametest/java/org/antwork/gametest/AntworkFoundationGameTest.java",
+    "src/gametest/java/org/antwork/gametest/MicHeadlessGameTest.java",
+    "src/main/java/org/antwork/core/biology/AntBiologicalState.java",
+    "src/main/java/org/antwork/core/biology/ColonyMaturityStage.java",
+    "src/main/java/org/antwork/core/biology/DeathCause.java",
+    "src/main/java/org/antwork/core/biology/LifeStage.java",
+    "src/main/java/org/antwork/core/biology/LifecycleRules.java",
+    "src/main/java/org/antwork/core/decision/BasisPoints.java",
+    "src/main/java/org/antwork/core/decision/DecisionCandidate.java",
+    "src/main/java/org/antwork/core/decision/DecisionTrace.java",
+    "src/main/java/org/antwork/core/decision/MechanicalDecisionEngine.java",
+    "src/main/java/org/antwork/core/governance/FoundationManifest.java",
+    "src/main/java/org/antwork/core/governance/LawId.java",
+    "src/main/java/org/antwork/core/governance/ObligationTrace.java",
+    "src/main/java/org/antwork/core/identity/AntId.java",
+    "src/main/java/org/antwork/core/identity/ColonyId.java",
+    "src/main/java/org/antwork/core/identity/ExclusiveReservationTable.java",
+    "src/main/java/org/antwork/core/identity/IdempotentLedger.java",
+    "src/main/java/org/antwork/core/identity/TransactionId.java",
+    "src/main/java/org/antwork/core/mic/BehaviorMachine.java",
+    "src/main/java/org/antwork/core/mic/BoundedPlanner.java",
+    "src/main/java/org/antwork/core/mic/BrainContracts.java",
+    "src/main/java/org/antwork/core/mic/ColonyWork.java",
+    "src/main/java/org/antwork/core/mic/FixtureNavigation.java",
+    "src/main/java/org/antwork/core/mic/FixtureScheduler.java",
+    "src/main/java/org/antwork/core/mic/HeadlessMicRuntime.java",
+    "src/main/java/org/antwork/core/mic/MechanicalBrain.java",
+    "src/main/java/org/antwork/core/mic/MechanicalMemory.java",
+    "src/main/java/org/antwork/core/mic/RetryWindow.java",
+    "src/main/java/org/antwork/core/mic/RouteNetwork.java",
+    "src/main/java/org/antwork/core/mic/ScopedSignals.java",
+    "src/main/java/org/antwork/core/pheromone/CellPos.java",
+    "src/main/java/org/antwork/core/pheromone/PheromoneChannel.java",
+    "src/main/java/org/antwork/core/pheromone/SparsePheromoneField.java",
+    "src/main/java/org/antwork/core/simulation/DeterministicRng.java",
+    "src/main/java/org/antwork/core/simulation/FidelityTier.java",
+    "src/main/java/org/antwork/core/simulation/PopulationAccount.java",
+    "src/main/java/org/antwork/core/simulation/TickBudgetScheduler.java",
+    "src/main/java/org/antwork/core/species/BiogeographicRegion.java",
+    "src/main/java/org/antwork/core/species/CalibrationStatus.java",
+    "src/main/java/org/antwork/core/species/Caste.java",
+    "src/main/java/org/antwork/core/species/FoundingMode.java",
+    "src/main/java/org/antwork/core/species/LasiusNigerProfile.java",
+    "src/main/java/org/antwork/core/species/SpeciesId.java",
+    "src/main/java/org/antwork/core/species/SpeciesProfile.java",
+    "src/main/java/org/antwork/core/species/SpeciesRegistry.java",
+    "src/main/java/org/antwork/fabric/AntworkMod.java",
+    "src/main/java/org/antwork/fabric/AntworkServerRuntime.java",
+    "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java",
+    "src/test/java/org/antwork/mic/MicBoundaryRegressionSuite.java",
+    "src/test/java/org/antwork/mic/MicFixtureSuite.java",
+    "src/test/java/org/antwork/mic/MicGateWitnessSuite.java"
+  ],
+  "features": [
+    {
+      "id": "feat-000001",
+      "label": "Mechanical decision engine \u2014 bounded utility primitive",
+      "documented_in": [
+        {
+          "path": "README.md",
+          "anchor": "| Mechanical decisions | Gated utility selection, deterministic scoring and traceable outcomes |"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "src/main/java/org/antwork/core/decision/MechanicalDecisionEngine.java",
+          "anchor": "if (candidates.size() > MAX_CANDIDATES) throw new IllegalArgumentException(\"Candidate limit exceeded\");"
+        },
+        {
+          "path": "src/main/java/org/antwork/core/mic/BrainContracts.java",
+          "anchor": "public static void validateProfile(SpeciesProfile profile, String profileVersion) {"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "src/main/java/org/antwork/core/decision/MechanicalDecisionEngine.java",
+          "anchor": "if (!candidate.gate().test(context)) {"
+        },
+        {
+          "path": "src/main/java/org/antwork/core/mic/MechanicalBrain.java",
+          "anchor": "public Optional<Intent> tick(Snapshot s,List<Candidate> candidates){"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java",
+          "anchor": "private static void testMechanicalDecisionEngineGatesUtilityAndDeterministicTieBreak() {"
+        },
+        {
+          "path": "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java",
+          "anchor": "private static void testWorkloadBounds() {"
+        },
+        {
+          "path": "src/test/java/org/antwork/mic/MicGateWitnessSuite.java",
+          "anchor": "gate(19, \"Tie-break by ordinal rank then canonical reversed input\", () -> {"
+        }
+      ]
+    },
+    {
+      "id": "feat-000002",
+      "label": "Pheromone communication \u2014 sparse field and arithmetic",
+      "documented_in": [
+        {
+          "path": "README.md",
+          "anchor": "| Pheromones | Sparse fields, threshold gating, crowding feedback and decay |"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "src/main/java/org/antwork/core/pheromone/SparsePheromoneField.java",
+          "anchor": "long crowdingAdjusted = ((long) baseAmount * (crowdingSuppressionCap - localCrowdingCount)) / crowdingSuppressionCap;"
+        },
+        {
+          "path": "src/main/java/org/antwork/core/mic/ScopedSignals.java",
+          "anchor": "public int deposit(Cell c,int quality,int threshold,int crowd,long tick){"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "src/main/java/org/antwork/core/pheromone/SparsePheromoneField.java",
+          "anchor": "public int depositRecruitment("
+        },
+        {
+          "path": "src/main/java/org/antwork/core/mic/ScopedSignals.java",
+          "anchor": "public boolean advance(long tick,int budget,Set<Cell> loaded){"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java",
+          "anchor": "private static void testPheromoneExtremeArithmetic() {"
+        },
+        {
+          "path": "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java",
+          "anchor": "private static void testSparsePheromoneThresholdCrowdingDecayAndCapacityBound() {"
+        },
+        {
+          "path": "src/test/java/org/antwork/mic/MicBoundaryRegressionSuite.java",
+          "anchor": "static void mr03RetroDeposit() {"
+        }
+      ]
+    },
+    {
+      "id": "feat-000003",
+      "label": "Biological lifecycle \u2014 temperature and brood primitives",
+      "documented_in": [
+        {
+          "path": "README.md",
+          "anchor": "| Biology | Founding and lifecycle rules, nutrient conservation and permanent death |"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "src/main/java/org/antwork/core/biology/LifecycleRules.java",
+          "anchor": "long tempBonus = ((long) ambientTempTenthsC - profile.minDevelopmentTempTenthsC()) * 10L;"
+        },
+        {
+          "path": "src/main/java/org/antwork/core/mic/BrainContracts.java",
+          "anchor": "if (profile.diapauseEntryTempTenthsC() > profile.minDevelopmentTempTenthsC())"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "src/main/java/org/antwork/core/biology/LifecycleRules.java",
+          "anchor": "public static AntBiologicalState stepDevelopment("
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java",
+          "anchor": "private static void testTemperatureDependentDevelopmentAndLarvalDiapause() {"
+        },
+        {
+          "path": "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java",
+          "anchor": "private static void testLifecycleExtremeAndDuplicateIdentity() {"
+        },
+        {
+          "path": "src/test/java/org/antwork/mic/MicGateWitnessSuite.java",
+          "anchor": "gate(113, \"Ext: invalid profile unknown capability / bad range rejected pre-execution\", () -> {"
+        }
+      ]
+    },
+    {
+      "id": "feat-000004",
+      "label": "Species profiles \u2014 retained registry and caste validation",
+      "documented_in": [
+        {
+          "path": "README.md",
+          "anchor": "The first selected species is the **black garden ant (*Lasius niger*)**. Occupied mounds, visible ant entities, player interaction and the stewardship loop are planned rather than implemented in the verified foundation."
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "src/gametest/java/org/antwork/gametest/AntworkFoundationGameTest.java",
+          "anchor": "System.out.println(\"[ANTWORK_V002_GAMETEST_RUNTIME_OK]\");"
+        },
+        {
+          "path": "src/main/java/org/antwork/core/mic/BrainContracts.java",
+          "anchor": "public static final Set<String> KNOWN_BEHAVIORS = Set.of("
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "src/main/java/org/antwork/core/species/SpeciesRegistry.java",
+          "anchor": "public SpeciesRegistry register(SpeciesProfile profile) {"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java",
+          "anchor": "private static void testSpeciesRegistryAndLasiusNigerRejectsSoldierAndUnknownBehavior() {"
+        },
+        {
+          "path": "src/test/java/org/antwork/mic/MicGateWitnessSuite.java",
+          "anchor": "gate(114, \"Two synthetic profiles share the exact same selector/engine contract\", () -> {"
+        }
+      ]
+    },
+    {
+      "id": "feat-000005",
+      "label": "Colony task allocation \u2014 reservation and revision primitives",
+      "documented_in": [
+        {
+          "path": "README.md",
+          "anchor": "| Identity and population | Colony-scoped IDs, reservations, replay protection and individual/cohort conservation |"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "src/main/java/org/antwork/core/identity/IdempotentLedger.java",
+          "anchor": "if (expectedRevision != currentRevision || txId.issuedRevision() != currentRevision) {"
+        },
+        {
+          "path": "src/main/java/org/antwork/core/mic/ColonyWork.java",
+          "anchor": "public boolean valid(Claim c,long tick,long revision){"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "src/main/java/org/antwork/core/identity/ExclusiveReservationTable.java",
+          "anchor": "public boolean tryClaim(K target, AntId holder, long currentTick, long leaseTicks) {"
+        },
+        {
+          "path": "src/main/java/org/antwork/core/mic/ColonyWork.java",
+          "anchor": "public Optional<Claim> renew(Snapshot s,Demand d,Claim token){"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java",
+          "anchor": "private static void testExclusiveReservationPreventsDoubleClaimAndExpiresLeases() {"
+        },
+        {
+          "path": "src/test/java/org/antwork/mic/MicBoundaryRegressionSuite.java",
+          "anchor": "static void mr04FutureClaim() {"
+        }
+      ]
+    },
+    {
+      "id": "feat-000006",
+      "label": "Colony identity \u2014 colony-scoped population groups",
+      "documented_in": [
+        {
+          "path": "README.md",
+          "anchor": "| Identity and population | Colony-scoped IDs, reservations, replay protection and individual/cohort conservation |"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "src/main/java/org/antwork/core/simulation/PopulationAccount.java",
+          "anchor": "public record CohortKey(ColonyId colonyId, SpeciesId speciesId, Caste caste, LifeStage stage) {"
+        },
+        {
+          "path": "src/main/java/org/antwork/core/biology/AntBiologicalState.java",
+          "anchor": "if (id.colonyValue() != colonyId.value()) {"
+        },
+        {
+          "path": "src/main/java/org/antwork/core/mic/RouteNetwork.java",
+          "anchor": "throw new IllegalArgumentException(\"stale route observation\");"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "src/main/java/org/antwork/core/simulation/PopulationAccount.java",
+          "anchor": "public synchronized CohortKey demoteToCohort(AntId antId) {"
+        },
+        {
+          "path": "src/main/java/org/antwork/core/biology/AntBiologicalState.java",
+          "anchor": "if (id.colonyValue() != colonyId.value()) {"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java",
+          "anchor": "private static void testFidelityWrongIdentity() {"
+        },
+        {
+          "path": "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java",
+          "anchor": "private static void testPopulationAccountConservesPopulationAndNutrientsAcrossFidelity() {"
+        },
+        {
+          "path": "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java",
+          "anchor": "private static void testColonyIdentityDirectRejection() {"
+        },
+        {
+          "path": "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java",
+          "anchor": "private static void testColonyIdentityFoundingRejection() {"
+        },
+        {
+          "path": "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java",
+          "anchor": "private static void testColonyIdentityBroodRejection() {"
+        },
+        {
+          "path": "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java",
+          "anchor": "private static void testColonyIdentityRegistrationRejection() {"
+        },
+        {
+          "path": "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java",
+          "anchor": "private static void testColonyIdentityFidelityIsolation() {"
+        },
+        {
+          "path": "src/test/java/org/antwork/mic/MicGateWitnessSuite.java",
+          "anchor": "gate(47, \"Colony identity mismatch and forged demand rejected\", () -> {"
+        }
+      ]
+    },
+    {
+      "id": "feat-000014",
+      "label": "Permanent death \u2014 retained irreversible death primitive",
+      "documented_in": [
+        {
+          "path": "README.md",
+          "anchor": "| Biology | Founding and lifecycle rules, nutrient conservation and permanent death |"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "src/main/java/org/antwork/core/biology/LifecycleRules.java",
+          "anchor": "public static AntBiologicalState killPermanently(AntBiologicalState ant, DeathCause cause) {"
+        },
+        {
+          "path": "src/main/java/org/antwork/core/mic/BehaviorMachine.java",
+          "anchor": "if(state==State.TERMINAL){lastReason=\"terminal_locked\";return false;}"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "src/main/java/org/antwork/core/biology/LifecycleRules.java",
+          "anchor": "public static AntBiologicalState killPermanently(AntBiologicalState ant, DeathCause cause) {"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java",
+          "anchor": "private static void testPermanentDeathIsIrreversible() {"
+        },
+        {
+          "path": "src/test/java/org/antwork/mic/MicGateWitnessSuite.java",
+          "anchor": "gate(74, \"Holder death releases lease so second eligible worker claims\", () -> {"
+        }
+      ]
+    },
+    {
+      "id": "feat-000016",
+      "label": "Adaptive simulation fidelity \u2014 two-tier round trip",
+      "documented_in": [
+        {
+          "path": "README.md",
+          "anchor": "| Identity and population | Colony-scoped IDs, reservations, replay protection and individual/cohort conservation |"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "src/main/java/org/antwork/core/simulation/PopulationAccount.java",
+          "anchor": "private final Map<AntId, AntBiologicalState> dormant = new HashMap<>();"
+        },
+        {
+          "path": "src/main/java/org/antwork/core/mic/HeadlessMicRuntime.java",
+          "anchor": "public boolean isAgentFailed(AntId id){guard();Agent a=agents.get(id);return a!=null&&a.failed;}"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "src/main/java/org/antwork/core/simulation/PopulationAccount.java",
+          "anchor": "public synchronized AntBiologicalState promoteToIndividual("
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java",
+          "anchor": "private static void testFidelityWrongIdentity() {"
+        },
+        {
+          "path": "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java",
+          "anchor": "private static void testPopulationRejectsOverflow() {"
+        },
+        {
+          "path": "src/test/java/org/antwork/mic/MicGateWitnessSuite.java",
+          "anchor": "gate(54, \"Coarse fidelity accounting conservation and no individual intent\", () -> {"
+        }
+      ]
+    },
+    {
+      "id": "feat-000017",
+      "label": "Server authority \u2014 revision-bound replay and fail-stop",
+      "documented_in": [
+        {
+          "path": "README.md",
+          "anchor": "| Identity and population | Colony-scoped IDs, reservations, replay protection and individual/cohort conservation |"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "src/main/java/org/antwork/core/identity/IdempotentLedger.java",
+          "anchor": "public synchronized Outcome apply(TransactionId txId, long expectedRevision, Runnable stateMutation) {"
+        },
+        {
+          "path": "src/main/java/org/antwork/core/mic/RetryWindow.java",
+          "anchor": "public void observeFresh(Choice c,long observedAt,long revision){"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "src/main/java/org/antwork/core/identity/IdempotentLedger.java",
+          "anchor": "if (expectedRevision != currentRevision || txId.issuedRevision() != currentRevision) {"
+        },
+        {
+          "path": "src/main/java/org/antwork/fabric/AntworkServerRuntime.java",
+          "anchor": "public TickBudgetScheduler.TickReceipt onServerTick(int perTickBudget) {"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java",
+          "anchor": "private static void testIdempotentLedgerRejectsDuplicatesAndStaleRevisions() {"
+        },
+        {
+          "path": "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java",
+          "anchor": "private static void testLedgerFailureAndReentry() {"
+        },
+        {
+          "path": "src/test/java/org/antwork/mic/MicGateWitnessSuite.java",
+          "anchor": "gate(86, \"3-strike failure key requires fresh observation/revision/expiry\", () -> {"
+        }
+      ]
+    },
+    {
+      "id": "feat-000018",
+      "label": "Performance budgets \u2014 bounded scheduler and failure retention",
+      "documented_in": [
+        {
+          "path": "README.md",
+          "anchor": "| Simulation | Seeded randomness and bounded tick scheduling |"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "src/main/java/org/antwork/core/simulation/TickBudgetScheduler.java",
+          "anchor": "ScheduledTask task = criticalQueue.getFirst();"
+        },
+        {
+          "path": "src/main/java/org/antwork/core/mic/FixtureScheduler.java",
+          "anchor": "public static final int MAX_TOTAL_UNITS=4096, RESERVED_CRITICAL_UNITS=1024, MAX_OPTIONAL_UNITS=3072;"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "src/main/java/org/antwork/core/simulation/TickBudgetScheduler.java",
+          "anchor": "public synchronized TickReceipt runTick(long tick, int maxOperationsThisTick) {"
+        },
+        {
+          "path": "src/main/java/org/antwork/core/mic/BoundedPlanner.java",
+          "anchor": "public Status advance(long tick,long liveRevision,int slice){"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java",
+          "anchor": "private static void testCriticalFailureAndReentry() {"
+        },
+        {
+          "path": "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java",
+          "anchor": "private static void testWorkloadBounds() {"
+        },
+        {
+          "path": "src/test/java/org/antwork/mic/MicBoundaryRegressionSuite.java",
+          "anchor": "static void mr01MeteredAccounting() {"
+        },
+        {
+          "path": "src/test/java/org/antwork/mic/MicGateWitnessSuite.java",
+          "anchor": "gate(50, \"Critical cleanup processed before optional, zero silent drops\", () -> {"
+        }
+      ]
+    },
+    {
+      "id": "feat-000019",
+      "label": "Species 001 \u2014 provisional Lasius niger founding cycle",
+      "documented_in": [
+        {
+          "path": "README.md",
+          "anchor": "The first selected species is the **black garden ant (*Lasius niger*)**. Occupied mounds, visible ant entities, player interaction and the stewardship loop are planned rather than implemented in the verified foundation."
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "src/main/java/org/antwork/core/biology/LifecycleRules.java",
+          "anchor": "if (queen.id().equals(eggId)) throw new IllegalArgumentException(\"Egg ID must differ from queen ID\");"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "src/main/java/org/antwork/core/species/LasiusNigerProfile.java",
+          "anchor": "public final class LasiusNigerProfile implements SpeciesProfile {"
+        },
+        {
+          "path": "src/main/java/org/antwork/core/biology/LifecycleRules.java",
+          "anchor": "public static BroodSpawnResult layClaustralEgg("
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "src/test/java/org/antwork/foundation/FoundationUnitTestSuite.java",
+          "anchor": "private static void testClaustralFoundingConservesNutrientsAndRequiresNoExternalFood() {"
+        },
+        {
+          "path": "src/gametest/java/org/antwork/gametest/AntworkFoundationGameTest.java",
+          "anchor": "public void verifyEndToEndStarterColonyMechanicalCycle(GameTestHelper helper) {"
+        },
+        {
+          "path": "src/gametest/java/org/antwork/gametest/MicHeadlessGameTest.java",
+          "anchor": "System.out.println(\"[ANTWORK_MIC_HEADLESS_GAMETEST_OK]\");"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "candidate_only": true,
+  "source": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+  "previous_candidate": "8d0ba7899d7bf43f6fc1220b677487e0634fbd10",
+  "ci": [
+    {
+      "id": 51856030587,
+      "head_sha": "7dae47d10b1057bc495452e080b1b07e1dde2a84",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/vixttha/Antwork/actions/runs/51856030587"
+    }
+  ],
+  "jar_sha256": "94c4c90bf7a3b8d1426b1dd5376a633972d609c9a2e09b293e375cfda3a99718",
+  "witness_receipt_sha256": "4e0083de735555de84776a26c3e7eb4adb6900f80cbcd63f69d9cccb79c5cc52",
+  "witnesses": {
+    "W": 96,
+    "CI": 6,
+    "P": 0,
+    "U": 0
+  },
+  "legacy_obligations": {
+    "total": 590,
+    "closed": 0
+  },
+  "linked_partial_features": 11,
+  "other_features_not_mapped": 9,
+  "scope": "Foundation + MIC candidate primitives and 96/96 executable + 6 CI witnesses; not a release, main merge, or legacy obligation closure."
+}
