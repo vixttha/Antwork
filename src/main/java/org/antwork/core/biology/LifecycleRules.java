@@ -68,6 +68,7 @@ public final class LifecycleRules {
         if (!queen.speciesId().equals(profile.id())) {
             throw new IllegalArgumentException("Species mismatch: " + queen.speciesId() + " vs " + profile.id());
         }
+        if (queen.id().equals(eggId)) throw new IllegalArgumentException("Egg ID must differ from queen ID");
         profile.validateCaste(targetCaste);
 
         long cost = profile.claustralEggCostMicro();
@@ -154,9 +155,8 @@ public final class LifecycleRules {
             );
         }
 
-        int tempBonus = (ambientTempTenthsC - profile.minDevelopmentTempTenthsC()) * 10;
-        int effectiveProgress = Math.addExact(baseProgressMicro, tempBonus);
-        int nextProgress = Math.addExact(ant.stageProgressMicro(), effectiveProgress);
+        long tempBonus = ((long) ambientTempTenthsC - profile.minDevelopmentTempTenthsC()) * 10L;
+        long nextProgress = (long) ant.stageProgressMicro() + baseProgressMicro + tempBonus;
 
         // Advance at most one stage per step (no stage skipping).
         if (nextProgress >= AntBiologicalState.STAGE_THRESHOLD_MICRO) {
@@ -175,7 +175,7 @@ public final class LifecycleRules {
 
         return new AntBiologicalState(
                 ant.id(), ant.colonyId(), ant.speciesId(), ant.caste(),
-                ant.stage(), nextProgress, false,
+                ant.stage(), Math.toIntExact(nextProgress), false,
                 ant.storedNutrientMicro(), nextAge, ant.originStage(), null
         );
     }

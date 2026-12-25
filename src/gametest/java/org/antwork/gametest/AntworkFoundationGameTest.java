@@ -27,7 +27,7 @@ import org.antwork.core.species.LasiusNigerProfile;
 import org.antwork.fabric.AntworkMod;
 import org.antwork.fabric.AntworkServerRuntime;
 
-/** In-world Minecraft 26.4.1 GameTests verifying the bounded v0.0.1 mechanical foundation. */
+/** In-world Minecraft 26.4.1 GameTests verifying the bounded v0.0.2 mechanical foundation. */
 public final class AntworkFoundationGameTest {
     @GameTest
     public void verifyAuthoritativeServerRuntimeAndSpecies001(GameTestHelper helper) {
@@ -42,8 +42,8 @@ public final class AntworkFoundationGameTest {
         }
 
         AtomicInteger counter = new AtomicInteger(0);
-        TransactionId tx = new TransactionId("gametest-runtime-init-tx");
         long revBefore = runtime.ledger().currentRevision();
+        TransactionId tx = new TransactionId("gametest-runtime-init-tx", revBefore);
         if (runtime.ledger().apply(tx, revBefore, counter::incrementAndGet) != IdempotentLedger.Outcome.APPLIED) {
             throw new AssertionError("Initial transaction should apply");
         }
@@ -55,7 +55,7 @@ public final class AntworkFoundationGameTest {
             throw new AssertionError("Duplicate transaction mutated state");
         }
 
-        System.out.println("[ANTWORK_V001_GAMETEST_RUNTIME_OK]");
+        System.out.println("[ANTWORK_V002_GAMETEST_RUNTIME_OK]");
         helper.succeed();
     }
 
@@ -91,6 +91,7 @@ public final class AntworkFoundationGameTest {
         account.registerIndividual(worker);
         PopulationAccount.CohortKey key = account.demoteToCohort(workerId);
         AntBiologicalState restored = account.promoteToIndividual(key, workerId, colony, ColonyMaturityStage.FOUNDING_EARLY);
+        if (!worker.equals(restored)) throw new AssertionError("Fidelity identity changed");
         if (account.totalLivingPopulation() != 2 || account.totalStoredNutrientMicro() != 10_000L) {
             throw new AssertionError("Population or nutrient conservation failed");
         }
@@ -129,7 +130,7 @@ public final class AntworkFoundationGameTest {
             // Expected per FEAT-000014.
         }
 
-        System.out.println("[ANTWORK_V001_GAMETEST_LIFECYCLE_OK]");
+        System.out.println("[ANTWORK_V002_GAMETEST_LIFECYCLE_OK]");
         helper.succeed();
     }
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "antwork",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "name": "AntWork",
   "description": "Mechanical ant colony simulation foundation (LAW-001: Everything is mechanical).",
   "environment": "*",

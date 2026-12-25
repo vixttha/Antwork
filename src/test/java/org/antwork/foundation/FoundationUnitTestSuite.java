@@ -32,7 +32,7 @@ import org.antwork.core.species.FoundingMode;
 import org.antwork.core.species.LasiusNigerProfile;
 import org.antwork.core.species.SpeciesRegistry;
 
-/** Zero-dependency deterministic unit test suite for AntWork v0.0.1 foundation. */
+/** Zero-dependency deterministic unit test suite for AntWork v0.0.2 foundation. */
 public final class FoundationUnitTestSuite {
     private static int passed = 0;
 
@@ -53,8 +53,16 @@ public final class FoundationUnitTestSuite {
         run("testPermanentDeathIsIrreversible", FoundationUnitTestSuite::testPermanentDeathIsIrreversible);
         run("testPheromoneExtremeArithmetic", FoundationUnitTestSuite::testPheromoneExtremeArithmetic);
         run("testWorkloadBounds", FoundationUnitTestSuite::testWorkloadBounds);
-        if (passed != 14) throw new AssertionError("Expected 14 unit tests, got " + passed);
-        System.out.println("[ANTWORK_V001_UNIT_TESTS_PASSED] total=" + passed);
+        run("testLedgerFailureAndReentry", FoundationUnitTestSuite::testLedgerFailureAndReentry);
+        run("testCriticalFailureAndReentry", FoundationUnitTestSuite::testCriticalFailureAndReentry);
+        run("testPopulationRejectsOverflow", FoundationUnitTestSuite::testPopulationRejectsOverflow);
+        run("testLifecycleExtremeAndDuplicateIdentity", FoundationUnitTestSuite::testLifecycleExtremeAndDuplicateIdentity);
+        run("testFidelityWrongIdentity", FoundationUnitTestSuite::testFidelityWrongIdentity);
+        run("testOptionalQueueLimit", () -> assertThrows(IllegalArgumentException.class,
+                () -> new TickBudgetScheduler(TickBudgetScheduler.MAX_OPTIONAL_QUEUE + 1), "optional queue bound"));
+        runHardeningMatrix();
+        if (passed != 180) throw new AssertionError("Expected 180 unit scenarios, got " + passed);
+        System.out.println("[ANTWORK_V002_UNIT_TESTS_PASSED] total=" + passed);
     }
 
     private static void testPheromoneExtremeArithmetic() {
@@ -72,6 +80,125 @@ public final class FoundationUnitTestSuite {
         MechanicalDecisionEngine engine = new MechanicalDecisionEngine();
         DecisionCandidate<String, Integer> candidate = new DecisionCandidate<>("A", 0, x -> true, x -> 1);
         assertThrows(IllegalArgumentException.class, () -> engine.select(1L, 1, java.util.Collections.nCopies(MechanicalDecisionEngine.MAX_CANDIDATES + 1, candidate), DeterministicRng.forContext(1L, 1L, 1L, 1L), 0), "candidate bound");
+    }
+
+    private static void testLedgerFailureAndReentry() {
+        IdempotentLedger ledger = new IdempotentLedger(16);
+        AtomicInteger effect = new AtomicInteger();
+        assertThrows(IllegalStateException.class, () -> ledger.apply(new TransactionId("bad", 0), 0, () -> {
+            effect.incrementAndGet();
+            ledger.apply(new TransactionId("nested", 0), 0, effect::incrementAndGet);
+        }), "reentry rejected");
+        assertTrue(ledger.isFailed(), "failed mutation poisons ledger");
+        assertEquals(0L, ledger.currentRevision(), "no revision committed");
+        assertThrows(IllegalStateException.class, () -> ledger.apply(new TransactionId("next", 0), 0, effect::incrementAndGet), "failed ledger blocks retry");
+        assertEquals(1, effect.get(), "partial effect not repeated");
+    }
+
+    private static void testCriticalFailureAndReentry() {
+        TickBudgetScheduler scheduler = new TickBudgetScheduler(2);
+        AtomicInteger calls = new AtomicInteger();
+        scheduler.enqueueCritical("failed", () -> {
+            calls.incrementAndGet();
+            scheduler.runTick(1L, 1);
+        });
+        scheduler.enqueueCritical("later", calls::incrementAndGet);
+        assertThrows(IllegalStateException.class, () -> scheduler.runTick(1L, 2), "reentrant task fails");
+        assertTrue(scheduler.isFailed(), "scheduler fail-stops");
+        assertEquals(2, scheduler.pendingCriticalCount(), "failed and later tasks retained");
+        assertThrows(IllegalStateException.class, () -> scheduler.runTick(2L, 2), "no unsafe retry");
+        assertEquals(1, calls.get(), "no duplicated or later effects");
+    }
+
+    private static AntBiologicalState matrixAnt(long id, long colony, long nutrient, int progress, boolean diapause) {
+        return new AntBiologicalState(new AntId(colony, id), new ColonyId(colony), LasiusNigerProfile.ID,
+                Caste.WORKER, LifeStage.LARVA, progress, diapause, nutrient, 123,
+                ColonyMaturityStage.ESTABLISHED_LATER, null);
+    }
+
+    private static void testPopulationRejectsOverflow() {
+        PopulationAccount account = new PopulationAccount();
+        account.registerIndividual(matrixAnt(1, 1, Long.MAX_VALUE, 1, false));
+        assertThrows(ArithmeticException.class, () -> account.registerIndividual(matrixAnt(2, 1, 1, 1, false)), "overflow rejected");
+        assertEquals(1, account.totalLivingPopulation(), "no partial insertion");
+        assertEquals(Long.MAX_VALUE, account.totalStoredNutrientMicro(), "total intact");
+    }
+
+    private static void testLifecycleExtremeAndDuplicateIdentity() {
+        AntBiologicalState queen = LifecycleRules.createFoundingQueen(new AntId(1, 1), new ColonyId(1), LasiusNigerProfile.INSTANCE, 10_000);
+        assertThrows(IllegalArgumentException.class, () -> LifecycleRules.layClaustralEgg(queen, queen.id(), Caste.WORKER, LasiusNigerProfile.INSTANCE), "duplicate egg id");
+        AntBiologicalState larva = matrixAnt(2, 1, 1, 9_999, false);
+        assertEquals(LifeStage.PUPA, LifecycleRules.stepDevelopment(larva, LasiusNigerProfile.INSTANCE, Integer.MAX_VALUE, Integer.MAX_VALUE).stage(), "no arithmetic wrap or stage skip");
+    }
+
+    private static void testFidelityWrongIdentity() {
+        PopulationAccount account = new PopulationAccount();
+        AntBiologicalState ant = matrixAnt(1, 1, 9, 1234, true);
+        account.registerIndividual(ant);
+        var key = account.demoteToCohort(ant.id());
+        assertThrows(IllegalArgumentException.class, () -> account.registerIndividual(ant), "dormant duplicate");
+        assertThrows(IllegalArgumentException.class, () -> account.promoteToIndividual(key, new AntId(1, 2), ant.colonyId(), ant.originStage()), "fabricated identity");
+        assertThrows(IllegalArgumentException.class, () -> account.promoteToIndividual(key, ant.id(), new ColonyId(2), ant.originStage()), "wrong colony");
+        assertThrows(IllegalArgumentException.class, () -> account.promoteToIndividual(key, ant.id(), ant.colonyId(), ColonyMaturityStage.FOUNDING_EARLY), "wrong origin");
+        assertEquals(ant, account.promoteToIndividual(key, ant.id(), ant.colonyId(), ant.originStage()), "exact state restored after rejections");
+    }
+
+    // Four independent 5 x 8 boundary matrices (160 distinct named scenarios).
+    private static void runHardeningMatrix() {
+        for (int a = 0; a < 5; a++) for (int b = 0; b < 8; b++) {
+            final int x = a, y = b;
+            run("ledger-eviction-" + x + "-" + y, () -> {
+                int capacity = 16 + x;
+                IdempotentLedger ledger = new IdempotentLedger(capacity);
+                TransactionId first = new TransactionId("original", 0);
+                AtomicInteger effects = new AtomicInteger();
+                assertEquals(IdempotentLedger.Outcome.APPLIED, ledger.apply(first, 0, effects::incrementAndGet), "initial");
+                for (int i = 1; i <= capacity + y; i++) {
+                    assertEquals(IdempotentLedger.Outcome.APPLIED, ledger.apply(new TransactionId("next", i), i, effects::incrementAndGet), "advance");
+                }
+                long rev = ledger.currentRevision();
+                assertEquals(IdempotentLedger.Outcome.STALE_REVISION_REJECTED, ledger.apply(first, rev, effects::incrementAndGet), "evicted replay with current revision");
+                assertEquals((int) rev, effects.get(), "no effect");
+                assertEquals(capacity, ledger.retainedTransactionCount(), "bounded retention");
+            });
+            run("fidelity-roundtrip-" + x + "-" + y, () -> {
+                PopulationAccount account = new PopulationAccount();
+                AntBiologicalState a1 = matrixAnt(1, 1, x * 100L, y * 1000, y % 2 == 0);
+                AntBiologicalState a2 = matrixAnt(2, 2, y * 123L, x * 1000, false);
+                account.registerIndividual(a1); account.registerIndividual(a2);
+                var key = account.demoteToCohort(a1.id()); var key2 = account.demoteToCohort(a2.id());
+                assertTrue(!key.equals(key2), "cohorts scoped to colony");
+                assertEquals(a2, account.promoteToIndividual(key2, a2.id(), a2.colonyId(), a2.originStage()), "exact second record");
+                assertEquals(a1, account.promoteToIndividual(key, a1.id(), a1.colonyId(), a1.originStage()), "exact first record");
+                assertEquals(2, account.totalLivingPopulation(), "population");
+                assertEquals(a1.storedNutrientMicro() + a2.storedNutrientMicro(), account.totalStoredNutrientMicro(), "nutrients");
+            });
+            run("pheromone-boundary-" + x + "-" + y, () -> {
+                int[] amounts = {1, 9999, 10000, Integer.MAX_VALUE - 1, Integer.MAX_VALUE};
+                SparsePheromoneField field = new SparsePheromoneField(1, 8);
+                CellPos p = new CellPos(1, 2, 3);
+                int expected = (int)Math.min(10000L, (long)amounts[x] * (8-y) / 8);
+                assertEquals(expected, field.depositRecruitment(PheromoneChannel.FORAGING_TRAIL, p, amounts[x], 10000, 0, y), "reference crowding");
+                assertEquals(expected, field.sample(PheromoneChannel.FORAGING_TRAIL, p), "sample");
+                field.stepDecay(Integer.MAX_VALUE);
+                assertEquals(0, field.activeEntryCount(), "extreme decay");
+            });
+            run("scheduler-budget-" + x + "-" + y, () -> {
+                TickBudgetScheduler scheduler = new TickBudgetScheduler(y);
+                AtomicInteger critical = new AtomicInteger(), optional = new AtomicInteger();
+                for (int i = 0; i < x; i++) scheduler.enqueueCritical("c", critical::incrementAndGet);
+                for (int i = 0; i < y + 1; i++) scheduler.enqueueOptional("o", optional::incrementAndGet);
+                int budget = y + 1;
+                var receipt = scheduler.runTick(1, budget);
+                int criticalExpected = Math.min(x, budget);
+                int optionalExpected = Math.min(y, budget - criticalExpected);
+                assertEquals(criticalExpected, critical.get(), "critical priority");
+                assertEquals(optionalExpected, optional.get(), "remaining budget");
+                assertEquals(x - criticalExpected, scheduler.pendingCriticalCount(), "critical retained");
+                assertEquals(y - optionalExpected, receipt.optionalDeferred(), "optional deferred");
+                assertEquals(1, receipt.optionalDropped(), "overflow counted");
+            });
+        }
     }
 
     private static void run(String name, Runnable test) {
@@ -106,7 +233,7 @@ public final class FoundationUnitTestSuite {
 
     private static void testGovernanceManifestAndTraceabilityAnnotations() {
         assertEquals("antwork", FoundationManifest.MOD_ID, "mod id");
-        assertEquals("0.0.1", FoundationManifest.FOUNDATION_VERSION, "foundation version");
+        assertEquals("0.0.2", FoundationManifest.FOUNDATION_VERSION, "foundation version");
         assertEquals(LawId.LAW_001_EVERYTHING_IS_MECHANICAL, FoundationManifest.GOVERNING_LAW, "law");
         assertEquals(10, FoundationManifest.ACTIVE_WORK_PACKAGES.size(), "active work package count");
 
@@ -145,7 +272,7 @@ public final class FoundationUnitTestSuite {
         IdempotentLedger ledger = new IdempotentLedger(16);
         AtomicInteger counter = new AtomicInteger(0);
 
-        TransactionId tx1 = new TransactionId("tx-001");
+        TransactionId tx1 = new TransactionId("tx-001", 0L);
         assertEquals(IdempotentLedger.Outcome.APPLIED, ledger.apply(tx1, 0L, counter::incrementAndGet), "first apply");
         assertEquals(1, counter.get(), "mutation ran once");
         assertEquals(1L, ledger.currentRevision(), "revision incremented");
@@ -153,7 +280,7 @@ public final class FoundationUnitTestSuite {
         assertEquals(IdempotentLedger.Outcome.DUPLICATE_REJECTED, ledger.apply(tx1, 1L, counter::incrementAndGet), "duplicate rejected");
         assertEquals(1, counter.get(), "duplicate must not mutate");
 
-        TransactionId tx2 = new TransactionId("tx-002");
+        TransactionId tx2 = new TransactionId("tx-002", 1L);
         assertEquals(IdempotentLedger.Outcome.STALE_REVISION_REJECTED, ledger.apply(tx2, 0L, counter::incrementAndGet), "stale rejected");
         assertEquals(1, counter.get(), "stale must not mutate");
 
@@ -164,7 +291,7 @@ public final class FoundationUnitTestSuite {
         // Eviction bound check: retain at most 16 entries
         for (int i = 3; i <= 25; i++) {
             long rev = ledger.currentRevision();
-            assertEquals(IdempotentLedger.Outcome.APPLIED, ledger.apply(new TransactionId("tx-" + i), rev, counter::incrementAndGet), "bounded tx " + i);
+            assertEquals(IdempotentLedger.Outcome.APPLIED, ledger.apply(new TransactionId("tx-" + i, rev), rev, counter::incrementAndGet), "bounded tx " + i);
         }
         assertTrue(ledger.retainedTransactionCount() <= 16, "retained transactions bounded");
     }
@@ -242,7 +369,7 @@ public final class FoundationUnitTestSuite {
         assertEquals(3, account.totalLivingPopulation(), "pop conserved after demotion");
         assertEquals(10_000L, account.totalStoredNutrientMicro(), "nutrients conserved after demotion");
 
-        AntBiologicalState p1 = account.promoteToIndividual(key1, new AntId(1L, 10L), colony, ColonyMaturityStage.FOUNDING_EARLY);
+        AntBiologicalState p1 = account.promoteToIndividual(key1, w1, colony, ColonyMaturityStage.FOUNDING_EARLY);
         assertEquals(2, account.individualCount(), "2 individuals after promotion");
         assertEquals(1, account.cohortPopulation(), "1 left in cohort");
         assertEquals(3, account.totalLivingPopulation(), "pop conserved after promotion");

@@ -46,7 +46,7 @@ tasks.withType(AbstractArchiveTask).configureEach {
 
 tasks.register('unitTest', JavaExec) {
     group = 'verification'
-    description = 'Executes deterministic pure-Java AntWork v0.0.1 foundation unit tests.'
+    description = 'Executes deterministic pure-Java AntWork v0.0.2 foundation unit tests.'
     dependsOn tasks.named('testClasses')
     classpath = sourceSets.test.runtimeClasspath
     mainClass = 'org.antwork.foundation.FoundationUnitTestSuite'
@@ -84,6 +84,6 @@ tasks.register('verifyFoundation') {
         ].each { expected ->
             assert tree.matching { include expected }.files.size() == 1 : "Missing ${expected} in ${archive}"
         }
-        println "Verified AntWork v0.0.1 foundation JAR: Loom=${loom_version}, Gradle=${gradle.gradleVersion}, JDK=${System.getProperty('java.runtime.version')}"
+        println "Verified AntWork v0.0.2 foundation JAR: Loom=${loom_version}, Gradle=${gradle.gradleVersion}, JDK=${System.getProperty('java.runtime.version')}"
     }
 }
