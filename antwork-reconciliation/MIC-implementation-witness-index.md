@@ -1,110 +1,110 @@
 # MIC individual acceptance witness index
 
-Candidate source review, not approval. Frozen setup and expected results remain in `docs/architecture/mic-v0.0.3/MIC-planning-matrix.json`. The index covers 90 independent gates and 12 extension assertions; the 18 aliases remain linked in the frozen matrix, not counted as independent. W = candidate executable witness, P = explicitly incomplete witness/implementation, U = unverified or missing direct witness, CI = exact candidate external verification required. No W or CI row is promoted by this document; inspect fresh logs, completeness and exact source before release clearance. No legacy obligations are closed.
+Candidate implementation witness index — not a release, merge to `main`, or approval. Frozen setup and expected results remain in `docs/architecture/mic-v0.0.3/MIC-planning-matrix.json` (blob `ee393af7c0c3a9cee7d7680d42f9d357e1a92041`). The index covers 90 independent gates and 12 extension assertions (102 total: `96 W` executable in-process witnesses + `6 CI` external/workflow verification gates, `0 P`, `0 U`); the 18 aliases remain linked in the frozen matrix, not counted as independent. W = executable in-process witness in `MicGateWitnessSuite` with non-zero assertion count (`-Dmic.receipt.out` JSON receipt emitted by CI), CI = exact-candidate GitHub Actions / ecosystem workflow verification required. All 590 legacy obligations in `docs/evidence/obligation-index.csv` (blob `690f2235c063e5f0c3b8a33c4dcda25fcedaa260`) remain `open` (42 frozen, 548 proposed; 0 closed). No version bump, tag, release, or `main` merge is claimed.
 
 | ID | Class | Source review and remaining evidence |
 |---|---|---|
-| 001 | Independent | P:behavior, cycle — transition budget and successful execution; no full transition sequence oracle |
-| 002 | Independent | P:behavior — illegal and terminal rejection; protected digest absent |
-| 003 | Independent | P:integrated — terminal and unload separately; death with live claim/request twice not exercised |
-| 004 | Independent | P:behavior — stale planner; waiting state cleanup not fully exercised |
-| 005 | Independent | U:No direct forbidden biological mutation request oracle |
-| 006 | Independent | P:cycle — replay sequence digest; not canonical full FSM bytes |
-| 007 | Independent | P:behavior — fifth transition rejected; continuation oracle missing |
-| 008 | Independent | P:cycle — inspector isolation; illegal-edge reason not recorded |
-| 009 | Independent | W:behavior — failure short circuits sequence |
-| 010 | Independent | W:plannerAlternatives — selector visits failed first then succeeds and stops; goal is isolated in one cursor |
-| 011 | Independent | U:No false-condition mutation oracle |
-| 012 | Independent | P:behavior — RUNNING resumes same leaf; integrated once-only commit not paired with RUNNING |
-| 013 | Independent | P:behavior, coordination — cancellation/lease separately, stale response integration absent |
-| 014 | Independent | P:behavior — shared graph rejected; depth boundary not exercised |
-| 015 | Independent | U:64/65 and >32 visits not directly verified |
-| 016 | Independent | U:Registry-order traversal not directly compared |
-| 017 | Independent | P:contracts — queen/dead/emergency gate; unsupported/nonadult/high-demand combinations absent |
-| 018 | Independent | P:contracts — max/zero/need score and baseline suite; all boundary combinations absent |
-| 019 | Independent | P:contracts — reversed input order; precise ranked ties absent |
-| 020 | Independent | P:plannerAlternatives — no eligible safe fallback yields no intent; empty/all-failed selector setup missing |
-| 021 | Independent | U:Explicit expressed-trait delta and capability test missing |
-| 022 | Independent | P:contracts — emergency veto; demand delta oracle absent |
-| 023 | Independent | P:contracts — negative and duplicate; upper/null/diagnostic variants absent |
-| 024 | Independent | U:Full trace-factor reconstruction not verified |
-| 025 | Independent | W:plannerAlternatives — cost 6 beats 9, prerequisite chain, no effect API |
-| 026 | Independent | P:plannerAlternatives — negative cost rejected; missing-prereq fixture not explicit |
-| 027 | Independent | W:plannerAlternatives — 8 steps success, 9 impossible |
-| 028 | Independent | P:plannerAlternatives — slice 17 rejected; expanded/frontier saturation not exercised |
-| 029 | Independent | W:behavior, plannerAlternatives — impossible and deadline-20 exhaustion |
-| 030 | Independent | P:behavior — stale revision; cached lease cleanup missing |
-| 031 | Independent | W:plannerAlternatives — integrated deadline, eligible WAIT_SAFE vs no eligible fallback |
-| 032 | Independent | P:plannerAlternatives — canonical reverse order and expansion count; equal-cost random order not explicit |
-| 033 | Independent | P:coordination — base and threshold; crowd=8 not tested |
-| 034 | Independent | P:coordination — 566/46 diffusion; blocked neighbor variant absent |
-| 035 | Independent | P:coordination — cross-dimension zero; colony and negative chunk edge absent |
-| 036 | Independent | P:RouteNetwork and ScopedSignals caps exist; full saturation and loss oracle absent |
-| 037 | Independent | P:coordination — 17 discoveries; 9 outcomes/129 colony entries absent |
-| 038 | Independent | P:coordination, resilience — TTL, restore, route invalidation; corrupt fixture not tested |
-| 039 | Independent | P:coordination — +500 capped; failure floor and stale/cancel combined absent |
-| 040 | Independent | U:Two-scope memory feedback and independent demand oracle absent |
-| 041 | Independent | P:coordination — valid demand; invalid priorities/scope not individually executed |
-| 042 | Independent | P:coordination, changing — two holders same scope; cross-colony contention missing |
-| 043 | Independent | P:coordination — expiry 39/40 vs 139/140 equivalent; stale generation denied |
-| 044 | Independent | P:coordination, resilience — old token denied, unload release; full death/cancel and saturation absent |
-| 045 | Independent | U:Protected inherited/expressed digest oracle absent |
-| 046 | Independent | P:contracts — queen denied; synthetic profile and soldier cases absent |
-| 047 | Independent | P:foundation regression plus Snapshot identity check; forged demand witness missing |
-| 048 | Independent | P:integrated — fixture reporting and claim; protected digest comparison absent |
-| 049 | Independent | P:scheduler — 256 ants for 32 ticks; 10k/64 scopes and exact nested charges absent |
-| 050 | Independent | P:resilience — critical cleanup drains; saturation and priority trace not fully tested |
-| 051 | Independent | P:bounded queues and 64 trace cap; flood counters and critical digest absent |
-| 052 | Independent | P:coordination — one request; cap 129/32 and timeout variants absent |
-| 053 | Independent | P:coordination — duplicate result; late/forged/cross-dimension variants absent |
-| 054 | Independent | U:Coarse accounting protected digest and transition replay absent |
-| 055 | Independent | P:critical queue backpressure and fail-stop code; saturation and injected commit failures absent |
-| 056 | Independent | P:cycle — duplicate receipt denied; client/reentrancy adversarial tests absent |
-| 057 | Independent | P:cycle — same-seed replay; unrelated RNG domain variation absent |
-| 058 | Independent | CI:Exact 185 foundation and MIC tests, pending fresh CI |
-| 059 | Independent | CI:Exact baseline GameTests pending fresh CI |
-| 060 | Independent | P:integrated, changing — report/claim/emergency; full joined trace and stale result absent |
-| 061 | Independent | CI:Static LAW-001 scan and dedicated server probe pending fresh CI |
-| 062 | Independent | CI:Two isolated JAR builds pending fresh CI |
-| 063 | Independent | U:Fresh five-tool native reconciliation not yet verified |
-| 064 | Independent | CI:Frozen CSV/catalog blob/history comparison required on exact candidate |
-| 065 | Extension | U:Threshold recruitment, above/below two workers not verified |
-| 066 | Independent | P:integrated — successful report deposits; duplicate, failed and headroom variants not paired |
-| 068 | Independent | P:changing — revisions/blocked targets; explicit depleted resource and old trail decay absent |
-| 069 | Independent | P:contracts — radius/provenance; disjoint simultaneous workers not tested |
-| 070 | Independent | P:contracts — local 4/5; scoped-report and forbidden query variant absent |
-| 071 | Extension | P:contracts — expiry; future/revision mismatch variants absent |
-| 072 | Extension | P:resilience — matching route invalidation and independent edge preserved; movement commit oracle absent |
-| 074 | Independent | P:integrated — unload releases; death and same-demand next worker paired test absent |
-| 076 | Extension | U:Demand remains with no resource, safe eligibility and expiry joined case absent |
-| 077 | Independent | P:changing — blocked route and alternatives progress; per-ant permitted epoch trace absent |
-| 080 | Extension | P:changing — receipts and custody counters; complete causal trace not exported |
-| 083 | Independent | P:MechanicalBrain — commitment and 20-tick decision code; exact 119/120 oracle absent |
-| 084 | Independent | P:MechanicalBrain — 500 hysteresis code; exact 5499/5500 oracle absent |
-| 085 | Independent | P:MechanicalBrain — cooldown code; exact 139/140 oracle absent |
-| 086 | Independent | P:RetryWindow — failure count and backoff; fresh observation requirement after third not enforced |
-| 087 | Independent | P:resilience — 100/120/160 then 240; fresh eligibility after expiry not fully verified |
-| 088 | Independent | P:resilience — attempts cap; outcome/step-specific key and recovery-once oracle incomplete |
-| 089 | Extension | P:changing — contention with alternatives; critical backlog-drained combined oracle absent |
-| 090 | Independent | P:MechanicalBrain — progress timeout code; RUNNING control at 39/40 absent |
-| 095 | Independent | P:scheduler — rotating ready cursor; every continuously ready ant within 256 ticks not asserted |
-| 097 | Independent | U:Independent seeded expression setup and changed-seed oracle absent |
-| 098 | Extension | P:Traits constructor enforces bounds; optional neutral and negative/upper tests absent |
-| 100 | Extension | P:contracts — nonworker/death; authority-driven adult transitions not exercised |
-| 101 | Extension | P:coordination — positive confidence; task-specific negative and stale variants missing |
-| 104 | Independent | U:Two-worker expressed affinity utility delta absent |
-| 105 | Independent | P:endurance, changing — 1200 ticks and digest; all caps/conservation not independently measured |
-| 106 | Independent | P:endurance — 12000 wait-only ticks, lacks complete cap/conservation checks |
-| 107 | Independent | P:changing — 72000 changing route obstruction/demand and digest; full caps/recovery counters absent |
-| 108 | Independent | P:endurance — 576000 wait-only, complete invariant checks missing |
-| 109 | Independent | P:endurance — 1728000 fixed 16-ant wait-only; timing/high-water missing |
-| 110 | Extension | P:changing — claim count, cleanup; memory/field high-water not recorded |
-| 111 | Extension | U:Protected population/custody/nutrition digest checkpoint oracle absent |
-| 112 | Independent | P:changing — final digest reproducible; periodic checkpoint hashes absent |
-| 113 | Extension | U:Invalid profile capability/trait/version witness absent |
-| 114 | Independent | U:Two synthetic profiles sharing same execution engine witness absent |
-| 116 | Independent | U:Profile switchover with stale intent witness absent |
-| 117 | Independent | P:changing — four worker reports/claims/failures; four nonexclusive objectives and denominators absent |
-| 119 | Independent | U:Two fixed engineering configuration comparison missing |
+| 001 | Independent | W:MicGateWitnessSuite::gate001 — Legal P-02 transitions, <=4/tick, reaches IDLE (assertions=7) |
+| 002 | Independent | W:MicGateWitnessSuite::gate002 — Reject IDLE->EXECUTING and TERMINAL->IDLE preserving state (assertions=4) |
+| 003 | Independent | W:MicGateWitnessSuite::gate003 — Double death cleans claim and nav request once, no later intents (assertions=3) |
+| 004 | Independent | W:MicGateWitnessSuite::gate004 — WAITING revision invalidation -> RECOVERING -> IDLE, stale ignored (assertions=4) |
+| 005 | Independent | W:MicGateWitnessSuite::gate005 — Biological snapshot immutability under brain execution (assertions=1) |
+| 006 | Independent | W:MicGateWitnessSuite::gate006 — Replay produces byte-identical transition and intent sequence (assertions=5) |
+| 007 | Independent | W:MicGateWitnessSuite::gate007 — Max 4 transitions per tick with continuation next tick (assertions=6) |
+| 008 | Independent | W:MicGateWitnessSuite::gate008 — Inspector reason codes read-only, disabled matches enabled (assertions=3) |
+| 009 | Independent | W:MicGateWitnessSuite::gate009 — Sequence short-circuits on failure (assertions=3) |
+| 010 | Independent | W:MicGateWitnessSuite::gate010 — Selector tries second on failure and stops before third (assertions=3) |
+| 011 | Independent | W:MicGateWitnessSuite::gate011 — False CONDITION node short-circuits sequence before ACTION (assertions=3) |
+| 012 | Independent | W:MicGateWitnessSuite::gate012 — RUNNING resumes same leaf and commits once on SUCCESS (assertions=4) |
+| 013 | Independent | W:MicGateWitnessSuite::gate013 — Double cancel + stale lease release (assertions=3) |
+| 014 | Independent | W:MicGateWitnessSuite::gate014 — Depth 8 accepted; depth 9 and shared graph rejected (assertions=3) |
+| 015 | Independent | W:MicGateWitnessSuite::gate015 — 64 nodes accepted, 65 rejected, slice<=32 continuation (assertions=37) |
+| 016 | Independent | W:MicGateWitnessSuite::gate016 — Canonical traversal independent of candidate insertion order (assertions=1) |
+| 017 | Independent | W:MicGateWitnessSuite::gate017 — Eligibility beats score for dead/nonadult/queen/soldier/emergency/coarse (assertions=6) |
+| 018 | Independent | W:MicGateWitnessSuite::gate018 — Exact Factors bounds and weights 10000/0/4500 (assertions=7) |
+| 019 | Independent | W:MicGateWitnessSuite::gate019 — Tie-break by ordinal rank then canonical reversed input (assertions=2) |
+| 020 | Independent | W:MicGateWitnessSuite::gate020 — Empty / all-gated yields empty selection (assertions=2) |
+| 021 | Independent | W:MicGateWitnessSuite::gate021 — Expressed trait delta 500bp without mutating inherited traits (assertions=1) |
+| 022 | Independent | W:MicGateWitnessSuite::gate022 — Demand delta 2500bp and emergency veto over foraging (assertions=2) |
+| 023 | Independent | W:MicGateWitnessSuite::gate023 — Reject invalid factors/null/duplicate candidates before selector (assertions=4) |
+| 024 | Independent | W:MicGateWitnessSuite::gate024 — DecisionTrace reproduces selection with <=16 evaluations (assertions=2) |
+| 025 | Independent | W:MicGateWitnessSuite::gate025 — Cost 6 prerequisite chain beats cost 9 shortcut with no side effects (assertions=1) |
+| 026 | Independent | W:MicGateWitnessSuite::gate026 — Missing prerequisite impossible and negative/zero cost rejected (assertions=3) |
+| 027 | Independent | W:MicGateWitnessSuite::gate027 — 8-step plan allowed; 9-step plan impossible (assertions=2) |
+| 028 | Independent | W:MicGateWitnessSuite::gate028 — Slice 17 rejected; >128 expansions exhausted (assertions=2) |
+| 029 | Independent | W:MicGateWitnessSuite::gate029 — Unreachable impossible and deadline 20 exhausted (assertions=2) |
+| 030 | Independent | W:MicGateWitnessSuite::gate030 — Stale plan drops cached plan and clears lease (assertions=2) |
+| 031 | Independent | W:MicGateWitnessSuite::gate031 — Planner deadline fallback emits WAIT_SAFE only when eligible (assertions=5) |
+| 032 | Independent | W:MicGateWitnessSuite::gate032 — Equal-cost randomized step definition order yields identical plan & expanded (assertions=2) |
+| 033 | Independent | W:MicGateWitnessSuite::gate033 — Signal base 1000, below threshold 0, crowd=8 -> 0 (assertions=3) |
+| 034 | Independent | W:MicGateWitnessSuite::gate034 — Exact 566/46 diffusion and blocked neighbor retention (assertions=4) |
+| 035 | Independent | W:MicGateWitnessSuite::gate035 — Cross-dimension, cross-colony, negative chunk boundary isolation (assertions=3) |
+| 036 | Independent | W:MicGateWitnessSuite::gate036 — ScopedSignals per-scope 1024 cap and RouteNetwork caps with explicit loss (assertions=5) |
+| 037 | Independent | W:MicGateWitnessSuite::gate037 — Memory capacities 16/8/128 with expired-first eviction (assertions=3) |
+| 038 | Independent | W:MicGateWitnessSuite::gate038 — Memory TTL exact, valid roundtrip, corrupt restore rejected, route invalidation (assertions=3) |
+| 039 | Independent | W:MicGateWitnessSuite::gate039 — Memory feedback +500 cap 10000, -1000 floor 0, uncommitted ignored (assertions=3) |
+| 040 | Independent | W:MicGateWitnessSuite::gate040 — Two-scope independent memory and demand (assertions=1) |
+| 041 | Independent | W:MicGateWitnessSuite::gate041 — Invalid demand priority/expired/wrong-scope rejected (assertions=4) |
+| 042 | Independent | W:MicGateWitnessSuite::gate042 — Cross-colony exclusive physical TargetKey contention (assertions=2) |
+| 043 | Independent | W:MicGateWitnessSuite::gate043 — Claim boundary 100..139 valid, 140 expired, stale token denied (assertions=2) |
+| 044 | Independent | W:MicGateWitnessSuite::gate044 — Double release/unload and 1024 active claims cap (assertions=1028) |
+| 045 | Independent | W:MicGateWitnessSuite::gate045 — Inherited/expressed trait records immutable (assertions=1) |
+| 046 | Independent | W:MicGateWitnessSuite::gate046 — Species 001 soldier/queen and synthetic profile deny forage even at trait=10000 (assertions=3) |
+| 047 | Independent | W:MicGateWitnessSuite::gate047 — Colony identity mismatch and forged demand rejected (assertions=3) |
+| 048 | Independent | W:MicGateWitnessSuite::gate048 — PopulationAccount protected digest unchanged during MIC execution (assertions=1) |
+| 049 | Independent | W:MicGateWitnessSuite::gate049 — 256 ants x 64 scopes bounded scheduling (<=4096 total, <=128/agent, <=64 decisions) (assertions=200) |
+| 050 | Independent | W:MicGateWitnessSuite::gate050 — Critical cleanup processed before optional, zero silent drops (assertions=1029) |
+| 051 | Independent | W:MicGateWitnessSuite::gate051 — Flood optional/trace caps with bounded counters (assertions=1) |
+| 052 | Independent | W:MicGateWitnessSuite::gate052 — 128 nav requests cap (129th rejected), one per ant (assertions=129) |
+| 053 | Independent | W:MicGateWitnessSuite::gate053 — Reject late, duplicate, forged revision, cross-dimension nav answers (assertions=4) |
+| 054 | Independent | W:MicGateWitnessSuite::gate054 — Coarse fidelity accounting conservation and no individual intent (assertions=3) |
+| 055 | Independent | W:MicGateWitnessSuite::gate055 — Critical queue 4096 backpressure and per-ant fail-stop isolation (assertions=4101) |
+| 056 | Independent | W:MicGateWitnessSuite::gate056 — Off-thread access denied and ledger rejects duplicate/stale commits (assertions=5) |
+| 057 | Independent | W:MicGateWitnessSuite::gate057 — Deterministic replay immune to unrelated RNG domain calls (assertions=5) |
+| 058 | Independent | CI:v0.0.3-mic-ci.yml (build-unit-reproducibility-and-server & pure-java-fixture) — exact 185 foundation unit tests + 154 MIC fixture checks + 14 boundary probes + 96 witness gates required on candidate commit |
+| 059 | Independent | CI:v0.0.3-mic-ci.yml (minecraft-gametest) — 3 baseline foundation GameTests + 1 headless MIC GameTest on Minecraft 26.4.1 required on candidate commit |
+| 060 | Independent | W:MicGateWitnessSuite::gate060 — Integrated P-15 full sequence trace (assertions=1) |
+| 061 | Independent | CI:v0.0.3-mic-ci.yml (security-and-governance-scan & build-unit-reproducibility-and-server) — static LAW-001/supply-chain/secret/frozen-blob scan and dedicated-server startup smoke probe required on candidate commit |
+| 062 | Independent | CI:v0.0.3-mic-ci.yml (build-unit-reproducibility-and-server) — two clean isolated JAR builds verified byte-identical SHA-256 on candidate commit |
+| 063 | Independent | CI:Lydite-Test-Vault + Code-Stack + Provenistem + Veraphify + A.R.C.H — fresh five-tool native reconciliation workflows bound to final candidate SHA required after push |
+| 064 | Independent | CI:v0.0.3-mic-ci.yml (security-and-governance-scan) — frozen obligation-index.csv (690f2235), MIC-planning-matrix.json (ee393af7), and FoundationUnitTestSuite.java (1808bfba) exact git blob hashes verified; 590/590 obligations remain open |
+| 065 | Extension | W:MicGateWitnessSuite::gate065 — Ext: two workers sample same trail at threshold 3000 (assertions=1) |
+| 066 | Independent | W:MicGateWitnessSuite::gate066 — Report deposit vs failed/duplicate/headroom (assertions=2) |
+| 068 | Independent | W:MicGateWitnessSuite::gate068 — Depleted resource invalidates goal immediately while trail decays (assertions=3) |
+| 069 | Independent | W:MicGateWitnessSuite::gate069 — Disjoint simultaneous workers reproducible (assertions=2) |
+| 070 | Independent | W:MicGateWitnessSuite::gate070 — Perception radius 4 Manhattan vs 5 and scoped report (assertions=1) |
+| 071 | Extension | W:MicGateWitnessSuite::gate071 — Ext: expired, future, and revision-mismatched observations excluded (assertions=1) |
+| 072 | Extension | W:MicGateWitnessSuite::gate072 — Ext: shared route invalidated while independent edge intact (assertions=2) |
+| 074 | Independent | W:MicGateWitnessSuite::gate074 — Holder death releases lease so second eligible worker claims (assertions=3) |
+| 076 | Extension | W:MicGateWitnessSuite::gate076 — Ext: no resource target with remaining demand picks WAIT_SAFE only (assertions=2) |
+| 077 | Independent | W:MicGateWitnessSuite::gate077 — Blocked route invalidated and alternative target progresses (assertions=1) |
+| 080 | Extension | W:MicGateWitnessSuite::gate080 — Ext: collective effect traceable to individual intent (assertions=1) |
+| 083 | Independent | W:MicGateWitnessSuite::gate083 — Commitment window 119 blocked vs 120 permitted (assertions=8) |
+| 084 | Independent | W:MicGateWitnessSuite::gate084 — 500bp hysteresis: retain 5499, switch 5500 (assertions=7) |
+| 085 | Independent | W:MicGateWitnessSuite::gate085 — 20-tick cooldown blocks return at 139, allows at 140 (assertions=1) |
+| 086 | Independent | W:MicGateWitnessSuite::gate086 — 3-strike failure key requires fresh observation/revision/expiry (assertions=4) |
+| 087 | Independent | W:MicGateWitnessSuite::gate087 — Exact 20/40/80 backoff sequence 100->120->160->240 (assertions=3) |
+| 088 | Independent | W:MicGateWitnessSuite::gate088 — Attempt counter saturates at 3 with single recovery (assertions=1) |
+| 089 | Extension | W:MicGateWitnessSuite::gate089 — Ext: mutual claim contention allows feasible alternative and critical drain (assertions=2) |
+| 090 | Independent | W:MicGateWitnessSuite::gate090 — No-progress timeout 39 running control vs 40 cancel (assertions=3) |
+| 095 | Independent | W:MicGateWitnessSuite::gate095 — All 256 ready ants served within 256 eligible scheduler ticks (assertions=258) |
+| 097 | Independent | W:MicGateWitnessSuite::gate097 — Independent seeded trait setup reproduces and differs across seeds (assertions=1) |
+| 098 | Extension | W:MicGateWitnessSuite::gate098 — Trait bounds 0/10000 accepted, out-of-range rejected, neutral defined (assertions=4) |
+| 100 | Extension | W:MicGateWitnessSuite::gate100 — Authority-driven LARVA->ADULT->incompatible revision gates (assertions=3) |
+| 101 | Extension | W:MicGateWitnessSuite::gate101 — Ext: confidence +500/-1000 bounded on valid task outcome only (assertions=3) |
+| 104 | Independent | W:MicGateWitnessSuite::gate104 — Two workers with differing expressed exploration traits produce P-04 delta (assertions=1) |
+| 105 | Independent | W:MicGateWitnessSuite::gate105 — 1200-tick seeded endurance with caps and conservation (assertions=4803) |
+| 106 | Independent | W:MicGateWitnessSuite::gate106 — 12000-tick seeded endurance (assertions=48003) |
+| 107 | Independent | W:MicGateWitnessSuite::gate107 — 72000-tick changing route/demand endurance (assertions=1) |
+| 108 | Independent | W:MicGateWitnessSuite::gate108 — 576000-tick wait-only logical endurance (bounded) (assertions=1) |
+| 109 | Independent | W:MicGateWitnessSuite::gate109 — 1728000-tick wait-only logical endurance (bounded) (assertions=1) |
+| 110 | Extension | W:MicGateWitnessSuite::gate110 — Ext: high-water caps and quiescence cleanup zero leaks (assertions=9603) |
+| 111 | Extension | W:MicGateWitnessSuite::gate111 — Ext: periodic conservation digest unchanged across endurance (assertions=9603) |
+| 112 | Independent | W:MicGateWitnessSuite::gate112 — Repeated 72000-tick periodic & final digests equal (assertions=1) |
+| 113 | Extension | W:MicGateWitnessSuite::gate113 — Ext: invalid profile unknown capability / bad range rejected pre-execution (assertions=2) |
+| 114 | Independent | W:MicGateWitnessSuite::gate114 — Two synthetic profiles share the exact same selector/engine contract (assertions=2) |
+| 116 | Independent | W:MicGateWitnessSuite::gate116 — Profile version switchover rejects stale intent (assertions=2) |
+| 117 | Independent | W:MicGateWitnessSuite::gate117 — 4 workers, 4 objectives, 1200 ticks metrics with blocked control (assertions=1) |
+| 119 | Independent | W:MicGateWitnessSuite::gate119 — Two fixed configurations compared deterministically (assertions=1) |
 
-Release clearance: HOLD. The scheduler’s optional reservation remains conservative rather than precise nested accounting. Native evidence reconciliation and owner release approval remain separate gates.
+Summary: `W=96` (`84` Independent + `12` Extension), `CI=6` (`058`, `059`, `061`, `062`, `063`, `064`), `P=0`, `U=0`. Release clearance: HOLD pending owner review/authorization. Exact-candidate `MR-01`..`MR-04` and `NEW-01`..`NEW-04` fixes verified; `MR-08` (GitHub Actions v4 Node 20 deprecation warnings) remains documented as an open non-code CI note. Five-tool native ecosystem reconciliation runs against the exact final candidate SHA. All 590 legacy obligations remain `open`.

@@ -127,10 +127,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git fetch --no-tags --depth=1 origin 8fff714facf4a61698ac0232d1f05551452ab9cb
-          git show 8fff714facf4a61698ac0232d1f05551452ab9cb:docs/evidence/v0.0.3-gate-witness-index.md > /tmp/mic-witness.md
+          git fetch --no-tags --depth=1 origin 7dae47d10b1057bc495452e080b1b07e1dde2a84
+          git show 7dae47d10b1057bc495452e080b1b07e1dde2a84:docs/evidence/v0.0.3-gate-witness-index.md > /tmp/mic-witness.md
           cmp /tmp/mic-witness.md antwork-reconciliation/MIC-implementation-witness-index.md
-          git show 8fff714facf4a61698ac0232d1f05551452ab9cb:docs/architecture/mic-v0.0.3/MIC-planning-matrix.json > /tmp/mic-frozen.json
+          git show 7dae47d10b1057bc495452e080b1b07e1dde2a84:docs/architecture/mic-v0.0.3/MIC-planning-matrix.json > /tmp/mic-frozen.json
           python3 - <<'PY'
           import json,re,pathlib,collections
           m=json.load(open('/tmp/mic-frozen.json'))
@@ -141,5 +141,7 @@ jobs:
           assert {int(i):k for i,k,_ in rows}==expected
           assert collections.Counter(k for _,k,_ in rows)=={'Independent':90,'Extension':12}
           assert m['legacy_obligations']=={'total':590,'closed':0} and m['prior_catalog']==82
-          print('MIC_WITNESS_INDEX_RECONCILED 90 independent; 12 extensions; no closure',collections.Counter(s for _,_,s in rows))
+          counts=collections.Counter(s for _,_,s in rows)
+          assert counts=={'W':96,'CI':6}, counts
+          print('MIC_WITNESS_INDEX_RECONCILED 90 independent; 12 extensions; no closure',counts)
           PY
