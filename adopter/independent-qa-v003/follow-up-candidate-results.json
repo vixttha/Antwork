@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "source_commit": "70f457dfbb1cc978999d9de729fb655cb5c1bfde",
+  "probe_commit": "f8824e3dbee802fb3212d537e76991ec8b498050",
+  "run": 51835650753,
+  "job": 160254383142,
+  "scope": "independent fixture probes; no MIC gate closure",
+  "original_four": "all still reproduced",
+  "new_two": "both reproduced",
+  "observed": 6,
+  "results": [
+    [
+      "QA-MIC-PROBE-01",
+      "OBSERVED_CONTRACT_GAP",
+      "dead individual navigation request accepted=true; pending=1"
+    ],
+    [
+      "QA-MIC-PROBE-02",
+      "OBSERVED_CONTRACT_GAP",
+      "future input tick=10; after tick9 deferred=0; tick10 decisions=0"
+    ],
+    [
+      "QA-MIC-PROBE-03",
+      "OBSERVED_CONTRACT_GAP",
+      "duplicate rejected=true; corrected same-tick input rejected=true"
+    ],
+    [
+      "QA-MIC-PROBE-04",
+      "OBSERVED_CONTRACT_GAP",
+      "sample from negative tick after deposit at tick10=1000"
+    ],
+    [
+      "QA-MIC-PROBE-05",
+      "OBSERVED_CONTRACT_GAP",
+      "rejected invalid inputs=256; valid 257th blocked by admission cap=true"
+    ],
+    [
+      "QA-MIC-PROBE-06",
+      "OBSERVED_CONTRACT_GAP",
+      "future asynchronous result accepted=true; next chronological tick rejected=true"
+    ]
+  ],
+  "product_ci": {
+    "run": 51835090656,
+    "source": "70f457dfbb1cc978999d9de729fb655cb5c1bfde",
+    "result": "success",
+    "foundation_scenarios": 185,
+    "mic_fixture_checks": 104,
+    "note": "104 aggregate checks not a mapping to 90 independent acceptance gates; no qualification assertion"
+  },
+  "recommendation": "Fix validation/authority/temporal consistency first; retest all six on corrected exact source, then expand full 90+12 receipt coverage."
+}
