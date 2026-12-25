@@ -7,8 +7,8 @@
   "id": "br_1ac1735c8bcc4edeb7ff6c685d330b92",
   "identity_state": "observed",
   "integration": "Unknown",
-  "last_observation": "obs_c584a8b3354d4996a8baf34d70131f07",
-  "last_seen": "2026-12-25T13:02:48.297610+00:00",
+  "last_observation": "obs_32357b6e5f554d6f95e4e992c87d832b",
+  "last_seen": "2026-12-25T18:28:28.058146+00:00",
   "name": "v0.0.2-foundation-hardening",
   "possible_predecessors": [],
   "presence": "present",
@@ -18,5 +18,5 @@
   "restrictions": "Unknown",
   "schema_version": 1,
   "system_branch": false,
-  "tip": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+  "tip": "7ceb54835933b8d922f43f7dd4f9cba1229992aa"
 }

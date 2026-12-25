@@ -1,0 +1,19 @@
+{
+  "after": {
+    "name": "v0.0.2-foundation-hardening",
+    "presence": "present",
+    "tip": "7ceb54835933b8d922f43f7dd4f9cba1229992aa"
+  },
+  "before": {
+    "name": "v0.0.2-foundation-hardening",
+    "presence": "present",
+    "tip": "8358867bcbc51e72f168d1bf198bc07d3a43116e"
+  },
+  "branch_id": "br_1ac1735c8bcc4edeb7ff6c685d330b92",
+  "id": "evt_917cf34437a04e12aec0d625c3f10b49",
+  "kind": "tip_changed",
+  "observation_id": "obs_32357b6e5f554d6f95e4e992c87d832b",
+  "recorded_at": "2026-12-25T18:28:28.058146+00:00",
+  "repository_id": "repo_9f6597c2cc964b1fb0a1d43b3e849a4b",
+  "schema_version": 1
+}

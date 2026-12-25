@@ -7,8 +7,8 @@
   "id": "br_f9abbfd1a0cd4d0c8c06f7c38604a0db",
   "identity_state": "observed",
   "integration": "Unknown",
-  "last_observation": "obs_c584a8b3354d4996a8baf34d70131f07",
-  "last_seen": "2026-12-25T13:02:48.297610+00:00",
+  "last_observation": "obs_32357b6e5f554d6f95e4e992c87d832b",
+  "last_seen": "2026-12-25T18:28:28.058146+00:00",
   "name": "arch-observation/2026-12-25",
   "possible_predecessors": [],
   "presence": "present",
@@ -18,5 +18,5 @@
   "restrictions": "Unknown",
   "schema_version": 1,
   "system_branch": false,
-  "tip": "6af4fd1c7f58c7973b3419465e145dfd79cbb286"
+  "tip": "bd87dc37d2b61c8fedd4df82440ae9f8b383bbce"
 }

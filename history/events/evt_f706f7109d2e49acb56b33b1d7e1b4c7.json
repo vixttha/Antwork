@@ -1,0 +1,19 @@
+{
+  "after": {
+    "name": "arch-observation/2026-12-25",
+    "presence": "present",
+    "tip": "bd87dc37d2b61c8fedd4df82440ae9f8b383bbce"
+  },
+  "before": {
+    "name": "arch-observation/2026-12-25",
+    "presence": "present",
+    "tip": "6af4fd1c7f58c7973b3419465e145dfd79cbb286"
+  },
+  "branch_id": "br_f9abbfd1a0cd4d0c8c06f7c38604a0db",
+  "id": "evt_f706f7109d2e49acb56b33b1d7e1b4c7",
+  "kind": "tip_changed",
+  "observation_id": "obs_32357b6e5f554d6f95e4e992c87d832b",
+  "recorded_at": "2026-12-25T18:28:28.058146+00:00",
+  "repository_id": "repo_9f6597c2cc964b1fb0a1d43b3e849a4b",
+  "schema_version": 1
+}
