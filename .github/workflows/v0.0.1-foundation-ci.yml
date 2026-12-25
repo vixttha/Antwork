@@ -1,10 +1,12 @@
-name: AntWork v0.0.1 foundation CI
+name: AntWork integrated v0.0.2 foundation CI
 
 on:
   push:
     branches: [v0.0.1-foundation]
     paths:
       - 'src/**'
+      - 'docs/**'
+      - 'README.md'
       - 'build.gradle'
       - 'settings.gradle'
       - 'gradle.properties'
@@ -34,6 +36,7 @@ jobs:
           python3 - <<'PY'
           import pathlib, re, sys
 
+          import csv
           errors = []
           root = pathlib.Path('.')
 
@@ -98,6 +101,13 @@ jobs:
                   if tok.lower() in lower:
                       errors.append(f'{jf}: forbidden LAW-001 token {tok!r}')
 
+          with (root / 'docs/evidence/obligation-index.csv').open(newline='', encoding='utf-8') as handle:
+              rows = list(csv.DictReader(handle))
+          if (len(rows) != 590 or len({(r['architecture'], r['obligation']) for r in rows}) != 590
+              or sum(r['source_status'] == 'frozen' for r in rows) != 42
+              or sum(r['source_status'] == 'proposed' for r in rows) != 548
+              or any(r['engineering_status'] != 'open' for r in rows)):
+              errors.append('590-obligation conservation check failed')
           if errors:
               for e in errors:
                   print('FAIL:', e)
@@ -129,13 +139,13 @@ jobs:
 
             echo "=== Build 1 ==="
             ./gradlew --no-daemon --console=plain clean build verifyFoundation
-            cp build/libs/antwork-0.0.1.jar /tmp/antwork-build-1.jar
+            cp build/libs/antwork-0.0.2.jar /tmp/antwork-build-1.jar
             SHA1=$(sha256sum /tmp/antwork-build-1.jar | awk '{print $1}')
             echo "BUILD_1_SHA256=$SHA1"
 
             echo "=== Build 2 (reproducibility check) ==="
             ./gradlew --no-daemon --console=plain clean build verifyFoundation
-            cp build/libs/antwork-0.0.1.jar /tmp/antwork-build-2.jar
+            cp build/libs/antwork-0.0.2.jar /tmp/antwork-build-2.jar
             SHA2=$(sha256sum /tmp/antwork-build-2.jar | awk '{print $1}')
             echo "BUILD_2_SHA256=$SHA2"
 
@@ -148,7 +158,7 @@ jobs:
             echo "=== Wrapper & Lockfile SHA256 ==="
             sha256sum gradle/wrapper/gradle-wrapper.jar gradle/wrapper/gradle-wrapper.properties gradle.lockfile
           } 2>&1 | tee build-evidence.log
-          grep -n "ANTWORK_V001_UNIT_TESTS_PASSED" build-evidence.log
+          grep -n "ANTWORK_V002_UNIT_TESTS_PASSED] total=185" build-evidence.log
       - name: Dedicated-server startup smoke probe
         shell: bash
         run: |
@@ -164,15 +174,16 @@ jobs:
           ) | timeout --signal=TERM 300s bash -c '
             set -o pipefail
             exec ./gradlew --no-daemon --console=plain runServer --args="--nogui" 2>&1 | tee server-smoke.log
-          ' || true
-          grep -n "ANTWORK_V001_FOUNDATION_INITIALIZED" server-smoke.log
-          grep -n "ANTWORK_V001_SERVER_RUNTIME_READY" server-smoke.log
-          echo "PASS: Dedicated server initialized AntWork v0.0.1 foundation runtime"
+          '
+          grep -n "ANTWORK_V002_FOUNDATION_INITIALIZED" server-smoke.log
+          grep -n "ANTWORK_V002_SERVER_RUNTIME_READY" server-smoke.log
+          grep -F "Done (" server-smoke.log
+          echo "PASS: Dedicated server initialized AntWork v0.0.2 foundation runtime"
       - name: Retain build evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: v0.0.1-foundation-build-evidence
+          name: v0.0.2-integrated-foundation-build-evidence
           path: |
             build-evidence.log
             server-smoke.log
@@ -197,14 +208,14 @@ jobs:
         run: |
           set -euo pipefail
           ./gradlew --no-daemon --console=plain runGametest 2>&1 | tee gametest.log
-          grep -n "ANTWORK_V001_GAMETEST_RUNTIME_OK" gametest.log
-          grep -n "ANTWORK_V001_GAMETEST_LIFECYCLE_OK" gametest.log
-          echo "PASS: AntWork v0.0.1 foundation GameTests passed"
+          grep -n "ANTWORK_V002_GAMETEST_RUNTIME_OK" gametest.log
+          grep -n "ANTWORK_V002_GAMETEST_LIFECYCLE_OK" gametest.log
+          echo "PASS: AntWork v0.0.2 foundation GameTests passed"
       - name: Retain GameTest evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: v0.0.1-foundation-gametest-evidence
+          name: v0.0.2-integrated-foundation-gametest-evidence
           path: |
             gametest.log
           if-no-files-found: warn
