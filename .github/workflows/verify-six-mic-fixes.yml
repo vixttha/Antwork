@@ -1,0 +1,40 @@
+name: Verify six MIC fixes independently
+on:
+  push:
+    branches: [Lydite-Test-Vault]
+    paths: ['.github/workflows/verify-six-mic-fixes.yml']
+permissions:
+  contents: read
+jobs:
+  red-test:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Verify all six regression assertions fail before the repair
+        shell: bash
+        run: |
+          set -euo pipefail
+          target="$RUNNER_TEMP/red"
+          git clone --no-checkout https://github.com/vixttha/Antwork.git "$target"
+          git -C "$target" checkout --detach 5d6895ad0b60bf2da7a0c766aeacd3314f8e6f51
+          test "$(git -C "$target" rev-parse HEAD^)" = 70f457dfbb1cc978999d9de729fb655cb5c1bfde
+          mapfile -d '' files < <(find "$target/src/main/java/org/antwork/core" "$target/src/test/java" -name '*.java' -print0)
+          mkdir "$RUNNER_TEMP/red-classes"
+          javac --release 25 -d "$RUNNER_TEMP/red-classes" "${files[@]}"
+          set +e
+          java -cp "$RUNNER_TEMP/red-classes" org.antwork.mic.MicBoundaryRegressionSuite > "$RUNNER_TEMP/red.log" 2>&1
+          code=$?
+          set -e
+          cat "$RUNNER_TEMP/red.log"
+          test "$code" -ne 0
+          for id in 01 02 03 04 05 06; do grep -F "QA-MIC-PROBE-$id | FAIL |" "$RUNNER_TEMP/red.log"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: six-regression-red
+          path: ${{ runner.temp }}/red.log
+          if-no-files-found: error
